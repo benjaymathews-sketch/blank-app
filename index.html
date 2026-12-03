@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masters Championship - Admin Dropdown - Final</title>
+<title>Masters Championship - Auto 40 Events - Final</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:10px;color:#111}
 .card{background:#fff;border-radius:12px;padding:16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
@@ -33,8 +33,9 @@ select.small{width:auto;padding:6px;margin:0}input.small{width:90px;padding:8px;
 <button id="btnEN" class="lang-btn active" onclick="setLang('en')">🇬🇧 English</button>
 <button id="btnTA" class="lang-btn" onclick="setLang('ta')">🇮🇳 தமிழ்</button>
 </div>
-<div style="background:#dc2626;color:#fff;padding:12px;border-radius:10px;text-align:center;margin-bottom:10px"><b>⚠️ Old 100m - 6 Attempts Showing? Click Here 👇</b><br><button onclick="hardReset()" style="background:#fff;color:#dc2626;margin-top:8px;width:100%">🔴 CLEAR OLD DATA & LOAD ALL 40 EVENTS</button></div>
+<div style="background:#dc2626;color:#fff;padding:12px;border-radius:10px;text-align:center;margin-bottom:10px"><b>⚠️ Only 5 Events Varudha? Idha Click Pannunga 👇</b><br><button onclick="hardReset()" style="background:#fff;color:#dc2626;margin-top:8px;width:100%">🔴 CLEAR OLD DATA & LOAD ALL 40 EVENTS</button><button onclick="loadAllEvents()" style="background:#16a34a;color:#fff;margin-top:8px;width:100%">📋 LOAD ALL 40 EVENTS NOW - Pazhaya Events Azhiyadhu</button></div>
 <h1 data-i18n="title">🏆 Masters Championship - Athletics + Swimming</h1>
+<div style="background:#dcfce7;padding:10px;border-radius:8px;font-weight:700;text-align:center">Total Events in System: <span id="totalEventsTop">...</span> | Athletics: <span id="athCountTop">...</span> | Swimming: <span id="swmCountTop">...</span></div>
 <div class="tabs">
 <div class="tab" id="t-public" onclick="go('public')"><span data-i18n="tab_public">🌐 Public</span></div>
 <div class="tab" id="t-admin" onclick="go('admin')"><span data-i18n="tab_admin">🔐 Admin</span></div>
@@ -88,11 +89,11 @@ select.small{width:auto;padding:6px;margin:0}input.small{width:90px;padding:8px;
 <div class="admin-sport-box">
 <label style="font-size:16px">👇 ADMIN - SPORT SELECT PANNUGA 👇</label>
 <select id="adminSport" onchange="renderEvents()">
-<option value="All">🌐 All Sports - Athletics + Swimming</option>
-<option value="Athletics">🏃 Athletics Mattum</option>
-<option value="Swimming">🏊 Swimming Mattum</option>
+<option value="All">🌐 All Sports - Athletics + Swimming (40 Events)</option>
+<option value="Athletics">🏃 Athletics Mattum (20 Events)</option>
+<option value="Swimming">🏊 Swimming Mattum (20 Events)</option>
 </select>
-<p style="font-size:13px;margin:4px 0 0">Admin Inga Select Panna - Keezha Andha Sport Events Mattum Kaattum! ADD Panna Andha Sport la Dhan Add Aagum!</p>
+<p style="font-size:13px;margin:4px 0 0">All Select Panna 40 Events-um Kaattum! Athletics Select Panna Athletics Mattum! Swimming Select Panna Swimming Mattum!</p>
 </div>
 <button class="btn-blue" style="background:#16a34a;font-size:18px;padding:16px" onclick="addEventPopup()" data-i18n="add_event">➕ + ADD NEW EVENT - CLICK HERE</button>
 <div id="evList" style="margin-top:10px"></div>
@@ -140,13 +141,28 @@ function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k}
 function setLang(l){LANG=l;localStorage.setItem('mastersLang',l);document.getElementById('btnEN').classList.toggle('active',l==='en');document.getElementById('btnTA').classList.toggle('active',l==='ta');document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.getAttribute('data-i18n'))});document.getElementById('fName').placeholder=l==='ta'?'எ.கா: ரமேஷ் குமார்':'Ex: Ramesh Kumar';renderAll();showToast(l==='ta'?'✅ தமிழுக்கு மாற்றப்பட்டது!':'✅ Changed to English!')}
 let ALL_EVENTS=[{name:"100m Race",sport:"Athletics",type:"track",att:1},{name:"200m Race",sport:"Athletics",type:"track",att:1},{name:"400m Race",sport:"Athletics",type:"track",att:1},{name:"800m Race",sport:"Athletics",type:"track",att:1},{name:"1500m Race",sport:"Athletics",type:"track",att:1},{name:"5000m Race",sport:"Athletics",type:"track",att:1},{name:"100m Hurdles",sport:"Athletics",type:"track",att:1},{name:"110m Hurdles",sport:"Athletics",type:"track",att:1},{name:"400m Hurdles",sport:"Athletics",type:"track",att:1},{name:"5000m Race Walk",sport:"Athletics",type:"track",att:1},{name:"4x100m Relay",sport:"Athletics",type:"track",att:1},{name:"4x400m Relay",sport:"Athletics",type:"track",att:1},{name:"Shot Put",sport:"Athletics",type:"throws",att:6},{name:"Discus Throw",sport:"Athletics",type:"throws",att:6},{name:"Hammer Throw",sport:"Athletics",type:"throws",att:6},{name:"Javelin Throw",sport:"Athletics",type:"throws",att:6},{name:"Long Jump",sport:"Athletics",type:"throws",att:6},{name:"Triple Jump",sport:"Athletics",type:"throws",att:6},{name:"High Jump",sport:"Athletics",type:"vertical",att:3},{name:"Pole Vault",sport:"Athletics",type:"vertical",att:3},{name:"50m Freestyle",sport:"Swimming",type:"swim",att:1},{name:"100m Freestyle",sport:"Swimming",type:"swim",att:1},{name:"200m Freestyle",sport:"Swimming",type:"swim",att:1},{name:"400m Freestyle",sport:"Swimming",type:"swim",att:1},{name:"800m Freestyle",sport:"Swimming",type:"swim",att:1},{name:"1500m Freestyle",sport:"Swimming",type:"swim",att:1},{name:"50m Backstroke",sport:"Swimming",type:"swim",att:1},{name:"100m Backstroke",sport:"Swimming",type:"swim",att:1},{name:"200m Backstroke",sport:"Swimming",type:"swim",att:1},{name:"50m Breaststroke",sport:"Swimming",type:"swim",att:1},{name:"100m Breaststroke",sport:"Swimming",type:"swim",att:1},{name:"200m Breaststroke",sport:"Swimming",type:"swim",att:1},{name:"50m Butterfly",sport:"Swimming",type:"swim",att:1},{name:"100m Butterfly",sport:"Swimming",type:"swim",att:1},{name:"200m Butterfly",sport:"Swimming",type:"swim",att:1},{name:"100m Individual Medley",sport:"Swimming",type:"swim",att:1},{name:"200m Individual Medley",sport:"Swimming",type:"swim",att:1},{name:"400m Individual Medley",sport:"Swimming",type:"swim",att:1},{name:"4x50m Freestyle Relay",sport:"Swimming",type:"swim",att:1},{name:"4x50m Medley Relay",sport:"Swimming",type:"swim",att:1}];
 function hardReset(){if(!confirm('Pazhaya Data Delete Panni Pudhu 40 Events Load Pannava? Entries Azhinjidum!'))return;localStorage.removeItem('mastersDB');localStorage.setItem('mastersDB',JSON.stringify({entries:[],events:ALL_EVENTS,pass:{admin:"admin123",ref:"ref123",off:"off123"},bibCounters:{},maxEvents:3,fee:"500"}));alert('✅ HARD RESET DONE!');location.href=location.pathname+'?role=public';}
-if(new URLSearchParams(location.search).get('reset')==='all'){localStorage.removeItem('mastersDB');localStorage.setItem('mastersDB',JSON.stringify({entries:[],events:ALL_EVENTS,pass:{admin:"admin123",ref:"ref123",off:"off123"},bibCounters:{},maxEvents:3,fee:"500"}));alert('✅ RESET ALL DONE! Pudhu 40 Events! 100m = Timing!');history.replaceState(null,'',location.pathname+'?role=public');}
+if(new URLSearchParams(location.search).get('reset')==='all'){localStorage.removeItem('mastersDB');localStorage.setItem('mastersDB',JSON.stringify({entries:[],events:ALL_EVENTS,pass:{admin:"admin123",ref:"ref123",off:"off123"},bibCounters:{},maxEvents:3,fee:"500"}));alert('✅ RESET ALL DONE! Pudhu 40 Events!');history.replaceState(null,'',location.pathname+'?role=public');}
 let DB=JSON.parse(localStorage.getItem('mastersDB')||JSON.stringify({entries:[],events:ALL_EVENTS,pass:{admin:"admin123",ref:"ref123",off:"off123"},bibCounters:{},maxEvents:3,fee:"500"}));
 if(!DB.maxEvents)DB.maxEvents=3;
+if(!DB.events)DB.events=[];
 function guessType(ev){let n=String(ev.name||'').toLowerCase().trim();if(n==='100m'||n.includes('100m'))return 'track';if(/high jump|pole vault/.test(n))return 'vertical';if(/freestyle|breaststroke|backstroke|butterfly|medley/.test(n))return 'swim';if(/race|hurdle|relay|walk|run|sprint|200m|400m|800m|1500m|5000m/.test(n))return 'track';if(/shot put|discus|javelin|hammer|long jump|triple jump/.test(n))return 'throws';return ev.type||'throws'}
 function guessSport(ev){let n=String(ev.name||'').toLowerCase();if(/freestyle|breaststroke|backstroke|butterfly|medley/.test(n))return 'Swimming';return 'Athletics'}
-function fixEventTypes(){let c=0;DB.events.forEach(ev=>{let nt=guessType(ev),ns=guessSport(ev);if(ev.type!==nt||ev.sport!==ns){ev.type=nt;ev.sport=ns;if(nt==='vertical')ev.att=3;if(nt==='track'||nt==='swim')ev.att=1;c++}if(ev.name==='100m'){ev.name='100m Race';ev.type='track';ev.att=1;ev.sport='Athletics'}});if(c)localStorage.setItem('mastersDB',JSON.stringify(DB));}
-function loadAllEvents(){if(!confirm('Load All Events?'))return;let a=0;ALL_EVENTS.forEach(ae=>{if(!DB.events.find(e=>e.name===ae.name)){DB.events.push(ae);a++}});saveAll();alert('✅ '+a+' New Events Added! Total: '+DB.events.length)}
+// *** AUTO FIX - 5 Events Irundha Thaan-a 40 Aakkidum - Idhu Dhan Mukkiyam ***
+(function autoLoadAll(){
+let added=0;
+ALL_EVENTS.forEach(ae=>{
+let found=DB.events.find(e=>e.name===ae.name || (ae.name==='100m Race' && e.name==='100m'));
+if(!found){DB.events.push({name:ae.name,sport:ae.sport,type:ae.type,att:ae.att});added++;}
+});
+DB.events.forEach(ev=>{
+if(ev.name==='100m'){ev.name='100m Race';ev.type='track';ev.att=1;ev.sport='Athletics';}
+let nt=guessType(ev),ns=guessSport(ev);
+if(ev.type!==nt||ev.sport!==ns){ev.type=nt;ev.sport=ns;if(nt==='vertical')ev.att=3;if(nt==='track'||nt==='swim')ev.att=1;}
+});
+if(added>0){localStorage.setItem('mastersDB',JSON.stringify(DB));console.log('AUTO ADDED '+added+' EVENTS - Total Now '+DB.events.length);}
+})();
+function fixEventTypes(){let c=0;DB.events.forEach(ev=>{let nt=guessType(ev),ns=guessSport(ev);if(ev.type!==nt||ev.sport!==ns){ev.type=nt;ev.sport=ns;if(nt==='vertical')ev.att=3;if(nt==='track'||nt==='swim')ev.att=1;c++}if(ev.name==='100m'){ev.name='100m Race';ev.type='track';ev.att=1;ev.sport='Athletics'}});if(c)localStorage.setItem('mastersDB',JSON.stringify(DB));alert('✅ Fixed! Total Events: '+DB.events.length);renderAll();}
+function loadAllEvents(){let a=0;ALL_EVENTS.forEach(ae=>{if(!DB.events.find(e=>e.name===ae.name)){DB.events.push({name:ae.name,sport:ae.sport,type:ae.type,att:ae.att});a++}});localStorage.setItem('mastersDB',JSON.stringify(DB));renderAll();alert('✅ Added '+a+' Events! Total Now: '+DB.events.length+' Events - Athletics: '+DB.events.filter(e=>e.sport==='Athletics').length+' | Swimming: '+DB.events.filter(e=>e.sport==='Swimming').length);}
 function calcAge(dobStr){let d=new Date(dobStr),tt=new Date(),a=tt.getFullYear()-d.getFullYear();let m=tt.getMonth()-d.getMonth();if(m<0||(m===0&&tt.getDate()<d.getDate()))a--;return a}
 function calcCategory(dobStr){let age=calcAge(dobStr);if(age<30)return{cat:30,label:"30+ (Under 30)",age};let c=Math.floor(age/5)*5;return{cat:c,label:c+"+ ("+c+"-"+(c+4)+")",age}}
 function getNextBib(cat){if(!DB.bibCounters)DB.bibCounters={};if(!DB.bibCounters[cat]){let mx=0;DB.entries.forEach(e=>{if(e.cat===cat){let s=parseInt(String(e.bib).slice(-2))||0;if(s>mx)mx=s}});DB.bibCounters[cat]=mx}DB.bibCounters[cat]++;return cat*100+DB.bibCounters[cat]}
@@ -156,7 +172,7 @@ function resetAllPasswords(){let c=prompt("Reset Panna YES nu Type Pannunga","YE
 function showToast(m){let tt=document.getElementById('toast');tt.textContent=m;tt.classList.remove('hidden');setTimeout(()=>tt.classList.add('hidden'),2500)}
 function saveAll(){localStorage.setItem('mastersDB',JSON.stringify(DB));showToast("✅ Saved!");renderAll()}
 function go(role){document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));['public','admin','referee','official'].forEach(r=>document.getElementById('p-'+r).style.display='none');document.getElementById('t-'+role).classList.add('active');document.getElementById('p-'+role).style.display='block';renderAll()}
-function renderAll(){renderEvents();renderPub();renderAdminLists();renderEventChecks();updatePassShow();let m=document.getElementById('maxEvShow');if(m)m.textContent=DB.maxEvents+" Events";let mi=document.getElementById('maxEvInput');if(mi)mi.value=DB.maxEvents;let inf=document.getElementById('maxEvInfo');if(inf)inf.textContent=LANG==='ta'?'(Max: '+DB.maxEvents+' நிகழ்வுகள்)':'(Max: '+DB.maxEvents+' Events)';}
+function renderAll(){renderEvents();renderPub();renderAdminLists();renderEventChecks();updatePassShow();let m=document.getElementById('maxEvShow');if(m)m.textContent=DB.maxEvents+" Events";let mi=document.getElementById('maxEvInput');if(mi)mi.value=DB.maxEvents;let inf=document.getElementById('maxEvInfo');if(inf)inf.textContent=LANG==='ta'?'(Max: '+DB.maxEvents+' நிகழ்வுகள்)':'(Max: '+DB.maxEvents+' Events)';let tot=document.getElementById('totalEventsTop');if(tot)tot.textContent=DB.events.length;let ac=document.getElementById('athCountTop');if(ac)ac.textContent=DB.events.filter(e=>e.sport==='Athletics').length;let sc=document.getElementById('swmCountTop');if(sc)sc.textContent=DB.events.filter(e=>e.sport==='Swimming').length;}
 function updatePassShow(){document.getElementById('curAdmin').textContent=DB.pass.admin;document.getElementById('curRef').textContent=DB.pass.ref;document.getElementById('curOff').textContent=DB.pass.off}
 function typeLabel(ev){if(ev.type==='vertical')return LANG==='ta'?'🔝 ஒவ்வொரு உயரத்திற்கும் 3 வாய்ப்பு':'🔝 3 Chances Per Height';if(ev.type==='throws')return '🎯 '+ev.att+(LANG==='ta'?' முயற்சிகள்':' Attempts');if(ev.type==='swim')return LANG==='ta'?'🏊 நேரம் - Heat / Lane':'🏊 Timing - Heat / Lane';if(ev.type==='track')return LANG==='ta'?'🏃 நேரம் - Heat / Lane':'🏃 Timing - Heat / Lane';return ''}
 function renderEventChecks(){
