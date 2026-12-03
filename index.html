@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masters Championship - Athletics + Swimming - Final</title>
+<title>Masters Championship - English / Tamil - Final</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:10px;color:#111}
 .card{background:#fff;border-radius:12px;padding:16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-h1{font-size:22px}h2{margin:12px 0 6px;font-size:18px}h3{margin:10px 0 4px}
+h1{font-size:22px}h2{margin:12px 0 6px;font-size:18px}h3{margin:14px 0 6px}
 input,select{width:100%;padding:12px;margin:6px 0;border:2px solid #94a3b8;border-radius:8px;font-size:15px;background:#fff}
 button{padding:13px 16px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-size:15px}
-.btn-blue{background:#1d4ed8;color:#fff;width:100%}.btn-green{background:#16a34a;color:#fff}.btn-red{background:#dc2626;color:#fff;padding:7px 12px}.btn-orange{background:#ea580c;color:#fff}.btn-grey{background:#64748b;color:#fff;padding:7px 12px}.btn-purple{background:#7c3aed;color:#fff;padding:7px 12px}
+.btn-blue{background:#1d4ed8;color:#fff;width:100%}.btn-green{background:#16a34a;color:#fff}.btn-red{background:#dc2626;color:#fff;padding:7px 12px}.btn-orange{background:#ea580c;color:#fff}.btn-grey{background:#64748b;color:#fff;padding:7px 12px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{flex:1;background:#e2e8f0;padding:13px;border-radius:10px;text-align:center;cursor:pointer;font-weight:700}.tab.active{background:#111;color:#fff}
 table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #ddd;padding:8px;text-align:left;font-size:14px}th{background:#f8fafc}
 .badge{background:#dcfce7;padding:4px 8px;border-radius:20px;font-size:12px}.badge2{background:#fee2e2;padding:4px 8px;border-radius:20px;font-size:12px}
@@ -19,188 +19,231 @@ select.small{width:auto;padding:6px;margin:0}input.small{width:90px;padding:8px;
 .bib-big{background:#111;color:#fff;text-align:center;padding:20px;border-radius:12px;margin:12px 0}
 .bib-big .num{font-size:64px;font-weight:900;line-height:1}.bib-big .nm{font-size:22px;font-weight:700;margin-top:6px}
 .cat{font-weight:700;background:#fef3c7;padding:3px 8px;border-radius:20px;font-size:12px}
-.ev-check{display:flex;gap:10px;align-items:center;padding:10px;border:2px solid #e2e8f0;border-radius:10px;margin:5px 0;cursor:pointer}.ev-check.checked{border-color:#16a34a;background:#f0fdf4}.ev-check input{width:20px;height:20px;margin:0}
+.ev-check{display:flex;gap:10px;align-items:center;padding:10px;border:2px solid #e2e8f0;border-radius:10px;margin:5px 0;cursor:pointer}.ev-check.checked{border-color:#16a34a;background:#f0fdf4}.ev-check input{width:22px;height:22px;margin:0;flex-shrink:0}
 .set-box{background:#eff6ff;padding:12px;border-radius:10px;margin:8px 0}
+.sec-head{background:#111;color:#fff;padding:10px;border-radius:8px;margin-top:14px}
+.sec-head.swim{background:#0369a1}
+.lang-bar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
+.lang-btn{padding:10px 18px;background:#e2e8f0;color:#111}.lang-btn.active{background:#111;color:#fff}
 </style></head>
 <body>
-<h1>🏆 Masters Championship - Athletics + Swimming</h1>
+<div class="lang-bar">
+<button id="btnEN" class="lang-btn active" onclick="setLang('en')">🇬🇧 English</button>
+<button id="btnTA" class="lang-btn" onclick="setLang('ta')">🇮🇳 தமிழ்</button>
+</div>
+<h1 data-i18n="title">🏆 Masters Championship - Athletics + Swimming</h1>
 <div class="tabs">
-<div class="tab" id="t-public" onclick="go('public')">🌐 Public</div>
-<div class="tab" id="t-admin" onclick="go('admin')">🔐 Admin</div>
-<div class="tab" id="t-referee" onclick="go('referee')">🏁 Referee</div>
-<div class="tab" id="t-official" onclick="go('official')">🖨️ Officials</div>
+<div class="tab" id="t-public" onclick="go('public')"><span data-i18n="tab_public">🌐 Public</span></div>
+<div class="tab" id="t-admin" onclick="go('admin')"><span data-i18n="tab_admin">🔐 Admin</span></div>
+<div class="tab" id="t-referee" onclick="go('referee')"><span data-i18n="tab_ref">🏁 Referee</span></div>
+<div class="tab" id="t-official" onclick="go('official')"><span data-i18n="tab_off">🖨️ Officials</span></div>
 </div>
 
-<!-- PUBLIC -->
 <div id="p-public" class="card">
-<h2>📝 Public Entry - Athletics + Swimming</h2>
-<label>Sport *</label><select id="pubSport" onchange="renderEventChecks()"><option>Athletics</option><option>Swimming</option></select>
-<label>Full Name *</label><input id="fName" placeholder="Ex: Ramesh Kumar">
-<label>DOB *</label><input id="fDob" type="date" onchange="showBibPreview()">
+<h2 data-i18n="pub_title">📝 Public Entry - Athletics + Swimming</h2>
+<label data-i18n="name">Full Name *</label><input id="fName" placeholder="Ex: Ramesh Kumar">
+<label data-i18n="dob">DOB *</label><input id="fDob" type="date" onchange="showBibPreview()">
 <p id="bibPreview" style="font-weight:700;color:#16a34a"></p>
-<label>Gender</label><select id="fGender"><option>Male</option><option>Female</option></select>
-<h3>🏆 Select Events - Multiple Select Pannalam! <span id="maxEvInfo" style="color:#dc2626"></span></h3>
-<p style="font-size:13px;color:#64748b">Admin Set Panna Max Events Varaikkum Select Pannalam. Tick Pannunga 👇</p>
+<label data-i18n="gender">Gender</label><select id="fGender"><option data-i18n="male">Male</option><option data-i18n="female">Female</option></select>
+<h3><span data-i18n="select_ev">🏆 Select Events - Athletics + Swimming</span> <span id="maxEvInfo" style="color:#dc2626"></span></h3>
+<p style="font-size:13px;color:#64748b" data-i18n="select_hint">One athlete can select Athletics + Swimming together up to Max Events!</p>
+<div id="selectedCount" style="font-weight:700;background:#fef3c7;padding:10px;border-radius:8px">Selected: 0 / <span id="maxCountTop">3</span> Events</div>
 <div id="eventChecks"></div>
-<label>Phone</label><input id="fPhone" placeholder="98765 43210">
-<label>Payment UTR</label><input id="fPay" placeholder="Ex: UTR 123456">
-<button class="btn-blue" onclick="register()">✅ REGISTER & SAVE</button>
+<label data-i18n="phone">Phone</label><input id="fPhone" placeholder="98765 43210">
+<label data-i18n="pay">Payment UTR</label><input id="fPay" placeholder="Ex: UTR 123456">
+<button class="btn-blue" onclick="register()" data-i18n="register">✅ REGISTER & SAVE</button>
 <div id="pubMsg"></div>
-<h3>Entries List</h3><div id="pubList"></div>
+<h3 data-i18n="entries_list">Entries List</h3><div id="pubList"></div>
 </div>
 
-<!-- ADMIN -->
 <div id="p-admin" class="card">
-<h2>🔐 Admin Login</h2>
+<h2 data-i18n="admin_login">🔐 Admin Login</h2>
 <div id="adminLoginBox">
-<label>User ID</label><input id="aUser" value="admin">
-<label>Password</label><input id="aPass" type="password" value="admin123">
-<button class="btn-blue" onclick="adminLogin()">Login as Admin</button>
-<div class="reset-box"><b style="color:#dc2626">⚠️ Password Marandhutingala?</b><br><button onclick="resetAllPasswords()" style="background:#dc2626;color:#fff;width:100%;margin-top:8px">🔴 FORGOT PASSWORD? RESET ALL</button></div>
+<label data-i18n="userid">User ID</label><input id="aUser" value="admin">
+<label data-i18n="password">Password</label><input id="aPass" type="password" value="admin123">
+<button class="btn-blue" onclick="adminLogin()" data-i18n="login_admin">Login as Admin</button>
+<div class="reset-box"><b style="color:#dc2626" data-i18n="forgot">⚠️ Forgot Password?</b><br><button onclick="resetAllPasswords()" style="background:#dc2626;color:#fff;width:100%;margin-top:8px" data-i18n="reset_all">🔴 FORGOT PASSWORD? RESET ALL</button></div>
 </div>
 <div id="adminPanel" class="hidden">
-<div style="background:#fef3c7;padding:12px;border-radius:10px"><b>✅ Admin Logged In</b> <button class="btn-red" style="float:right" onclick="logoutAdmin()">Logout</button></div>
-
-<h2>🔑 Change Passwords</h2>
-<div class="flex"><button class="btn-blue" onclick="changePassPopup('ref')">Change Referee Password</button><button class="btn-blue" onclick="changePassPopup('off')">Change Officials Password</button></div>
-<button class="btn-blue" onclick="changePassPopup('admin')" style="margin-top:8px">Change Admin Password</button>
+<div style="background:#fef3c7;padding:12px;border-radius:10px"><b data-i18n="admin_in">✅ Admin Logged In</b> <button class="btn-red" style="float:right" onclick="logoutAdmin()" data-i18n="logout">Logout</button></div>
+<h2 data-i18n="change_pass">🔑 Change Passwords</h2>
+<div class="flex"><button class="btn-blue" onclick="changePassPopup('ref')" data-i18n="chg_ref">Change Referee Password</button><button class="btn-blue" onclick="changePassPopup('off')" data-i18n="chg_off">Change Officials Password</button></div>
+<button class="btn-blue" onclick="changePassPopup('admin')" style="margin-top:8px" data-i18n="chg_admin">Change Admin Password</button>
 <p style="font-weight:700">Current - Admin: <span id="curAdmin"></span> | Ref: <span id="curRef"></span> | Off: <span id="curOff"></span></p>
-
-<h2>⚙️ Admin Controls - Number of Events</h2>
+<h2 data-i18n="admin_ctrl">⚙️ Admin Controls</h2>
 <div class="set-box">
-<label>Max Events Per Athlete - Admin Control</label>
-<div class="flex"><input id="maxEvInput" type="number" min="1" max="10" value="3"><button class="btn-green" onclick="saveMaxEvents()">💾 SAVE MAX EVENTS</button></div>
-<p style="font-size:13px">Ippo: <b id="maxEvShow"></b> - Athlete Idhukku Mela Events Select Panna Mudiyadhu!</p>
-<label>Entry Fee Per Event (₹) - Info Mattum</label><input id="feeInput" value="500" onchange="DB.fee=this.value;saveAll()">
+<label data-i18n="max_ev_label">Max Events Per Athlete - Athletics + Swimming Together - Admin Control</label>
+<div class="flex"><input id="maxEvInput" type="number" min="1" max="10" value="3"><button class="btn-green" onclick="saveMaxEvents()" data-i18n="save_max">💾 SAVE MAX EVENTS</button></div>
+<p><span data-i18n="now">Now</span>: <b id="maxEvShow"></b></p>
+<button class="btn-orange" style="width:100%" onclick="fixEventTypes()" data-i18n="fix_types">🔧 FIX EVENT TYPES</button>
+<button class="btn-grey" style="width:100%;margin-top:8px" onclick="loadAllEvents()" data-i18n="load_all">📋 LOAD ALL ATHLETICS + SWIMMING EVENTS</button>
 </div>
-
-<h2>🎽 Bib System - Age Category Wise</h2>
-<div style="background:#f0fdf4;padding:12px;border-radius:10px;font-size:14px;line-height:1.8"><b>30-34 → 3001, 3002...</b> | <b>35-39 → 3501...</b> | <b>40-44 → 4001...</b><br><b>45-49 → 4501...</b> | <b>50-54 → 5001...</b> | <b>55-59 → 5501...</b> | <b>60+ → 6001...</b></div>
-
-<h2>🏆 Event Setup - Athletics + Swimming</h2>
-<p style="color:#dc2626;font-weight:700">⬇️ ADD Button - Popup la Sport + Event Name + Type Select Pannunga ⬇️</p>
-<button class="btn-blue" style="background:#16a34a;font-size:18px;padding:16px" onclick="addEventPopup()">➕ + ADD NEW EVENT - CLICK HERE</button>
+<h2 data-i18n="bib_sys">🎽 Bib System</h2>
+<div style="background:#f0fdf4;padding:12px;border-radius:10px;font-size:14px;line-height:1.8"><b>30-34 → 3001...</b> | <b>35-39 → 3501...</b> | <b>40-44 → 4001...</b> | <b>45-49 → 4501...</b> | <b>50+ → 5001...</b></div>
+<h2 data-i18n="event_setup">🏆 Event Setup - All Events</h2>
+<button class="btn-blue" style="background:#16a34a;font-size:18px;padding:16px" onclick="addEventPopup()" data-i18n="add_event">➕ + ADD NEW EVENT - CLICK HERE</button>
 <div id="evList" style="margin-top:10px"></div>
-
-<h2>✅ DOB Verification</h2><div id="dobList"></div>
-<h2>💰 Payment Verification</h2><div id="payList"></div>
-<h2>✏️ Edit / Delete Entries</h2><div id="adminEntries"></div>
-<button class="btn-green" style="width:100%;margin-top:12px;padding:16px;font-size:17px" onclick="saveAll()">💾 SAVE ALL CHANGES</button>
+<h2 data-i18n="dob_ver">✅ DOB Verification</h2><div id="dobList"></div>
+<h2 data-i18n="pay_ver">💰 Payment Verification</h2><div id="payList"></div>
+<h2 data-i18n="edit_del">✏️ Edit / Delete Entries</h2><div id="adminEntries"></div>
+<button class="btn-green" style="width:100%;margin-top:12px;padding:16px;font-size:17px" onclick="saveAll()" data-i18n="save_all">💾 SAVE ALL CHANGES</button>
 </div>
 </div>
 
-<!-- REFEREE -->
 <div id="p-referee" class="card">
-<h2>🏁 Referee Login</h2>
+<h2 data-i18n="ref_login">🏁 Referee Login</h2>
 <div id="refLoginBox">
-<label>User ID</label><input value="referee" readonly>
-<label>Password</label><input id="rPass" type="password" placeholder="Password: ref123">
-<button class="btn-blue" onclick="refLogin()">Login as Referee</button>
-<div class="reset-box"><button onclick="resetAllPasswords()" style="background:#dc2626;color:#fff;width:100%">🔴 RESET ALL PASSWORDS</button></div>
+<label data-i18n="userid">User ID</label><input value="referee" readonly>
+<label data-i18n="password">Password</label><input id="rPass" type="password" placeholder="Password: ref123">
+<button class="btn-blue" onclick="refLogin()" data-i18n="login_ref">Login as Referee</button>
+<div class="reset-box"><button onclick="resetAllPasswords()" style="background:#dc2626;color:#fff;width:100%" data-i18n="reset_all">🔴 RESET ALL PASSWORDS</button></div>
 </div>
 <div id="refPanel" class="hidden">
-<p><b>✅ Referee Logged In</b> <button class="btn-red" onclick="logoutRef()">Logout</button></p>
-<label>Sport</label><select id="refSport" onchange="renderRefSports()"><option>Athletics</option><option>Swimming</option></select>
-<label>Select Event</label><select id="refEvent" onchange="renderRef()"></select>
+<p><b data-i18n="ref_in">✅ Referee Logged In</b> <button class="btn-red" onclick="logoutRef()" data-i18n="logout">Logout</button></p>
+<label data-i18n="sport">Sport</label><select id="refSport" onchange="renderRefSports()"><option>Athletics</option><option>Swimming</option></select>
+<label data-i18n="select_event">Select Event</label><select id="refEvent" onchange="renderRef()"></select>
 <div id="refTable"></div>
-<button class="btn-green" style="width:100%;margin-top:10px" onclick="saveAll()">💾 SAVE RESULTS</button>
+<button class="btn-green" style="width:100%;margin-top:10px" onclick="saveAll()" data-i18n="save_results">💾 SAVE RESULTS</button>
 </div>
 </div>
 
-<!-- OFFICIALS -->
 <div id="p-official" class="card">
-<h2>🖨️ Officials Login</h2>
+<h2 data-i18n="off_login">🖨️ Officials Login</h2>
 <div id="offLoginBox">
-<label>User ID</label><input value="official" readonly>
-<label>Password</label><input id="oPass" type="password" placeholder="Password: off123">
-<button class="btn-blue" onclick="offLogin()">Login as Officials</button>
-<div class="reset-box"><button onclick="resetAllPasswords()" style="background:#dc2626;color:#fff;width:100%">🔴 RESET ALL PASSWORDS</button></div>
+<label data-i18n="userid">User ID</label><input value="official" readonly>
+<label data-i18n="password">Password</label><input id="oPass" type="password" placeholder="Password: off123">
+<button class="btn-blue" onclick="offLogin()" data-i18n="login_off">Login as Officials</button>
+<div class="reset-box"><button onclick="resetAllPasswords()" style="background:#dc2626;color:#fff;width:100%" data-i18n="reset_all">🔴 RESET ALL PASSWORDS</button></div>
 </div>
-<div id="offPanel" class="hidden"><p><b>✅ Officials Logged In</b></p>
-<label>Filter</label><select id="offFilter" onchange="renderOff()"><option value="All">All Sports</option><option>Athletics</option><option>Swimming</option></select>
+<div id="offPanel" class="hidden"><p><b data-i18n="off_in">✅ Officials Logged In</b></p>
+<label data-i18n="filter">Filter</label><select id="offFilter" onchange="renderOff()"><option value="All">All - Athletics + Swimming</option><option>Athletics</option><option>Swimming</option></select>
 <div id="offList"></div></div>
 </div>
 
 <div id="toast" class="toast hidden"></div>
 <script>
-let DB=JSON.parse(localStorage.getItem('mastersDB')||JSON.stringify({entries:[],events:[
+let LANG=localStorage.getItem('mastersLang')||'en';
+let I18N={
+en:{title:"🏆 Masters Championship - Athletics + Swimming",tab_public:"🌐 Public",tab_admin:"🔐 Admin",tab_ref:"🏁 Referee",tab_off:"🖨️ Officials",pub_title:"📝 Public Entry - Athletics + Swimming",name:"Full Name *",dob:"DOB *",gender:"Gender",male:"Male",female:"Female",select_ev:"🏆 Select Events - Athletics + Swimming",select_hint:"One athlete can select Athletics + Swimming together up to Max Events!",phone:"Phone",pay:"Payment UTR",register:"✅ REGISTER & SAVE",entries_list:"Entries List",admin_login:"🔐 Admin Login",userid:"User ID",password:"Password",login_admin:"Login as Admin",forgot:"⚠️ Forgot Password?",reset_all:"🔴 FORGOT PASSWORD? RESET ALL",admin_in:"✅ Admin Logged In",logout:"Logout",change_pass:"🔑 Change Passwords",chg_ref:"Change Referee Password",chg_off:"Change Officials Password",chg_admin:"Change Admin Password",admin_ctrl:"⚙️ Admin Controls",max_ev_label:"Max Events Per Athlete - Athletics + Swimming Together - Admin Control",save_max:"💾 SAVE MAX EVENTS",now:"Now",fix_types:"🔧 FIX EVENT TYPES",load_all:"📋 LOAD ALL ATHLETICS + SWIMMING EVENTS",bib_sys:"🎽 Bib System",event_setup:"🏆 Event Setup - All Events",add_event:"➕ + ADD NEW EVENT - CLICK HERE",dob_ver:"✅ DOB Verification",pay_ver:"💰 Payment Verification",edit_del:"✏️ Edit / Delete Entries",save_all:"💾 SAVE ALL CHANGES",ref_login:"🏁 Referee Login",login_ref:"Login as Referee",ref_in:"✅ Referee Logged In",sport:"Sport",select_event:"Select Event",save_results:"💾 SAVE RESULTS",off_login:"🖨️ Officials Login",login_off:"Login as Officials",off_in:"✅ Officials Logged In",filter:"Filter"},
+ta:{title:"🏆 மாஸ்டர்ஸ் சாம்பியன்ஷிப் - தடகளம் + நீச்சல்",tab_public:"🌐 பொது",tab_admin:"🔐 நிர்வாகி",tab_ref:"🏁 நடுவர்",tab_off:"🖨️ அதிகாரிகள்",pub_title:"📝 பொது பதிவு - தடகளம் + நீச்சல்",name:"முழு பெயர் *",dob:"பிறந்த தேதி *",gender:"பாலினம்",male:"ஆண்",female:"பெண்",select_ev:"🏆 நிகழ்வுகளை தேர்வு செய்யவும் - தடகளம் + நீச்சல்",select_hint:"ஒருவர் தடகளம் + நீச்சல் சேர்த்து Max Events வரை தேர்வு செய்யலாம்!",phone:"தொலைபேசி",pay:"பணம் செலுத்திய UTR",register:"✅ பதிவு செய்து சேமி",entries_list:"பதிவு பட்டியல்",admin_login:"🔐 நிர்வாகி உள்நுழைவு",userid:"பயனர் ID",password:"கடவுச்சொல்",login_admin:"நிர்வாகியாக உள்நுழைக",forgot:"⚠️ கடவுச்சொல் மறந்துவிட்டதா?",reset_all:"🔴 கடவுச்சொல் மறந்துவிட்டதா? RESET செய்க",admin_in:"✅ நிர்வாகி உள்நுழைந்துவிட்டார்",logout:"வெளியேறு",change_pass:"🔑 கடவுச்சொற்களை மாற்றுக",chg_ref:"நடுவர் கடவுச்சொல் மாற்றுக",chg_off:"அதிகாரிகள் கடவுச்சொல் மாற்றுக",chg_admin:"நிர்வாகி கடவுச்சொல் மாற்றுக",admin_ctrl:"⚙️ நிர்வாகி கட்டுப்பாடுகள்",max_ev_label:"ஒருவருக்கு Max நிகழ்வுகள் - தடகளம் + நீச்சல் சேர்த்து - நிர்வாகி கட்டுப்பாடு",save_max:"💾 MAX நிகழ்வுகளை சேமி",now:"இப்போது",fix_types:"🔧 நிகழ்வு வகைகளை சரி செய்க",load_all:"📋 எல்லா தடகளம் + நீச்சல் நிகழ்வுகளையும் ஏற்றுக",bib_sys:"🎽 பிப் எண் முறை",event_setup:"🏆 நிகழ்வு அமைப்பு - எல்லா நிகழ்வுகளும்",add_event:"➕ + புதிய நிகழ்வு சேர்க்க - இங்கே கிளிக் செய்க",dob_ver:"✅ பிறந்த தேதி சரிபார்ப்பு",pay_ver:"💰 பணம் சரிபார்ப்பு",edit_del:"✏️ திருத்து / நீக்கு",save_all:"💾 எல்லா மாற்றங்களையும் சேமி",ref_login:"🏁 நடுவர் உள்நுழைவு",login_ref:"நடுவராக உள்நுழைக",ref_in:"✅ நடுவர் உள்நுழைந்துவிட்டார்",sport:"விளையாட்டு",select_event:"நிகழ்வை தேர்வு செய்க",save_results:"💾 முடிவுகளை சேமி",off_login:"🖨️ அதிகாரிகள் உள்நுழைவு",login_off:"அதிகாரியாக உள்நுழைக",off_in:"✅ அதிகாரிகள் உள்நுழைந்துவிட்டார்கள்",filter:"வடிகட்டு"}
+};
+function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k}
+function setLang(l){LANG=l;localStorage.setItem('mastersLang',l);document.getElementById('btnEN').classList.toggle('active',l==='en');document.getElementById('btnTA').classList.toggle('active',l==='ta');document.querySelectorAll('[data-i18n]').forEach(el=>{let k=el.getAttribute('data-i18n');el.textContent=t(k)});document.getElementById('fName').placeholder=l==='ta'?'எ.கா: ரமேஷ் குமார்':'Ex: Ramesh Kumar';document.getElementById('fDob').nextElementSibling;renderAll();showToast(l==='ta'?'✅ தமிழுக்கு மாற்றப்பட்டது!':'✅ Changed to English!')}
+let ALL_EVENTS=[
 {name:"100m Race",sport:"Athletics",type:"track",att:1},
+{name:"200m Race",sport:"Athletics",type:"track",att:1},
+{name:"400m Race",sport:"Athletics",type:"track",att:1},
+{name:"800m Race",sport:"Athletics",type:"track",att:1},
+{name:"1500m Race",sport:"Athletics",type:"track",att:1},
+{name:"5000m Race",sport:"Athletics",type:"track",att:1},
+{name:"100m Hurdles",sport:"Athletics",type:"track",att:1},
+{name:"110m Hurdles",sport:"Athletics",type:"track",att:1},
+{name:"400m Hurdles",sport:"Athletics",type:"track",att:1},
+{name:"5000m Race Walk",sport:"Athletics",type:"track",att:1},
+{name:"4x100m Relay",sport:"Athletics",type:"track",att:1},
+{name:"4x400m Relay",sport:"Athletics",type:"track",att:1},
 {name:"Shot Put",sport:"Athletics",type:"throws",att:6},
+{name:"Discus Throw",sport:"Athletics",type:"throws",att:6},
+{name:"Hammer Throw",sport:"Athletics",type:"throws",att:6},
+{name:"Javelin Throw",sport:"Athletics",type:"throws",att:6},
 {name:"Long Jump",sport:"Athletics",type:"throws",att:6},
+{name:"Triple Jump",sport:"Athletics",type:"throws",att:6},
 {name:"High Jump",sport:"Athletics",type:"vertical",att:3},
 {name:"Pole Vault",sport:"Athletics",type:"vertical",att:3},
 {name:"50m Freestyle",sport:"Swimming",type:"swim",att:1},
 {name:"100m Freestyle",sport:"Swimming",type:"swim",att:1},
-{name:"50m Breaststroke",sport:"Swimming",type:"swim",att:1},
+{name:"200m Freestyle",sport:"Swimming",type:"swim",att:1},
+{name:"400m Freestyle",sport:"Swimming",type:"swim",att:1},
+{name:"800m Freestyle",sport:"Swimming",type:"swim",att:1},
+{name:"1500m Freestyle",sport:"Swimming",type:"swim",att:1},
 {name:"50m Backstroke",sport:"Swimming",type:"swim",att:1},
-{name:"50m Butterfly",sport:"Swimming",type:"swim",att:1}
-],pass:{admin:"admin123",ref:"ref123",off:"off123"},bibCounters:{},maxEvents:3,fee:"500"}));
+{name:"100m Backstroke",sport:"Swimming",type:"swim",att:1},
+{name:"200m Backstroke",sport:"Swimming",type:"swim",att:1},
+{name:"50m Breaststroke",sport:"Swimming",type:"swim",att:1},
+{name:"100m Breaststroke",sport:"Swimming",type:"swim",att:1},
+{name:"200m Breaststroke",sport:"Swimming",type:"swim",att:1},
+{name:"50m Butterfly",sport:"Swimming",type:"swim",att:1},
+{name:"100m Butterfly",sport:"Swimming",type:"swim",att:1},
+{name:"200m Butterfly",sport:"Swimming",type:"swim",att:1},
+{name:"100m Individual Medley",sport:"Swimming",type:"swim",att:1},
+{name:"200m Individual Medley",sport:"Swimming",type:"swim",att:1},
+{name:"400m Individual Medley",sport:"Swimming",type:"swim",att:1},
+{name:"4x50m Freestyle Relay",sport:"Swimming",type:"swim",att:1},
+{name:"4x50m Medley Relay",sport:"Swimming",type:"swim",att:1}
+];
+let DB=JSON.parse(localStorage.getItem('mastersDB')||JSON.stringify({entries:[],events:ALL_EVENTS,pass:{admin:"admin123",ref:"ref123",off:"off123"},bibCounters:{},maxEvents:3,fee:"500"}));
 if(!DB.maxEvents)DB.maxEvents=3;
-function calcAge(dobStr){let d=new Date(dobStr),t=new Date(),a=t.getFullYear()-d.getFullYear();let m=t.getMonth()-d.getMonth();if(m<0||(m===0&&t.getDate()<d.getDate()))a--;return a}
+if(!DB.events||DB.events.length<5)DB.events=ALL_EVENTS;
+function guessType(ev){let n=(ev.name||'').toLowerCase();if(/high jump|pole vault/.test(n))return 'vertical';if(/freestyle|breaststroke|backstroke|butterfly|medley|swim/.test(n))return 'swim';if(/race|hurdle|relay|walk|run|sprint/.test(n)||/\d+m/.test(n))return 'track';if(/shot put|discus|javelin|hammer|long jump|triple jump/.test(n))return 'throws';return ev.type||'throws'}
+function guessSport(ev){let n=(ev.name||'').toLowerCase();if(/freestyle|breaststroke|backstroke|butterfly|medley/.test(n))return 'Swimming';return ev.sport||'Athletics'}
+function fixEventTypes(){let c=0;DB.events.forEach(ev=>{let nt=guessType(ev),ns=guessSport(ev);if(ev.type!==nt||ev.sport!==ns){ev.type=nt;ev.sport=ns;if(nt==='vertical')ev.att=3;if(nt==='track'||nt==='swim')ev.att=1;c++}});localStorage.setItem('mastersDB',JSON.stringify(DB));alert(c?('✅ '+c+' Events Fixed!'):'✅ All Correct!');renderAll()}
+fixEventTypes();
+function loadAllEvents(){if(!confirm('Load All Events?'))return;let a=0;ALL_EVENTS.forEach(ae=>{if(!DB.events.find(e=>e.name===ae.name)){DB.events.push(ae);a++}});saveAll();alert('✅ '+a+' New Events Added! Total: '+DB.events.length)}
+function calcAge(dobStr){let d=new Date(dobStr),tt=new Date(),a=tt.getFullYear()-d.getFullYear();let m=tt.getMonth()-d.getMonth();if(m<0||(m===0&&tt.getDate()<d.getDate()))a--;return a}
 function calcCategory(dobStr){let age=calcAge(dobStr);if(age<30)return{cat:30,label:"30+ (Under 30)",age};let c=Math.floor(age/5)*5;return{cat:c,label:c+"+ ("+c+"-"+(c+4)+")",age}}
 function getNextBib(cat){if(!DB.bibCounters)DB.bibCounters={};if(!DB.bibCounters[cat]){let mx=0;DB.entries.forEach(e=>{if(e.cat===cat){let s=parseInt(String(e.bib).slice(-2))||0;if(s>mx)mx=s}});DB.bibCounters[cat]=mx}DB.bibCounters[cat]++;return cat*100+DB.bibCounters[cat]}
-function showBibPreview(){let d=document.getElementById('fDob').value;if(!d)return;let i=calcCategory(d);let n=(DB.bibCounters&&DB.bibCounters[i.cat]||0)+1;document.getElementById('bibPreview').textContent="👉 Age: "+i.age+" | Category: "+i.label+" | Bib: "+(i.cat*100+n)}
-function saveMaxEvents(){let v=parseInt(document.getElementById('maxEvInput').value)||3;DB.maxEvents=v;saveAll();alert("✅ Max Events Per Athlete: "+v+" a Set Panniten! Ippo Athlete "+v+" Events-kku Mela Select Panna Mudiyadhu!");renderEventChecks()}
+function showBibPreview(){let d=document.getElementById('fDob').value;if(!d)return;let i=calcCategory(d);let n=(DB.bibCounters&&DB.bibCounters[i.cat]||0)+1;document.getElementById('bibPreview').textContent=(LANG==='ta'?'👉 வயது: '+i.age+' | பிரிவு: '+i.label+' | பிப்: '+(i.cat*100+n):'👉 Age: '+i.age+' | Category: '+i.label+' | Bib: '+(i.cat*100+n))}
+function saveMaxEvents(){let v=parseInt(document.getElementById('maxEvInput').value)||3;DB.maxEvents=v;saveAll();alert(LANG==='ta'?'✅ Max நிகழ்வுகள்: '+v:'✅ Max Events: '+v);renderEventChecks()}
 function resetAllPasswords(){let c=prompt("Reset Panna YES nu Type Pannunga","YES");if(!c||c.toUpperCase()!=='YES')return;DB.pass={admin:"admin123",ref:"ref123",off:"off123"};localStorage.setItem('mastersDB',JSON.stringify(DB));alert("✅ RESET DONE! Admin: admin123 / Ref: ref123 / Off: off123");renderAll()}
-function showToast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2500)}
+function showToast(m){let tt=document.getElementById('toast');tt.textContent=m;tt.classList.remove('hidden');setTimeout(()=>tt.classList.add('hidden'),2500)}
 function saveAll(){localStorage.setItem('mastersDB',JSON.stringify(DB));showToast("✅ Saved!");renderAll()}
 function go(role){document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));['public','admin','referee','official'].forEach(r=>document.getElementById('p-'+r).style.display='none');document.getElementById('t-'+role).classList.add('active');document.getElementById('p-'+role).style.display='block';renderAll()}
-function renderAll(){renderEvents();renderPub();renderAdminLists();renderEventChecks();updatePassShow();let m=document.getElementById('maxEvShow');if(m)m.textContent=DB.maxEvents+" Events";let mi=document.getElementById('maxEvInput');if(mi)mi.value=DB.maxEvents;let fi=document.getElementById('feeInput');if(fi)fi.value=DB.fee||"500";let inf=document.getElementById('maxEvInfo');if(inf)inf.textContent="(Max: "+DB.maxEvents+" Events - Admin Set Panninadhu)"}
+function renderAll(){renderEvents();renderPub();renderAdminLists();renderEventChecks();updatePassShow();let m=document.getElementById('maxEvShow');if(m)m.textContent=DB.maxEvents+" Events";let mi=document.getElementById('maxEvInput');if(mi)mi.value=DB.maxEvents;let inf=document.getElementById('maxEvInfo');if(inf)inf.textContent=LANG==='ta'?'(Max: '+DB.maxEvents+' நிகழ்வுகள்)':'(Max: '+DB.maxEvents+' Events)';let mt=document.getElementById('maxCountTop');if(mt)mt.textContent=DB.maxEvents}
 function updatePassShow(){document.getElementById('curAdmin').textContent=DB.pass.admin;document.getElementById('curRef').textContent=DB.pass.ref;document.getElementById('curOff').textContent=DB.pass.off}
-function isVertical(ev){return ev.type==='vertical'}
+function typeLabel(ev){if(ev.type==='vertical')return LANG==='ta'?'🔝 ஒவ்வொரு உயரத்திற்கும் 3 வாய்ப்பு':'🔝 3 Chances Per Height';if(ev.type==='throws')return '🎯 '+ev.att+(LANG==='ta'?' முயற்சிகள்':' Attempts');if(ev.type==='swim')return LANG==='ta'?'🏊 நேரம் - Heat / Lane':'🏊 Timing - Heat / Lane';if(ev.type==='track')return LANG==='ta'?'🏃 நேரம் - Heat / Lane':'🏃 Timing - Heat / Lane';return ''}
 function renderEventChecks(){
-let sport=document.getElementById('pubSport').value;
-let list=DB.events.filter(e=>e.sport===sport);
-document.getElementById('eventChecks').innerHTML=list.map(ev=>{
-let typeLabel=ev.type==='vertical'?'🔝 3 Chances Per Height':ev.type==='throws'?('🎯 '+ev.att+' Attempts'):ev.type==='swim'?'🏊 Timing - Heat / Lane':ev.type==='track'?'🏃 Timing - Heat / Lane':'';
-return `<label class="ev-check" onclick="checkLimit(this)"><input type="checkbox" value="${ev.name}" data-sport="${ev.sport}" onchange="checkLimit(this.parentElement)"> <span style="flex:1"><b>${ev.name}</b> <span style="font-size:12px;color:#64748b">${ev.sport} - ${typeLabel}</span></span></label>`}).join('')||'No Events - Admin la Add Pannunga';
+let ath=DB.events.filter(e=>e.sport==='Athletics');
+let swm=DB.events.filter(e=>e.sport==='Swimming');
+let mk=(ev)=>`<label class="ev-check"><input type="checkbox" value="${ev.name}" onchange="checkLimit()"> <span style="flex:1"><b>${ev.name}</b> <span style="font-size:12px;color:#64748b">- ${typeLabel(ev)}</span></span></label>`;
+document.getElementById('eventChecks').innerHTML=`<div class="sec-head">${LANG==='ta'?'🏃 தடகள நிகழ்வுகள்':'🏃 ATHLETICS EVENTS'}</div>${ath.map(mk).join('')}<div class="sec-head swim">${LANG==='ta'?'🏊 நீச்சல் நிகழ்வுகள்':'🏊 SWIMMING EVENTS'}</div>${swm.map(mk).join('')}`;
 }
-function checkLimit(el){
+function checkLimit(){
 let checked=document.querySelectorAll('#eventChecks input:checked');
 document.querySelectorAll('.ev-check').forEach(l=>l.classList.toggle('checked',l.querySelector('input').checked));
-if(checked.length>DB.maxEvents){alert('⚠️ Admin Max Limit: '+DB.maxEvents+' Events Dhan Select Panna Mudiyum!');let last=checked[checked.length-1];last.checked=false;last.parentElement.classList.remove('checked');return}
+document.getElementById('selectedCount').innerHTML=(LANG==='ta'?'தேர்வு: ':'Selected: ')+checked.length+' / '+DB.maxEvents+' Events'+(checked.length>0?' - '+[...checked].map(c=>c.value).join(', '):'');
+if(checked.length>DB.maxEvents){alert(LANG==='ta'?'⚠️ Max: '+DB.maxEvents+' நிகழ்வுகள் தான்!':'⚠️ Max: '+DB.maxEvents+' Events Only!');let last=checked[checked.length-1];last.checked=false;last.parentElement.classList.remove('checked');checkLimit();}
 }
 function register(){
 let n=document.getElementById('fName').value.trim(),d=document.getElementById('fDob').value;
 let sel=[...document.querySelectorAll('#eventChecks input:checked')].map(i=>i.value);
-if(!n||!d){alert('Name + DOB Required');return}
-if(sel.length===0){alert('Minimum 1 Event Select Pannunga!');return}
-if(sel.length>DB.maxEvents){alert('Max '+DB.maxEvents+' Events Dhan!');return}
+if(!n||!d){alert(LANG==='ta'?'பெயர் + பிறந்த தேதி தேவை':'Name + DOB Required');return}
+if(sel.length===0){alert(LANG==='ta'?'குறைந்தது 1 நிகழ்வு தேர்வு செய்யவும்!':'Select Minimum 1 Event!');return}
+if(sel.length>DB.maxEvents){alert('Max '+DB.maxEvents+' Events!');return}
 let info=calcCategory(d);let bibNum=getNextBib(info.cat);let bib=String(bibNum);
-let g=document.getElementById('fGender').value, sport=document.getElementById('pubSport').value;
+let g=document.getElementById('fGender').value;
+let hasAth=sel.some(s=>{let ev=DB.events.find(e=>e.name===s);return ev&&ev.sport==='Athletics'});
+let hasSwm=sel.some(s=>{let ev=DB.events.find(e=>e.name===s);return ev&&ev.sport==='Swimming'});
+let sport=hasAth&&hasSwm?'Athletics + Swimming':hasSwm?'Swimming':'Athletics';
 let evDetails={};sel.forEach(evName=>{evDetails[evName]={results:{},heights:{},heat:'',lane:'',time:''}});
 DB.entries.push({id:Date.now(),bib:bib,bibNum:bibNum,cat:info.cat,age:info.age,catLabel:info.label,name:n,dob:d,gender:g,events:sel,event:sel.join(', '),sport:sport,phone:document.getElementById('fPhone').value,pay:document.getElementById('fPay').value,dobOk:false,payOk:false,evDetails:evDetails,results:{},heights:{}});
 saveAll();
-document.getElementById('pubMsg').innerHTML=`<div class="bib-big"><div style="font-size:14px;letter-spacing:2px">🎽 YOUR BIB NUMBER - ${info.label} - ${sport}</div><div class="num">${bib}</div><div class="nm">${n}</div><div style="margin-top:8px">Age: ${info.age} | Events (${sel.length}): ${sel.join(', ')} | ${g}</div><button onclick="window.print()" style="background:#fff;color:#111;margin-top:12px">🖨️ PRINT BIB</button></div><p style="text-align:center;color:green;font-weight:700">✅ Registered! Bib: ${bib} | Events: ${sel.join(', ')}</p>`;
+document.getElementById('pubMsg').innerHTML=`<div class="bib-big"><div style="font-size:14px;letter-spacing:2px">${LANG==='ta'?'🎽 உங்கள் பிப் எண்':'🎽 YOUR BIB NUMBER'} - ${info.label} - ${sport}</div><div class="num">${bib}</div><div class="nm">${n}</div><div style="margin-top:8px">${LANG==='ta'?'வயது: ':'Age: '}${info.age} | Events (${sel.length}): ${sel.join(', ')} | ${g}</div><button onclick="window.print()" style="background:#fff;color:#111;margin-top:12px">${LANG==='ta'?'🖨️ பிப் அச்சிடுக':'🖨️ PRINT BIB'}</button></div><p style="text-align:center;color:green;font-weight:700">✅ Registered! Bib: ${bib}</p>`;
 document.getElementById('fName').value='';document.querySelectorAll('#eventChecks input').forEach(i=>{i.checked=false;i.parentElement.classList.remove('checked')});document.getElementById('bibPreview').textContent='';
 }
 function renderPub(){
 document.getElementById('pubList').innerHTML=DB.entries.map(e=>`<div style="padding:10px;border-bottom:1px solid #eee;display:flex;gap:10px;align-items:center"><span style="background:#111;color:#fff;font-weight:900;font-size:18px;padding:8px 12px;border-radius:8px;min-width:70px;text-align:center">🎽 ${e.bib}</span><span style="flex:1"><b>${e.name}</b> <span class="cat">${e.catLabel||''} | Age ${e.age||''} | ${e.sport||''}</span><br>Events: <b>${(e.events||[e.event]).join(', ')}</b> | DOB: ${e.dob}</span>${e.dobOk?'<span class=badge>✅ DOB</span>':'<span class=badge2>⏳ DOB</span>'} ${e.payOk?'<span class=badge>✅ Paid</span>':'<span class=badge2>⏳ Pay</span>'}</span></div>`).join('')||'No entries yet';
 }
-function adminLogin(){if(document.getElementById('aUser').value==='admin' && document.getElementById('aPass').value===DB.pass.admin){document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');renderAdminLists();showToast('Admin Login Success')}else alert('Wrong Admin Password! RESET Button Click Pannunga!')}
+function adminLogin(){if(document.getElementById('aUser').value==='admin' && document.getElementById('aPass').value===DB.pass.admin){document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');renderAdminLists();showToast('Admin Login Success')}else alert(LANG==='ta'?'தவறான கடவுச்சொல்! RESET பட்டன் கிளிக் செய்க!':'Wrong Password! Click RESET Button!')}
 function logoutAdmin(){document.getElementById('adminLoginBox').classList.remove('hidden');document.getElementById('adminPanel').classList.add('hidden')}
 function changePassPopup(who){let label=who==='ref'?'Referee':who==='off'?'Officials':'Admin';let v=prompt(label+' Pudhu Password?','');if(!v)return;DB.pass[who]=v;saveAll();alert('✅ '+label+' Password: '+v)}
 function addEventPopup(){
-let sport=prompt("Sport Enna? Athletics Illa Swimming nu Type Pannunga","Athletics");if(!sport)return;sport=sport.trim();if(sport.toLowerCase().startsWith('swim'))sport='Swimming';else sport='Athletics';
-let n=prompt(sport+" - New Event Name Enna? Ex: 100m Race / 50m Freestyle / Shot Put / High Jump","");if(!n)return;
-let type='throws';
-if(sport==='Swimming'){type='swim';alert('✅ Swimming Event - Timing Table Varum (Heat / Lane / Time)')}
-else{
-let t=prompt("Athletics Type Enna?\\n1 = Throws / Jumps (3/6 Attempts) - Shot Put, Long Jump\\n2 = Vertical (3 Per Height) - High Jump, Pole Vault\\n3 = Track (Timing) - 100m, 200m\\n1 / 2 / 3 nu Type Pannunga","1");
-if(t==='2')type='vertical';else if(t==='3')type='track';else type='throws';
-}
-let att=6;if(type==='vertical')att=3;else if(type==='throws'){let a=prompt("Attempts Evlo? 3 Illa 6","6");att=parseInt(a)||6}else att=1;
-DB.events.push({name:n,sport:sport,type:type,att:att});saveAll();alert("✅ Added: "+sport+" - "+n+" - "+(type==='vertical'?"3 Per Height":type==='throws'?att+" Attempts":"Timing"));
+let sport=prompt("Sport Enna? Athletics Illa Swimming","Athletics");if(!sport)return;sport=sport.trim();if(sport.toLowerCase().startsWith('swim'))sport='Swimming';else sport='Athletics';
+let n=prompt(sport+" - New Event Name?","");if(!n)return;
+let type=guessType({name:n,sport:sport});
+if(sport==='Swimming'){type='swim'}
+else{let tt2=prompt("Type? 1=Throws 2=Vertical 3=Track","1");if(tt2==='2')type='vertical';else if(tt2==='3')type='track';else if(tt2==='1')type='throws';else type=guessType({name:n});}
+let att=1;if(type==='vertical')att=3;else if(type==='throws'){let a=prompt("Attempts Evlo? 3 Illa 6","6");att=parseInt(a)||6}
+DB.events.push({name:n,sport:sport,type:type,att:att});saveAll();alert("✅ Added: "+sport+" - "+n);
 }
 function addEvent(){addEventPopup()}
 function delEvent(i){if(confirm('Delete this event?')){DB.events.splice(i,1);saveAll()}}
 function renderEvents(){
 let re=document.getElementById('refEvent');let rs=document.getElementById('refSport');
 if(rs&&re){let sp=rs.value;re.innerHTML='';DB.events.filter(e=>e.sport===sp).forEach(ev=>{let o=document.createElement('option');o.textContent=ev.name;re.appendChild(o)})}
-document.getElementById('evList').innerHTML=DB.events.map((ev,i)=>{
-let lbl=ev.type==='vertical'?'🔝 Vertical - 3 Chances PER HEIGHT':ev.type==='throws'?'🎯 '+ev.att+' Attempts Total':ev.type==='swim'?'🏊 Swimming - Heat / Lane / Timing':'🏃 Track - Heat / Lane / Timing';
-let btns=ev.type==='throws'?`<button class="btn-grey" onclick="setAttempts(${i},3)">3 Att</button><button class="btn-grey" onclick="setAttempts(${i},6)">6 Att</button><button class="btn-orange" onclick="changeAttemptsPopup(${i})">✏️ Change</button>`:'';
-return `<div class="ev-row"><span style="flex:1;min-width:150px"><b>${ev.name}</b> <span style="background:#e0e7ff;padding:2px 8px;border-radius:10px;font-size:12px">${ev.sport}</span><br><span style="font-weight:700;color:#16a34a">${lbl}</span></span><div style="display:flex;gap:6px;flex-wrap:wrap">${btns}<button class="btn-red" onclick="delEvent(${i})">Delete</button></div></div>`}).join('')||'No Events';
+let ath=DB.events.filter(e=>e.sport==='Athletics'), swm=DB.events.filter(e=>e.sport==='Swimming');
+let row=(ev,i)=>{let btns=ev.type==='throws'?`<button class="btn-grey" onclick="setAttempts(${i},3)">3 Att</button><button class="btn-grey" onclick="setAttempts(${i},6)">6 Att</button><button class="btn-orange" onclick="changeAttemptsPopup(${i})">✏️ Change</button>`:'';
+return `<div class="ev-row"><span style="flex:1;min-width:150px"><b>${ev.name}</b> <span style="background:#e0e7ff;padding:2px 8px;border-radius:10px;font-size:12px">${ev.sport}</span><br><span style="font-weight:700;color:#16a34a">${typeLabel(ev)}</span></span><div style="display:flex;gap:6px;flex-wrap:wrap">${btns}<button class="btn-red" onclick="delEvent(${i})">Delete</button></div></div>`};
+document.getElementById('evList').innerHTML=`<div class="sec-head">🏃 ATHLETICS (${ath.length})</div>${DB.events.map((ev,i)=>ev.sport==='Athletics'?row(ev,i):'').join('')}<div class="sec-head swim">🏊 SWIMMING (${swm.length})</div>${DB.events.map((ev,i)=>ev.sport==='Swimming'?row(ev,i):'').join('')}`;
 }
 function setAttempts(i,att){DB.events[i].att=att;saveAll();alert('✅ '+DB.events[i].name+' - '+att+' Attempts!')}
 function changeAttemptsPopup(i){let a=prompt(DB.events[i].name+' - Attempts Evlo?',DB.events[i].att);if(!a)return;DB.events[i].att=parseInt(a)||3;saveAll()}
@@ -214,32 +257,32 @@ function editEntry(i,f,v){DB.entries[i][f]=v;if(f==='dob'){let info=calcCategory
 function delEntry(i){if(confirm('Delete Bib '+DB.entries[i].bib+' ?')){DB.entries.splice(i,1);saveAll()}}
 function verifyDob(i,v){DB.entries[i].dobOk=v;saveAll()}
 function verifyPay(i,v){DB.entries[i].payOk=v;saveAll()}
-function refLogin(){if(document.getElementById('rPass').value===DB.pass.ref){document.getElementById('refLoginBox').classList.add('hidden');document.getElementById('refPanel').classList.remove('hidden');renderRefSports()}else alert('Wrong Referee Password!')}
+function refLogin(){if(document.getElementById('rPass').value===DB.pass.ref){document.getElementById('refLoginBox').classList.add('hidden');document.getElementById('refPanel').classList.remove('hidden');renderRefSports()}else alert('Wrong Password!')}
 function logoutRef(){document.getElementById('refLoginBox').classList.remove('hidden');document.getElementById('refPanel').classList.add('hidden')}
 function renderRefSports(){renderEvents();renderRef()}
 function renderRef(){
-let evName=document.getElementById('refEvent').value;let ev=DB.events.find(x=>x.name===evName);if(!ev){document.getElementById('refTable').innerHTML='<p>No event - Admin la Add Pannunga</p>';return}
+let evName=document.getElementById('refEvent').value;let ev=DB.events.find(x=>x.name===evName);if(!ev){document.getElementById('refTable').innerHTML='<p>No event</p>';return}
 let list=DB.entries.filter(e=>(e.events||[e.event]).includes(evName));
 if(ev.type==='vertical'){
 let heights=['1.00','1.05','1.10','1.15','1.20','1.25','1.30','1.35','1.40','1.45','1.50','1.60','1.70','1.80','2.00','2.20','2.50','3.00','3.50','4.00'];
 let hHead=heights.map(h=>`<th>${h}m</th>`).join('');
-document.getElementById('refTable').innerHTML=`<p style="background:#fff7ed;padding:10px;border-radius:8px;font-weight:700">🔝 ${evName} - Ovvvoru Height-kkum 3 Chances! O=Clear | XXX=Out</p><table><tr><th>Bib</th><th>Name</th>${hHead}<th>Best</th></tr>${list.map(e=>{let idx=DB.entries.indexOf(e);if(!e.evDetails)e.evDetails={};if(!e.evDetails[evName])e.evDetails[evName]={heights:{}};let H=e.evDetails[evName].heights||{};let cells=heights.map(h=>{let v=H[h]||'';return `<td><select class="small" onchange="setHeight(${idx},'${evName}','${h}',this.value)"><option value="">-</option><option value="O" ${v==='O'?'selected':''}>O ✅</option><option value="X" ${v==='X'?'selected':''}>X</option><option value="XX" ${v==='XX'?'selected':''}>XX</option><option value="XXX" ${v==='XXX'?'selected':''}>XXX Out</option></select></td>`}).join('');let best='-';for(let i=heights.length-1;i>=0;i--){if(H[heights[i]]==='O'){best=heights[i]+'m';break}}return `<tr><td><b>${e.bib}</b></td><td>${e.name}<br><span style="font-size:11px">${e.catLabel||''}</span></td>${cells}<td><b>${best}</b></td></tr>`}).join('')}</table>${list.length?'':'<p>No athletes in this event</p>'}`;return;
+document.getElementById('refTable').innerHTML=`<p style="background:#fff7ed;padding:10px;border-radius:8px;font-weight:700">🔝 ${evName} - 3 Chances Per Height!</p><table><tr><th>Bib</th><th>Name</th>${hHead}<th>Best</th></tr>${list.map(e=>{let idx=DB.entries.indexOf(e);if(!e.evDetails)e.evDetails={};if(!e.evDetails[evName])e.evDetails[evName]={heights:{}};let H=e.evDetails[evName].heights||{};let cells=heights.map(h=>{let v=H[h]||'';return `<td><select class="small" onchange="setHeight(${idx},'${evName}','${h}',this.value)"><option value="">-</option><option value="O" ${v==='O'?'selected':''}>O ✅</option><option value="X" ${v==='X'?'selected':''}>X</option><option value="XX" ${v==='XX'?'selected':''}>XX</option><option value="XXX" ${v==='XXX'?'selected':''}>XXX Out</option></select></td>`}).join('');let best='-';for(let i=heights.length-1;i>=0;i--){if(H[heights[i]]==='O'){best=heights[i]+'m';break}}return `<tr><td><b>${e.bib}</b></td><td>${e.name}<br><span style="font-size:11px">${e.catLabel||''}</span></td>${cells}<td><b>${best}</b></td></tr>`}).join('')}</table>${list.length?'':'<p>No athletes</p>'}`;return;
 }
 if(ev.type==='swim'||ev.type==='track'){
 let title=ev.type==='swim'?'🏊 Swimming - Heat / Lane / Time':'🏃 Track - Heat / Lane / Time';
-document.getElementById('refTable').innerHTML=`<p style="background:#eff6ff;padding:10px;border-radius:8px;font-weight:700">${title} - ${evName}</p><table><tr><th>Bib</th><th>Name</th><th>Heat</th><th>Lane</th><th>Time (MM:SS.ms)</th><th>Rank</th></tr>${list.map(e=>{let idx=DB.entries.indexOf(e);if(!e.evDetails)e.evDetails={};if(!e.evDetails[evName])e.evDetails[evName]={};let D=e.evDetails[evName];return `<tr><td><b>${e.bib}</b></td><td>${e.name}<br><span style="font-size:11px">${e.catLabel||''}</span></td><td><input class="small" value="${D.heat||''}" onchange="setEvField(${idx},'${evName}','heat',this.value)" placeholder="1"></td><td><input class="small" value="${D.lane||''}" onchange="setEvField(${idx},'${evName}','lane',this.value)" placeholder="4"></td><td><input class="small" style="width:120px" value="${D.time||''}" onchange="setEvField(${idx},'${evName}','time',this.value)" placeholder="00:32.45"></td><td><input class="small" value="${D.rank||''}" onchange="setEvField(${idx},'${evName}','rank',this.value)" placeholder="1"></td></tr>`}).join('')}</table>${list.length?'':'<p>No athletes in this event</p>'}`;return;
+document.getElementById('refTable').innerHTML=`<p style="background:#eff6ff;padding:10px;border-radius:8px;font-weight:700">${title} - ${evName}</p><table><tr><th>Bib</th><th>Name</th><th>Heat</th><th>Lane</th><th>Time</th><th>Rank</th></tr>${list.map(e=>{let idx=DB.entries.indexOf(e);if(!e.evDetails)e.evDetails={};if(!e.evDetails[evName])e.evDetails[evName]={};let D=e.evDetails[evName];return `<tr><td><b>${e.bib}</b></td><td>${e.name}<br><span style="font-size:11px">${e.catLabel||''}</span></td><td><input class="small" value="${D.heat||''}" onchange="setEvField(${idx},'${evName}','heat',this.value)" placeholder="1"></td><td><input class="small" value="${D.lane||''}" onchange="setEvField(${idx},'${evName}','lane',this.value)" placeholder="4"></td><td><input class="small" style="width:120px" value="${D.time||''}" onchange="setEvField(${idx},'${evName}','time',this.value)" placeholder="00:32.45"></td><td><input class="small" value="${D.rank||''}" onchange="setEvField(${idx},'${evName}','rank',this.value)" placeholder="1"></td></tr>`}).join('')}</table>${list.length?'':'<p>No athletes</p>'}`;return;
 }
 let cols='';for(let a=1;a<=ev.att;a++)cols+=`<th>Att ${a}</th>`;
 document.getElementById('refTable').innerHTML=`<p style="font-weight:700">🎯 ${evName} - ${ev.att} Attempts</p><table><tr><th>Bib</th><th>Name</th>${cols}<th>Best</th></tr>${list.map(e=>{let idx=DB.entries.indexOf(e);if(!e.evDetails)e.evDetails={};if(!e.evDetails[evName])e.evDetails[evName]={results:{}};let R=e.evDetails[evName].results||{};let cells='';for(let a=1;a<=ev.att;a++){let val=R['a'+a]||'';cells+=`<td><input class="small" style="width:80px" value="${val}" onchange="setResult(${idx},'${evName}','a${a}',this.value)" placeholder="0.00"></td>`}let best=Math.max(0,...Object.values(R).map(x=>parseFloat(x)||0));return `<tr><td><b>${e.bib}</b></td><td>${e.name}<br><span style="font-size:11px">${e.catLabel||''}</span></td>${cells}<td><b>${best||'-'}</b></td></tr>`}).join('')}</table>${list.length?'':'<p>No athletes</p>'}`;
 }
 function setHeight(idx,evName,h,v){if(!DB.entries[idx].evDetails)DB.entries[idx].evDetails={};if(!DB.entries[idx].evDetails[evName])DB.entries[idx].evDetails[evName]={heights:{}};if(!DB.entries[idx].evDetails[evName].heights)DB.entries[idx].evDetails[evName].heights={};DB.entries[idx].evDetails[evName].heights[h]=v;showToast('✅ Height Saved')}
 function setResult(idx,evName,k,v){if(!DB.entries[idx].evDetails)DB.entries[idx].evDetails={};if(!DB.entries[idx].evDetails[evName])DB.entries[idx].evDetails[evName]={results:{}};if(!DB.entries[idx].evDetails[evName].results)DB.entries[idx].evDetails[evName].results={};DB.entries[idx].evDetails[evName].results[k]=v;showToast('✏️ Result Typed')}
-function setEvField(idx,evName,k,v){if(!DB.entries[idx].evDetails)DB.entries[idx].evDetails={};if(!DB.entries[idx].evDetails[evName])DB.entries[idx].evDetails[evName]={};DB.entries[idx].evDetails[evName][k]=v;showToast('✅ Saved - SAVE RESULTS Click Pannunga')}
-function offLogin(){if(document.getElementById('oPass').value===DB.pass.off){document.getElementById('offLoginBox').classList.add('hidden');document.getElementById('offPanel').classList.remove('hidden');renderOff()}else alert('Wrong Officials Password!')}
+function setEvField(idx,evName,k,v){if(!DB.entries[idx].evDetails)DB.entries[idx].evDetails={};if(!DB.entries[idx].evDetails[evName])DB.entries[idx].evDetails[evName]={};DB.entries[idx].evDetails[evName][k]=v;showToast('✅ Saved')}
+function offLogin(){if(document.getElementById('oPass').value===DB.pass.off){document.getElementById('offLoginBox').classList.add('hidden');document.getElementById('offPanel').classList.remove('hidden');renderOff()}else alert('Wrong Password!')}
 function renderOff(){
 let f=document.getElementById('offFilter').value;
-let list=DB.entries.filter(e=>f==='All'||e.sport===f);
-document.getElementById('offList').innerHTML=list.map(e=>`<div style="padding:10px;border-bottom:1px solid #eee"><b>Bib ${e.bib} (${e.catLabel||''}) - ${e.name}</b> - ${e.sport} - Events: ${(e.events||[]).join(', ')} - ${e.dobOk&&e.payOk?'✅ Ready':'⏳ Pending'} <button class="btn-orange" onclick="window.print()">🖨️ Print Bib / Certificate</button></div>`).join('')||'No entries';
+let list=DB.entries.filter(e=>f==='All'||e.sport.includes(f));
+document.getElementById('offList').innerHTML=list.map(e=>`<div style="padding:10px;border-bottom:1px solid #eee"><b>Bib ${e.bib} (${e.catLabel||''}) - ${e.name}</b> - ${e.sport} - Events: ${(e.events||[]).join(', ')} - ${e.dobOk&&e.payOk?'✅ Ready':'⏳ Pending'} <button class="btn-orange" onclick="window.print()">🖨️ Print</button></div>`).join('')||'No entries';
 }
-let init=new URLSearchParams(location.search).get('role')||'admin';go(init);
+let init=new URLSearchParams(location.search).get('role')||'admin';go(init);setLang(LANG);
 </script></body></html>
