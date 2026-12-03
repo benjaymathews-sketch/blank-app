@@ -1,84 +1,160 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masters Championship - Athletics + Swimming</title>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f5f9;padding:10px}.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #0001}button{background:#2563eb;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:3px}button.green{background:#16a34a}button.red{background:#dc2626}button.orange{background:#ea580c}input,select,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #cbd5e1;border-radius:8px}.row{display:flex;gap:8px}.row>*{flex:1}.bib-blue{background:#2563eb;color:#fff;padding:4px 12px;border-radius:20px;font-weight:900}.bib-red{background:#dc2626;color:#fff;padding:4px 12px;border-radius:20px;font-weight:900}.badge{padding:3px 8px;border-radius:20px;font-size:12px;font-weight:700}.ok{background:#dcfce7}.pend{background:#fef9c3}.hidden{display:none}.tab{padding:10px;text-align:center;background:#e2e8f0;border-radius:10px;cursor:pointer;font-weight:700}.tab.active{background:#0f172a;color:#fff}#drop{border:2px dashed #2563eb;padding:20px;text-align:center;border-radius:12px;background:#eff6ff}.linkbox{background:#eff6ff;padding:10px;border-radius:8px;font-size:13px;word-break:break-all;margin:5px 0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px;text-align:center;font-size:13px}</style></head>
+<title>Masters Championship - Fixed</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:10px;color:#111}
+.card{background:#fff;border-radius:12px;padding:16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{margin:5px 0}input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff}
+button{padding:12px 16px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-size:15px}
+.btn-blue{background:#1d4ed8;color:#fff;width:100%}.btn-green{background:#16a34a;color:#fff}.btn-red{background:#dc2626;color:#fff;padding:6px 12px}.btn-orange{background:#ea580c;color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{flex:1;background:#e2e8f0;padding:12px;border-radius:10px;text-align:center;cursor:pointer;font-weight:700}.tab.active{background:#111;color:#fff}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #ddd;padding:8px;text-align:left;font-size:14px}th{background:#f8fafc}
+.badge{background:#dcfce7;padding:4px 8px;border-radius:20px;font-size:12px}.badge2{background:#fee2e2;padding:4px 8px;border-radius:20px;font-size:12px}
+.flex{display:flex;gap:8px}.flex>*{flex:1}.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:20px;z-index:99}
+</style></head>
 <body>
-<div class="card"><h2>🏆 Masters Championship <span id="sportBadge" style="font-size:14px;background:#0f172a;color:#fff;padding:4px 10px;border-radius:20px">Athletics</span></h2><p id="eventNameLbl">Masters Meet • Chennai</p>
-<div class="row"><div class="tab" id="tab-public" onclick="goRole('public')">🌐 Public</div><div class="tab" id="tab-admin" onclick="goRole('admin')">🔐 Admin</div><div class="tab" id="tab-referee" onclick="goRole('referee')">🏁 Referee</div><div class="tab" id="tab-official" onclick="goRole('official')">🖨️ Officials</div></div>
-<p style="font-size:12px;color:#64748b">Admin: admin123 | Referee: ref123 | Officials: off123 - Admin can change anytime</p></div>
-
-<!-- ADMIN -->
-<div id="view-admin" class="hidden">
-<div class="card"><h3>🔐 Admin Login</h3><input type="password" id="adminPass" placeholder="Admin Password"><button onclick="login('admin')">Login</button></div>
-<div id="adminPanel" class="hidden">
-<div class="card" style="border:2px solid #2563eb"><h3>🏆 STEP 1: Admin - Sport Select Pannunga</h3>
-<select id="sportSelect" onchange="changeSport(this.value)"><option value="Athletics">🏃 Athletics Mattum</option><option value="Swimming">🏊 Swimming Mattum</option><option value="Both">🏃 + 🏊 Rendum</option></select>
-<p><b>Admin Select Panna Udane Keela Links Auto Generate Aagum!</b></p>
-<div class="linkbox">🌐 <b>Public Entry Link:</b><br><span id="linkPublic"></span><br><button class="green" onclick="copyTxt('linkPublic')">📋 Copy Public Link</button></div>
-<div class="linkbox">🏁 <b>Referee Link:</b><br><span id="linkRef"></span><br><button class="green" onclick="copyTxt('linkRef')">📋 Copy Referee Link</button></div>
-<div class="linkbox">🖨️ <b>Officials - Certificate Link:</b><br><span id="linkOff"></span><br><button class="green" onclick="copyTxt('linkOff')">📋 Copy Officials Link</button></div>
-<div class="linkbox">🔐 <b>Admin Link:</b><br><span id="linkAdmin"></span></div>
+<h1>🏆 Masters Championship - Athletics</h1>
+<div class="tabs">
+<div class="tab" id="t-public" onclick="go('public')">🌐 Public</div>
+<div class="tab" id="t-admin" onclick="go('admin')">🔐 Admin</div>
+<div class="tab" id="t-referee" onclick="go('referee')">🏁 Referee</div>
+<div class="tab" id="t-official" onclick="go('official')">🖨️ Officials</div>
 </div>
-<div class="card"><h3>⚙️ Event Settings</h3><input id="sEventName" placeholder="Event Name"><input id="sOrg" placeholder="Organizer / Signature Name"><input type="color" id="sColor" value="#0f172a"><button onclick="saveSettings()">Save Settings</button></div>
-<div class="card"><h3>💳 Payment QR - Admin Only Drag & Drop</h3><div id="drop" ondragover="event.preventDefault()" ondrop="dropQR(event)">📥 QR Code-a Inga Drag & Drop Pannunga<br><input type="file" id="payQRFile" accept="image/*"></div><div class="row"><input id="bBank" placeholder="Bank Name"><input id="bAccName" placeholder="Account Holder"></div><div class="row"><input id="bAcc" placeholder="Account Number"><input id="bIfsc" placeholder="IFSC"></div><div class="row"><input id="bBranch" placeholder="Branch"><input id="bUpi" placeholder="UPI ID"></div><button class="green" onclick="saveBank()">Save Bank + QR</button></div>
-<div class="card"><h3>🔑 Change Passwords - Admin Only</h3><div class="row"><input id="newRefPass" placeholder="New Referee Password"><button onclick="changePass('referee')">Change Referee</button></div><div class="row"><input id="newOffPass" placeholder="New Officials Password"><button onclick="changePass('official')">Change Officials</button></div><div class="row"><input id="newAdminPass" placeholder="New Admin Password"><button onclick="changePass('admin')">Change Admin</button></div></div>
-<div class="card"><h3>🏆 Event Setup - Attempts Admin Decide</h3><div class="row"><input id="eName" placeholder="Event Name"><select id="eAttempts"><option value="3">3 Attempts</option><option value="6">6 Attempts</option></select><button onclick="addEvent()">Add Event</button></div><div id="eventSetupList"></div></div>
-<div class="card"><h3>✅ DOB Verification - AI + Admin</h3><div id="dobList"></div></div>
-<div class="card"><h3>💰 Payment Verification</h3><div id="payVerifyList"></div></div>
-</div></div>
 
 <!-- PUBLIC -->
-<div id="view-public">
-<div class="card"><h3>💳 Payment Details - <span class="sportTxt"></span></h3><div id="payQRView" style="text-align:center"></div><div id="bankView"></div></div>
-<div class="card"><h3>📝 New Registration - Public Link</h3>
-<input id="pName" placeholder="Full Name *"><div class="row"><input type="date" id="pDob"><select id="pGender"><option value="Men">Men 🔵 Blue</option><option value="Women">Women 🔴 Red</option></select></div>
-<div class="row"><select id="pAge"></select><input id="pPhone" placeholder="Phone"></div><input id="pEmergency" placeholder="Emergency Contact *">
-<label>Sport</label><select id="pSport" onchange="updateEventList()"></select>
-<label>Event</label><select id="pEvent"></select>
-<select id="pEventType"><option>Running</option><option>Throws</option><option>Jumps</option><option>High Jump</option><option>Pole Vault</option><option>Swimming</option></select>
-<label>Photo (250KB Max) *</label><input type="file" id="pPhoto" accept="image/*"><label>Address Proof (250KB Max)</label><input type="file" id="pAddr" accept="image/*,.pdf">
-<label>Age Proof (250KB Max) - DOB Verify</label><input type="file" id="pAgeProof" accept="image/*,.pdf"><div id="aiResult" class="card" style="background:#f8fafc">AI DOB Check: Age Proof Upload Pannunga</div>
-<label>Payment Screenshot (250KB Max)</label><input type="file" id="pPayShot" accept="image/*">
-<button class="green" onclick="register()">✅ Register - Bib Auto</button><p id="regMsg"></p></div>
-<div class="card"><h3>👥 Registered - <span class="sportTxt"></span></h3><div id="athleteList"></div></div></div>
+<div id="p-public" class="card">
+<h2>📝 Public Entry</h2>
+<label>Sport</label><select id="pubSport"><option>Athletics</option><option>Swimming</option></select>
+<label>Full Name *</label><input id="fName" placeholder="Ex: Ramesh Kumar">
+<label>DOB *</label><input id="fDob" type="date">
+<label>Gender</label><select id="fGender"><option>Male</option><option>Female</option></select>
+<label>Event</label><select id="fEvent"></select>
+<label>Phone</label><input id="fPhone" placeholder="98765 43210">
+<label>Payment UTR / Screenshot Note</label><input id="fPay" placeholder="Ex: UTR 123456">
+<button class="btn-blue" onclick="register()">✅ REGISTER & SAVE</button>
+<p id="pubMsg"></p>
+<h3>Entries List</h3><div id="pubList"></div>
+</div>
+
+<!-- ADMIN -->
+<div id="p-admin" class="card">
+<h2>🔐 Admin Login</h2>
+<div id="adminLoginBox">
+<label>User ID</label><input id="aUser" value="admin">
+<label>Password</label><input id="aPass" type="password" value="admin123">
+<button class="btn-blue" onclick="adminLogin()">Login as Admin</button>
+<p style="color:#64748b;font-size:13px">User ID: admin / Password: admin123</p>
+</div>
+<div id="adminPanel" class="hidden">
+<div style="background:#fef3c7;padding:12px;border-radius:10px"><b>✅ Admin Logged In</b> <button class="btn-red" style="float:right" onclick="logoutAdmin()">Logout</button></div>
+
+<h2>🔑 Change Passwords - Admin Only</h2>
+<div class="flex"><input id="newRefPass" placeholder="New Referee Password"><button class="btn-blue" onclick="changePass('ref')">Change Referee</button></div>
+<div class="flex"><input id="newOffPass" placeholder="New Officials Password"><button class="btn-blue" onclick="changePass('off')">Change Officials</button></div>
+<div class="flex"><input id="newAdminPass" placeholder="New Admin Password"><button class="btn-blue" onclick="changePass('admin')">Change Admin</button></div>
+
+<h2>🏆 Event Setup - Attempts Admin Decide</h2>
+<div class="flex"><input id="evName" placeholder="Event Name - Ex: Shot Put"><select id="evAtt"><option value="3">3 Attempts</option><option value="6" selected>6 Attempts</option></select><button class="btn-blue" onclick="addEvent()">+ Add Event</button></div>
+<div id="evList"></div>
+
+<h2>✅ DOB Verification - AI + Admin</h2>
+<div id="dobList"></div>
+
+<h2>💰 Payment Verification</h2>
+<div id="payList"></div>
+
+<h2>✏️ Edit / Delete Entries</h2>
+<div id="adminEntries"></div>
+
+<button class="btn-green" style="width:100%;margin-top:12px;padding:16px;font-size:17px" onclick="saveAll()">💾 SAVE ALL CHANGES</button>
+<p style="text-align:center;color:#16a34a;font-weight:700">↑ Indha Button-a Press Panna Dhan Ellam Save Aagum ↑</p>
+</div>
+</div>
 
 <!-- REFEREE -->
-<div id="view-referee" class="hidden"><div class="card"><h3>🏁 Referee Login - <span class="sportTxt"></span></h3><input type="password" id="refPass" placeholder="Referee Password"><button onclick="login('referee')">Login</button><div id="refPanel" class="hidden"><div class="row"><input type="time" id="rStart"><input type="time" id="rEnd"><span style="font-size:12px">Start / End Time</span></div><div id="refEvents"></div></div></div></div>
+<div id="p-referee" class="card">
+<h2>🏁 Referee Login</h2>
+<div id="refLoginBox">
+<label>User ID</label><input value="referee" readonly>
+<label>Password</label><input id="rPass" type="password" placeholder="Password: ref123">
+<button class="btn-blue" onclick="refLogin()">Login as Referee</button>
+</div>
+<div id="refPanel" class="hidden">
+<p><b>✅ Referee Logged In</b> <button class="btn-red" onclick="logoutRef()">Logout</button></p>
+<label>Select Event</label><select id="refEvent" onchange="renderRef()"></select>
+<div id="refTable"></div>
+<button class="btn-green" style="width:100%;margin-top:10px" onclick="saveAll()">💾 SAVE RESULTS</button>
+</div>
+</div>
 
-<!-- OFFICIAL -->
-<div id="view-official" class="hidden"><div class="card"><h3>🖨️ Officials - Certificate Printing Only - <span class="sportTxt"></span></h3><input type="password" id="offPass" placeholder="Officials Password"><button onclick="login('official')">Login</button><div id="offPanel" class="hidden"><div id="certList"></div></div></div></div>
+<!-- OFFICIALS -->
+<div id="p-official" class="card">
+<h2>🖨️ Officials Login</h2>
+<div id="offLoginBox">
+<label>User ID</label><input value="official" readonly>
+<label>Password</label><input id="oPass" type="password" placeholder="Password: off123">
+<button class="btn-blue" onclick="offLogin()">Login as Officials</button>
+</div>
+<div id="offPanel" class="hidden">
+<p><b>✅ Officials Logged In</b></p>
+<div id="offList"></div>
+</div>
+</div>
 
+<div id="toast" class="toast hidden"></div>
 <script>
-let athletes=JSON.parse(localStorage.getItem('ath')||'[]');let events=JSON.parse(localStorage.getItem('ev')||'[{"name":"Shot Put","attempts":6,"sport":"Athletics"},{"name":"Long Jump","attempts":6,"sport":"Athletics"},{"name":"High Jump","attempts":3,"sport":"Athletics"},{"name":"50m Freestyle","attempts":1,"sport":"Swimming"}]');let pass=JSON.parse(localStorage.getItem('pass')||'{"admin":"admin123","referee":"ref123","official":"off123"}');let settings=JSON.parse(localStorage.getItem('set')||'{"name":"Masters Meet • Chennai","color":"#0f172a","org":"Organizer","sport":"Athletics"}');let bank=JSON.parse(localStorage.getItem('bank')||'{}');
-let urlParams=new URLSearchParams(location.search);let initSport=urlParams.get('sport');if(initSport)settings.sport=initSport;
-let initRole=urlParams.get('role')||'public';
-let ageOpts='';for(let a=30;a<=95;a+=5)ageOpts+=`<option>${a}+</option>`;document.getElementById('pAge').innerHTML=ageOpts;
-const ATH_EVENTS=["100m Running","200m Running","400m Running","Shot Put","Discus Throw","Javelin Throw","Long Jump","Triple Jump","High Jump","Pole Vault"];const SWIM_EVENTS=["50m Freestyle","100m Freestyle","50m Backstroke","100m Backstroke","50m Breaststroke","100m Breaststroke","50m Butterfly","100m Butterfly"];
-function save(){localStorage.setItem('ath',JSON.stringify(athletes));localStorage.setItem('ev',JSON.stringify(events));localStorage.setItem('pass',JSON.stringify(pass));localStorage.setItem('set',JSON.stringify(settings));localStorage.setItem('bank',JSON.stringify(bank));render();}
-function check250(f){if(f&&f.size>250*1024){alert('⚠️ 250KB-kku Mela Irukku! Compress Pannunga! '+(f.size/1024).toFixed(0)+'KB');return false}return true}
-function toData(f,cb){let r=new FileReader();r.onload=e=>cb(e.target.result);r.readAsDataURL(f)}
-function getBib(age,gender){let base=parseInt(age)*100+1;let c=athletes.filter(a=>a.age==age&&a.gender==gender&&a.sport==(document.getElementById('pSport').value||settings.sport)).length;return base+c}
-function changeSport(v){settings.sport=v;save();genLinks();alert('Sport Changed: '+v+' - Public / Referee / Officials Links Update Aayiduchu!')}
-function baseUrl(){return location.origin+location.pathname}
-function genLinks(){let b=baseUrl();document.getElementById('linkPublic').innerText=b+'?role=public&sport='+settings.sport;document.getElementById('linkRef').innerText=b+'?role=referee&sport='+settings.sport;document.getElementById('linkOff').innerText=b+'?role=official&sport='+settings.sport;document.getElementById('linkAdmin').innerText=b+'?role=admin';}
-function copyTxt(id){navigator.clipboard.writeText(document.getElementById(id).innerText);alert('Link Copied!')}
-function updateEventList(){let s=document.getElementById('pSport').value;let list=s=='Swimming'?SWIM_EVENTS:s=='Athletics'?ATH_EVENTS:[...ATH_EVENTS,...SWIM_EVENTS];document.getElementById('pEvent').innerHTML=list.map(e=>`<option>${e}</option>`).join('')}
-function updateSportSelect(){let s=settings.sport;let sel=document.getElementById('pSport');if(s=='Both')sel.innerHTML='<option>Athletics</option><option>Swimming</option>';else sel.innerHTML=`<option>${s}</option>`;updateEventList();document.querySelectorAll('.sportTxt').forEach(e=>e.innerText=s);document.getElementById('sportBadge').innerText=s=='Both'?'Athletics + Swimming':s;document.getElementById('sportSelect').value=s;}
-function register(){let name=pName.value.trim(),dob=pDob.value,gender=pGender.value,age=pAge.value;if(!name||!dob||!pPhoto.files[0]){alert('Name, DOB, Photo Must!');return}if(!check250(pPhoto.files[0])||!check250(pAddr.files[0])||!check250(pAgeProof.files[0])||!check250(pPayShot.files[0]))return;let bib=getBib(age,gender);let a={id:Date.now(),name,dob,gender,age,phone:pPhone.value,emergency:pEmergency.value,sport:pSport.value,event:pEvent.value,etype:pEventType.value,bib,payStatus:'Pending',dobStatus:document.getElementById('aiResult').innerText.includes('Verified')?'AI Verified':'Pending - Admin Verify',results:{}};toData(pPhoto.files[0],photo=>{a.photo=photo;let done=()=>{if(pPayShot.files[0])toData(pPayShot.files[0],ps=>{a.payShot=ps;athletes.push(a);save();regMsg.innerHTML=`✅ Registered! Bib: <b>${bib}</b> ${gender=='Men'?'🔵 Blue':'🔴 Red'} Sport: ${a.sport}`});else{athletes.push(a);save();regMsg.innerHTML=`✅ Registered! Bib: <b>${bib}</b>`}};if(pAgeProof.files[0])toData(pAgeProof.files[0],ap=>{a.ageProof=ap;done()});else done()})}
-document.getElementById('pAgeProof').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;if(!check250(f))return;aiResult.innerHTML='🤖 AI Padichittu Irukku...';try{let {data:{text}}=await Tesseract.recognize(f,'eng');let m=text.match(/(\d{1,2}[-/.]\d{1,2}[-/.]\d{4})/);if(m){let docDob=m[0];let entered=pDob.value;if(entered){let d=new Date(entered);let fmt=`${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`;if(docDob.replace(/[/.]/g,'-')==fmt)aiResult.innerHTML=`✅ <b>DOB Verified With Document</b> - AI Found: ${docDob}`;else aiResult.innerHTML=`⚠️ <b>Mismatch!</b> Document: ${docDob} | Entered: ${fmt} - Admin Verify (Doubt Case)`}else aiResult.innerHTML=`🤖 AI Found DOB: ${docDob}`}else aiResult.innerHTML='⚠️ Photo Clear-a Illa - <b>Admin Verify & Approve</b> Pannuvanga (Doubt Case)'}catch(err){aiResult.innerHTML='⚠️ AI Padikka Mudiyala - Admin Verify Pannuvanga'}});
-function goRole(r){['public','admin','referee','official'].forEach(x=>{document.getElementById('view-'+x).classList.add('hidden');document.getElementById('tab-'+x).classList.remove('active')});document.getElementById('view-'+r).classList.remove('hidden');document.getElementById('tab-'+r).classList.add('active')}
-function login(role){let v=role=='admin'?adminPass.value:role=='referee'?refPass.value:offPass.value;if(v==pass[role]){if(role=='admin')adminPanel.classList.remove('hidden');if(role=='referee')refPanel.classList.remove('hidden');if(role=='official')offPanel.classList.remove('hidden');alert('Login Success!')}else alert('Wrong Password!')}
-function changePass(r){let v=r=='referee'?newRefPass.value:r=='official'?newOffPass.value:newAdminPass.value;if(!v)return alert('Password Type Pannunga');pass[r]=v;save();alert(r+' Password Changed!')}
-function saveSettings(){settings.name=sEventName.value||settings.name;settings.color=sColor.value;settings.org=sOrg.value||settings.org;save();eventNameLbl.innerText=settings.name;alert('Saved!')}
-function saveBank(){bank={bank:bBank.value,accName:bAccName.value,acc:bAcc.value,ifsc:bIfsc.value,branch:bBranch.value,upi:bUpi.value,qr:bank.qr};save();alert('Bank + QR Saved!')}
-function dropQR(e){e.preventDefault();let f=e.dataTransfer.files[0];if(!f)return;toData(f,d=>{bank.qr=d;save();alert('QR Dropped & Saved!')})}
-document.getElementById('payQRFile').addEventListener('change',e=>{let f=e.target.files[0];if(f)toData(f,d=>{bank.qr=d;save();alert('QR Uploaded!')})});
-function addEvent(){if(!eName.value)return;events.push({name:eName.value,attempts:parseInt(eAttempts.value),sport:settings.sport});save()}
-function verifyDOB(id,st){let a=athletes.find(x=>x.id==id);a.dobStatus=st;save()}
-function verifyPay(id,st){let a=athletes.find(x=>x.id==id);a.payStatus=st;save()}
-function saveResult(id,f,v){let a=athletes.find(x=>x.id==id);a.results[f]=v;save()}
-function render(){updateSportSelect();genLinks();document.getElementById('payQRView').innerHTML=bank.qr?`<img src="${bank.qr}" style="width:180px;border:2px solid #111"><p>Scan to Pay</p>`:'<p>No Payment QR Yet</p>';document.getElementById('bankView').innerHTML=bank.bank?`<b>Bank:</b> ${bank.bank} | <b>A/c:</b> ${bank.acc} | <b>IFSC:</b> ${bank.ifsc} | <b>Branch:</b> ${bank.branch} | <b>UPI:</b> ${bank.upi}`:'<p>Bank Details Not Added</p>';let filtered=settings.sport=='Both'?athletes:athletes.filter(a=>a.sport==settings.sport||a.sport=='Both');document.getElementById('athleteList').innerHTML=filtered.map(a=>`<div class="card" style="border-left:6px solid ${a.gender=='Men'?'#2563eb':'#dc2626'}"><b>${a.name}</b> <span class="${a.gender=='Men'?'bib-blue':'bib-red'}">${a.bib}</span> ${a.gender} | ${a.age} | ${a.sport} - ${a.event} | DOB: ${a.dob} <span class="badge ${a.dobStatus.includes('Verified')?'ok':'pend'}">${a.dobStatus}</span> <span class="badge ${a.payStatus=='Paid'?'ok':'pend'}">${a.payStatus}</span><br><img src="${a.photo||''}" style="width:60px;height:70px;object-fit:cover"><button onclick="showID(${a.id})">🪪 ID Card</button></div>`).join('')||'No Athletes Yet';document.getElementById('eventSetupList').innerHTML=events.map((e,i)=>`${e.name} - ${e.attempts} Attempts <button class="red" onclick="events.splice(${i},1);save()">Delete</button><br>`).join('');document.getElementById('dobList').innerHTML=athletes.map(a=>`<div>${a.name} - ${a.bib} - ${a.dobStatus} <button class="green" onclick="verifyDOB(${a.id},'Verified by Admin')">✅ Approve</button><button class="red" onclick="verifyDOB(${a.id},'Rejected - Re-Upload')">❌ Reject</button></div>`).join('');document.getElementById('payVerifyList').innerHTML=athletes.map(a=>`<div>${a.name} - ${a.bib} - ${a.payStatus} ${a.payShot?`<img src="${a.payShot}" style="width:80px">`:''} <button class="green" onclick="verifyPay(${a.id},'Paid')">Paid</button><button class="red" onclick="verifyPay(${a.id},'Rejected')">Reject</button></div>`).join('');let evFiltered=settings.sport=='Both'?events:events.filter(e=>e.sport==settings.sport||e.sport=='Both'||!e.sport);document.getElementById('refEvents').innerHTML=evFiltered.map(e=>{if(e.name.toLowerCase().includes('high')||e.name.toLowerCase().includes('pole')){return `<div class="card"><b>${e.name} - Height + 3 Chances</b>${filtered.map(a=>`<div>${a.name} ${a.bib} - Height: <input type="number" step="0.01" onchange="saveResult(${a.id},'${e.name}_height',this.value)"> Attempts: <input placeholder="O X O" onchange="saveResult(${a.id},'${e.name}_att',this.value)"> ${a.results[e.name+'_height']||''}</div>`).join('')}</div>`}else if(e.sport=='Swimming'||e.name.toLowerCase().includes('freestyle')||e.name.toLowerCase().includes('stroke')||e.name.toLowerCase().includes('butterfly')){return `<div class="card"><b>${e.name} - Swimming Time</b>${filtered.map(a=>`<div>${a.name} ${a.bib} - Time: <input type="text" placeholder="00:32.45" value="${a.results[e.name+'_time']||''}" onchange="saveResult(${a.id},'${e.name}_time',this.value)"> Lane: <input type="number" placeholder="Lane" value="${a.results[e.name+'_lane']||''}" onchange="saveResult(${a.id},'${e.name}_lane',this.value)"></div>`).join('')}</div>`}else{let cols='';for(let i=1;i<=e.attempts;i++)cols+=`<th>Att ${i}</th>`;return `<div class="card"><b>${e.name} - ${e.attempts} Attempts</b><table><tr><th>Athlete</th>${cols}</tr>${filtered.map(a=>{let cells='';for(let i=1;i<=e.attempts;i++)cells+=`<td><input type="text" value="${a.results[e.name+'_'+i]||''}" onchange="saveResult(${a.id},'${e.name}_${i}',this.value)"></td>`;return `<tr><td>${a.name} ${a.bib}</td>${cells}</tr>`}).join('')}</table></div>`}}).join('');document.getElementById('certList').innerHTML=filtered.map(a=>{let qr=`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=VERIFY-${a.bib}-${a.name}-Original`;return `<div class="card"><h3>🏆 Certificate - ${settings.name}</h3><p>Certify <b>${a.name}</b> - Bib <b>${a.bib}</b> - ${a.age} - ${a.sport} - ${a.event} - Participated</p><img src="${qr}"><p style="font-size:11px">Scan to Verify Original - QR Fixed!</p><p>${settings.org}</p><button onclick="window.print()">🖨️ Print Certificate</button></div>`}).join('');}
-function showID(id){let a=athletes.find(x=>x.id==id);let w=window.open('');w.document.write(`<div style="border:3px solid #111;padding:20px;text-align:center;font-family:Arial"><h2>${settings.name}</h2><img src="${a.photo}" style="width:110px;height:130px;object-fit:cover"><h3>${a.name}</h3><h1 style="background:${a.gender=='Men'?'#2563eb':'#dc2626'};color:#fff;display:inline-block;padding:5px 20px;border-radius:20px">${a.bib}</h1><p>${a.age} | ${a.gender} | ${a.sport} - ${a.event}</p><p>DOB: ${a.dob} | Emergency: ${a.emergency}</p><img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${a.bib}-${a.name}"><p>${settings.org}</p><button onclick="window.print()">Print ID</button></div>`)}
-goRole(initRole);render();
+let DB=JSON.parse(localStorage.getItem('mastersDB')||'{"entries":[],"events":[{"name":"Shot Put","att":6},{"name":"Long Jump","att":6},{"name":"High Jump","att":3}],"pass":{"admin":"admin123","ref":"ref123","off":"off123"}}');
+function showToast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2500)}
+function saveAll(){localStorage.setItem('mastersDB',JSON.stringify(DB));showToast('✅ Saved Successfully!');renderAll()}
+function go(role){
+document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
+['public','admin','referee','official'].forEach(r=>document.getElementById('p-'+r).style.display='none');
+document.getElementById('t-'+role).classList.add('active');document.getElementById('p-'+role).style.display='block';
+renderAll();
+}
+function renderAll(){renderEvents();renderPub();renderAdminLists();}
+function renderEvents(){
+let e=document.getElementById('fEvent');e.innerHTML='';DB.events.forEach(ev=>{let o=document.createElement('option');o.textContent=ev.name;e.appendChild(o)});
+let re=document.getElementById('refEvent');if(re){re.innerHTML='';DB.events.forEach(ev=>{let o=document.createElement('option');o.textContent=ev.name;e.appendChild(o);let o2=document.createElement('option');o2.textContent=ev.name;re.appendChild(o2)})}
+document.getElementById('evList').innerHTML=DB.events.map((ev,i)=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span>${ev.name} - ${ev.att} Attempts</span><button class="btn-red" onclick="delEvent(${i})">Delete</button></div>`).join('')||'No Events';
+}
+function register(){
+let n=document.getElementById('fName').value.trim(),d=document.getElementById('fDob').value;
+if(!n||!d){alert('Name + DOB Required');return}
+let bib='M'+(100+DB.entries.length+1);
+DB.entries.push({id:Date.now(),bib,name:n,dob:d,gender:document.getElementById('fGender').value,event:document.getElementById('fEvent').value,sport:document.getElementById('pubSport').value,phone:document.getElementById('fPhone').value,pay:document.getElementById('fPay').value,dobOk:false,payOk:false,results:{}});
+saveAll();document.getElementById('pubMsg').innerHTML=`<b style="color:green">✅ Registered! Bib: ${bib} - ${n}</b>`;document.getElementById('fName').value='';
+}
+function renderPub(){
+document.getElementById('pubList').innerHTML=DB.entries.map(e=>`<div style="padding:8px;border-bottom:1px solid #eee"><b>${e.bib} - ${e.name}</b> | ${e.event} | DOB: ${e.dob} ${e.dobOk?'<span class=badge>✅ DOB Verified</span>':'<span class=badge2>⏳ DOB Pending</span>'} ${e.payOk?'<span class=badge>✅ Paid</span>':'<span class=badge2>⏳ Pay Pending</span>'}</div>`).join('')||'No entries yet - Register above';
+}
+function adminLogin(){
+if(document.getElementById('aUser').value==='admin' && document.getElementById('aPass').value===DB.pass.admin){document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');renderAdminLists();showToast('Admin Login Success')}else alert('Wrong User ID / Password - admin / admin123');
+}
+function logoutAdmin(){document.getElementById('adminLoginBox').classList.remove('hidden');document.getElementById('adminPanel').classList.add('hidden')}
+function changePass(who){let v=document.getElementById(who==='ref'?'newRefPass':who==='off'?'newOffPass':'newAdminPass').value.trim();if(!v){alert('Enter new password');return}DB.pass[who]=v;saveAll();alert('Password Changed! New: '+v)}
+function addEvent(){let n=document.getElementById('evName').value.trim();if(!n){alert('Enter Event Name');return}DB.events.push({name:n,att:parseInt(document.getElementById('evAtt').value)});document.getElementById('evName').value='';saveAll()}
+function delEvent(i){if(confirm('Delete this event?')){DB.events.splice(i,1);saveAll()}}
+function renderAdminLists(){
+if(document.getElementById('adminPanel').classList.contains('hidden'))return;
+document.getElementById('dobList').innerHTML=DB.entries.map((e,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px solid #eee"><span style="flex:1">${e.bib} - ${e.name} - DOB: ${e.dob}</span><button class="btn-green" onclick="verifyDob(${i},true)">✅ Verify</button><button class="btn-red" onclick="verifyDob(${i},false)">❌ Reject</button></div>`).join('')||'No entries - Register in Public first';
+document.getElementById('payList').innerHTML=DB.entries.map((e,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px solid #eee"><span style="flex:1">${e.bib} - ${e.name} - Pay: ${e.pay||'No UTR'}</span><button class="btn-green" onclick="verifyPay(${i},true)">✅ Paid</button><button class="btn-red" onclick="verifyPay(${i},false)">❌ Not Paid</button></div>`).join('')||'No entries';
+document.getElementById('adminEntries').innerHTML=`<table><tr><th>Bib</th><th>Name</th><th>DOB</th><th>Event</th><th>Action</th></tr>${DB.entries.map((e,i)=>`<tr><td>${e.bib}</td><td><input value="${e.name}" onchange="editEntry(${i},'name',this.value)"></td><td><input type="date" value="${e.dob}" onchange="editEntry(${i},'dob',this.value)"></td><td><input value="${e.event}" onchange="editEntry(${i},'event',this.value)"></td><td><button class="btn-red" onclick="delEntry(${i})">Delete</button></td></tr>`).join('')}</table><p style="color:#16a34a;font-weight:700">✏️ Name / DOB / Event-a Direct-a Type Pannunga - Aprom Keela SAVE ALL CHANGES Click Pannunga!</p>`;
+}
+function editEntry(i,f,v){DB.entries[i][f]=v;showToast('✏️ Edited - Save All Changes Click Pannunga')}
+function delEntry(i){if(confirm('Delete this entry?')){DB.entries.splice(i,1);saveAll()}}
+function verifyDob(i,v){DB.entries[i].dobOk=v;saveAll()}
+function verifyPay(i,v){DB.entries[i].payOk=v;saveAll()}
+function refLogin(){if(document.getElementById('rPass').value===DB.pass.ref){document.getElementById('refLoginBox').classList.add('hidden');document.getElementById('refPanel').classList.remove('hidden');renderRef()}else alert('Wrong Referee Password')}
+function logoutRef(){document.getElementById('refLoginBox').classList.remove('hidden');document.getElementById('refPanel').classList.add('hidden')}
+function renderRef(){
+let evName=document.getElementById('refEvent').value;let ev=DB.events.find(x=>x.name===evName);if(!ev)return;
+let list=DB.entries.filter(e=>e.event===evName);
+let cols='';for(let a=1;a<=ev.att;a++)cols+=`<th>Att ${a}</th>`;
+document.getElementById('refTable').innerHTML=`<table><tr><th>Bib</th><th>Name</th>${cols}<th>Best</th></tr>${list.map(e=>{let idx=DB.entries.indexOf(e);let cells='';for(let a=1;a<=ev.att;a++){let val=(e.results&&e.results['a'+a])||'';cells+=`<td><input value="${val}" onchange="setResult(${idx},'a${a}',this.value)" placeholder="0.00"></td>`}let best=Math.max(0,...Object.values(e.results||{}).map(x=>parseFloat(x)||0));return `<tr><td>${e.bib}</td><td>${e.name}</td>${cells}<td><b>${best||'-'}</b></td></tr>`}).join('')}</table>${list.length?'':'<p>No athletes in this event - Register in Public first</p>'}`;
+}
+function setResult(idx,k,v){DB.entries[idx].results[k]=v;showToast('✏️ Result Typed - SAVE RESULTS Click Pannunga')}
+function offLogin(){if(document.getElementById('oPass').value===DB.pass.off){document.getElementById('offLoginBox').classList.add('hidden');document.getElementById('offPanel').classList.remove('hidden');document.getElementById('offList').innerHTML=DB.entries.map(e=>`<div style="padding:10px;border-bottom:1px solid #eee"><b>${e.bib} - ${e.name}</b> - ${e.event} - ${e.dobOk&&e.payOk?'✅ Ready for Certificate':'⏳ Pending Verification'} <button class="btn-orange" onclick="window.print()">🖨️ Print Certificate</button></div>`).join('')||'No entries'}else alert('Wrong Officials Password')}
+let init=new URLSearchParams(location.search).get('role')||'admin';go(init);
 </script></body></html>
