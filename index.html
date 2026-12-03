@@ -1,19 +1,20 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masters Championship - Fixed Full Code</title>
+<title>Masters Championship - High Jump Fix</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:10px;color:#111}
 .card{background:#fff;border-radius:12px;padding:16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 h1{font-size:22px}h2{margin:12px 0 6px;font-size:18px}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border:2px solid #94a3b8;border-radius:8px;font-size:15px;background:#fff}
-input:focus{border-color:#1d4ed8;outline:none}
+input,select{width:100%;padding:12px;margin:6px 0;border:2px solid #94a3b8;border-radius:8px;font-size:15px;background:#fff}
 button{padding:13px 16px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-size:15px}
-.btn-blue{background:#1d4ed8;color:#fff;width:100%}.btn-green{background:#16a34a;color:#fff}.btn-red{background:#dc2626;color:#fff;padding:7px 12px}.btn-orange{background:#ea580c;color:#fff}
+.btn-blue{background:#1d4ed8;color:#fff;width:100%}.btn-green{background:#16a34a;color:#fff}.btn-red{background:#dc2626;color:#fff;padding:7px 12px}.btn-orange{background:#ea580c;color:#fff}.btn-grey{background:#64748b;color:#fff;padding:7px 12px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{flex:1;background:#e2e8f0;padding:13px;border-radius:10px;text-align:center;cursor:pointer;font-weight:700}.tab.active{background:#111;color:#fff}
 table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #ddd;padding:8px;text-align:left;font-size:14px}th{background:#f8fafc}
 .badge{background:#dcfce7;padding:4px 8px;border-radius:20px;font-size:12px}.badge2{background:#fee2e2;padding:4px 8px;border-radius:20px;font-size:12px}
 .flex{display:flex;gap:8px}.flex>*{flex:1}.hidden{display:none!important}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:20px;z-index:99}
+.ev-row{display:flex;gap:6px;align-items:center;justify-content:space-between;padding:10px;border-bottom:1px solid #eee;flex-wrap:wrap}
+select.small{width:auto;padding:6px;margin:0}
 </style></head>
 <body>
 <h1>🏆 Masters Championship - Athletics</h1>
@@ -24,7 +25,6 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid
 <div class="tab" id="t-official" onclick="go('official')">🖨️ Officials</div>
 </div>
 
-<!-- PUBLIC -->
 <div id="p-public" class="card">
 <h2>📝 Public Entry</h2>
 <label>Sport</label><select id="pubSport"><option>Athletics</option><option>Swimming</option></select>
@@ -39,44 +39,32 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid
 <h3>Entries List</h3><div id="pubList"></div>
 </div>
 
-<!-- ADMIN -->
 <div id="p-admin" class="card">
 <h2>🔐 Admin Login</h2>
 <div id="adminLoginBox">
 <label>User ID</label><input id="aUser" value="admin">
 <label>Password</label><input id="aPass" type="password" value="admin123">
 <button class="btn-blue" onclick="adminLogin()">Login as Admin</button>
-<p style="color:#64748b;font-size:13px">User ID: admin / Password: admin123</p>
 </div>
 <div id="adminPanel" class="hidden">
 <div style="background:#fef3c7;padding:12px;border-radius:10px"><b>✅ Admin Logged In</b> <button class="btn-red" style="float:right" onclick="logoutAdmin()">Logout</button></div>
-
 <h2>🔑 Change Passwords</h2>
-<p style="font-size:13px;color:#64748b">Popup la Pudhu Password Type Pannunga - Save Aagidum</p>
 <div class="flex"><button class="btn-blue" onclick="changePassPopup('ref')">Change Referee Password</button><button class="btn-blue" onclick="changePassPopup('off')">Change Officials Password</button></div>
 <button class="btn-blue" onclick="changePassPopup('admin')" style="margin-top:8px">Change Admin Password</button>
-<p id="passShow" style="font-weight:700">Current - Admin: <span id="curAdmin"></span> | Ref: <span id="curRef"></span> | Off: <span id="curOff"></span></p>
+<p style="font-weight:700">Current - Admin: <span id="curAdmin"></span> | Ref: <span id="curRef"></span> | Off: <span id="curOff"></span></p>
 
 <h2>🏆 Event Setup</h2>
-<p style="color:#dc2626;font-weight:700">⬇️ Keela Button Click Pannunga - Popup Varum - Anga Name Type Pannunga ⬇️</p>
+<p style="color:#dc2626;font-weight:700">⬇️ ADD Button Click Pannunga - Popup la Name + Type + Attempts Type Pannunga ⬇️</p>
 <button class="btn-blue" style="background:#16a34a;font-size:18px;padding:16px" onclick="addEventPopup()">➕ + ADD NEW EVENT - CLICK HERE</button>
 <div id="evList" style="margin-top:10px"></div>
 
-<h2>✅ DOB Verification</h2>
-<div id="dobList"></div>
-
-<h2>💰 Payment Verification</h2>
-<div id="payList"></div>
-
-<h2>✏️ Edit / Delete Entries</h2>
-<div id="adminEntries"></div>
-
-<button class="btn-green" style="width:100%;margin-top:12px;padding:16px;font-size:17px" onclick="saveAll()">💾 SAVE ALL CHANGES - CLICK HERE</button>
-<p style="text-align:center;color:#16a34a;font-weight:700">↑ Idha Click Pannina Dhan Ellam Save Aagum ↑</p>
+<h2>✅ DOB Verification</h2><div id="dobList"></div>
+<h2>💰 Payment Verification</h2><div id="payList"></div>
+<h2>✏️ Edit / Delete Entries</h2><div id="adminEntries"></div>
+<button class="btn-green" style="width:100%;margin-top:12px;padding:16px;font-size:17px" onclick="saveAll()">💾 SAVE ALL CHANGES</button>
 </div>
 </div>
 
-<!-- REFEREE -->
 <div id="p-referee" class="card">
 <h2>🏁 Referee Login</h2>
 <div id="refLoginBox">
@@ -92,7 +80,6 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid
 </div>
 </div>
 
-<!-- OFFICIALS -->
 <div id="p-official" class="card">
 <h2>🖨️ Officials Login</h2>
 <div id="offLoginBox">
@@ -100,15 +87,12 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid
 <label>Password</label><input id="oPass" type="password" placeholder="Password: off123">
 <button class="btn-blue" onclick="offLogin()">Login as Officials</button>
 </div>
-<div id="offPanel" class="hidden">
-<p><b>✅ Officials Logged In</b></p>
-<div id="offList"></div>
-</div>
+<div id="offPanel" class="hidden"><p><b>✅ Officials Logged In</b></p><div id="offList"></div></div>
 </div>
 
 <div id="toast" class="toast hidden"></div>
 <script>
-let DB=JSON.parse(localStorage.getItem('mastersDB')||'{"entries":[],"events":[{"name":"Shot Put","att":6},{"name":"Long Jump","att":6},{"name":"High Jump","att":3}],"pass":{"admin":"admin123","ref":"ref123","off":"off123"}}');
+let DB=JSON.parse(localStorage.getItem('mastersDB')||'{"entries":[],"events":[{"name":"Shot Put","att":6,"type":"throws"},{"name":"Long Jump","att":6,"type":"throws"},{"name":"High Jump","att":3,"type":"vertical"},{"name":"Pole Vault","att":3,"type":"vertical"}],"pass":{"admin":"admin123","ref":"ref123","off":"off123"}}');
 function showToast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2500)}
 function saveAll(){localStorage.setItem('mastersDB',JSON.stringify(DB));showToast('✅ Saved Successfully!');renderAll()}
 function go(role){
@@ -118,16 +102,30 @@ document.getElementById('t-'+role).classList.add('active');document.getElementBy
 }
 function renderAll(){renderEvents();renderPub();renderAdminLists();updatePassShow()}
 function updatePassShow(){document.getElementById('curAdmin').textContent=DB.pass.admin;document.getElementById('curRef').textContent=DB.pass.ref;document.getElementById('curOff').textContent=DB.pass.off}
+function isVertical(ev){return ev.type==='vertical' || /high jump|pole vault/i.test(ev.name)}
 function renderEvents(){
 let e=document.getElementById('fEvent');e.innerHTML='';DB.events.forEach(ev=>{let o=document.createElement('option');o.textContent=ev.name;e.appendChild(o)});
 let re=document.getElementById('refEvent');if(re){re.innerHTML='';DB.events.forEach(ev=>{let o2=document.createElement('option');o2.textContent=ev.name;re.appendChild(o2)})}
-document.getElementById('evList').innerHTML=DB.events.map((ev,i)=>`<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee"><span><b>${ev.name}</b> - ${ev.att} Attempts</span><button class="btn-red" onclick="delEvent(${i})">Delete</button></div>`).join('')||'No Events';
+document.getElementById('evList').innerHTML=DB.events.map((ev,i)=>`
+<div class="ev-row">
+<span style="flex:1;min-width:140px"><b>${ev.name}</b><br>${isVertical(ev)?'<span style="color:#ea580c;font-weight:700">🔝 Vertical Jump - 3 Chances PER HEIGHT</span>':'<span style="color:#16a34a;font-weight:700">👉 '+ev.att+' Attempts Total</span>'}</span>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+${isVertical(ev)?'':`<button class="btn-grey" style="background:${ev.att==3?'#16a34a':'#64748b'}" onclick="setAttempts(${i},3)">3 Attempts</button><button class="btn-grey" style="background:${ev.att==6?'#16a34a':'#64748b'}" onclick="setAttempts(${i},6)">6 Attempts</button><button class="btn-orange" onclick="changeAttemptsPopup(${i})">✏️ Change</button>`}
+<button class="btn-grey" style="background:#7c3aed" onclick="toggleVertical(${i})">${isVertical(ev)?'Make Normal':'Make High Jump / Pole Vault Type'}</button>
+<button class="btn-red" onclick="delEvent(${i})">Delete</button>
+</div></div>`).join('')||'No Events';
+}
+function toggleVertical(i){DB.events[i].type=isVertical(DB.events[i])?'throws':'vertical';if(isVertical(DB.events[i]))DB.events[i].att=3;saveAll();alert('✅ '+DB.events[i].name+' - '+(isVertical(DB.events[i])?'Ippo Vertical Type - 3 Chances Per Height':'Ippo Normal Type'))}
+function setAttempts(i,att){DB.events[i].att=att;saveAll();alert('✅ '+DB.events[i].name+' - Ippo '+att+' Attempts!')}
+function changeAttemptsPopup(i){
+let a=prompt(DB.events[i].name+' - Attempts Evlo Venum? Ex: 3, 6 nu Type Pannunga', DB.events[i].att);
+if(!a) return; DB.events[i].att=parseInt(a)||3;saveAll();alert('✅ '+DB.events[i].name+' - '+DB.events[i].att+' Attempts a Maathiten!');
 }
 function register(){
 let n=document.getElementById('fName').value.trim(),d=document.getElementById('fDob').value;
 if(!n||!d){alert('Name + DOB Required');return}
 let bib='M'+(100+DB.entries.length+1);
-DB.entries.push({id:Date.now(),bib,name:n,dob:d,gender:document.getElementById('fGender').value,event:document.getElementById('fEvent').value,sport:document.getElementById('pubSport').value,phone:document.getElementById('fPhone').value,pay:document.getElementById('fPay').value,dobOk:false,payOk:false,results:{}});
+DB.entries.push({id:Date.now(),bib,name:n,dob:d,gender:document.getElementById('fGender').value,event:document.getElementById('fEvent').value,sport:document.getElementById('pubSport').value,phone:document.getElementById('fPhone').value,pay:document.getElementById('fPay').value,dobOk:false,payOk:false,results:{},heights:{}});
 saveAll();document.getElementById('pubMsg').innerHTML=`<b style="color:green">✅ Registered! Bib: ${bib} - ${n}</b>`;document.getElementById('fName').value='';
 }
 function renderPub(){
@@ -139,24 +137,23 @@ if(document.getElementById('aUser').value==='admin' && document.getElementById('
 function logoutAdmin(){document.getElementById('adminLoginBox').classList.remove('hidden');document.getElementById('adminPanel').classList.add('hidden')}
 function changePassPopup(who){
 let label=who==='ref'?'Referee':who==='off'?'Officials':'Admin';
-let v=prompt(label+' Pudhu Password Enna?','');
-if(!v){alert('Cancel Pannitinga');return}
+let v=prompt(label+' Pudhu Password Enna?',''); if(!v){alert('Cancel Pannitinga');return}
 DB.pass[who]=v;saveAll();alert('✅ '+label+' Password Changed! New: '+v);
 }
 function addEventPopup(){
-let n=prompt("New Event Name Enna? Ex: Javelin Throw","");
-if(!n){alert("Name Kudukkala - Cancel Aayiduchu");return}
-let a=prompt("Attempts Evlo? 3 Illa 6 nu Type Pannunga","6");
-if(!a) a="6";
-DB.events.push({name:n,att:parseInt(a)||6});saveAll();alert("✅ Added: "+n+" - "+a+" Attempts");
+let n=prompt("New Event Name Enna? Ex: Javelin Throw / Pole Vault","");
+if(!n){alert("Name Kudukkala - Cancel");return}
+let isV=confirm("Idhu High Jump / Pole Vault Maadhiri Vertical Event-a? \nOK = YES - Vertical (3 Chances Per Height) \nCancel = NO - Normal (3 / 6 Attempts Total)");
+let a="6"; if(!isV){ a=prompt("Attempts Evlo? 3 Illa 6 nu Type Pannunga","6"); if(!a) a="6"; } else { a="3"; }
+DB.events.push({name:n,att:parseInt(a)||6,type:isV?'vertical':'throws'});saveAll();alert("✅ Added: "+n+" - "+(isV?"3 Chances PER HEIGHT":""+a+" Attempts Total"));
 }
 function addEvent(){addEventPopup()}
 function delEvent(i){if(confirm('Delete this event?')){DB.events.splice(i,1);saveAll()}}
 function renderAdminLists(){
 if(document.getElementById('adminPanel').classList.contains('hidden'))return;
-document.getElementById('dobList').innerHTML=DB.entries.map((e,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px solid #eee"><span style="flex:1">${e.bib} - ${e.name} - DOB: ${e.dob} ${e.dobOk?'✅ Verified':''}</span><button class="btn-green" onclick="verifyDob(${i},true)">✅ Verify</button><button class="btn-red" onclick="verifyDob(${i},false)">❌ Reject</button></div>`).join('')||'No entries - Register in Public first';
+document.getElementById('dobList').innerHTML=DB.entries.map((e,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px solid #eee"><span style="flex:1">${e.bib} - ${e.name} - DOB: ${e.dob} ${e.dobOk?'✅ Verified':''}</span><button class="btn-green" onclick="verifyDob(${i},true)">✅ Verify</button><button class="btn-red" onclick="verifyDob(${i},false)">❌ Reject</button></div>`).join('')||'No entries';
 document.getElementById('payList').innerHTML=DB.entries.map((e,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px solid #eee"><span style="flex:1">${e.bib} - ${e.name} - Pay: ${e.pay||'No UTR'} ${e.payOk?'✅ Paid':''}</span><button class="btn-green" onclick="verifyPay(${i},true)">✅ Paid</button><button class="btn-red" onclick="verifyPay(${i},false)">❌ Not Paid</button></div>`).join('')||'No entries';
-document.getElementById('adminEntries').innerHTML=`<table><tr><th>Bib</th><th>Name</th><th>DOB</th><th>Event</th><th>Action</th></tr>${DB.entries.map((e,i)=>`<tr><td>${e.bib}</td><td><input value="${e.name}" onchange="editEntry(${i},'name',this.value)"></td><td><input type="date" value="${e.dob}" onchange="editEntry(${i},'dob',this.value)"></td><td><input value="${e.event}" onchange="editEntry(${i},'event',this.value)"></td><td><button class="btn-red" onclick="delEntry(${i})">Delete</button></td></tr>`).join('')}</table><p style="color:#16a34a;font-weight:700">✏️ Name / DOB / Event-a Direct-a Type Pannunga - Aprom Keela SAVE ALL CHANGES Click Pannunga!</p>`;
+document.getElementById('adminEntries').innerHTML=`<table><tr><th>Bib</th><th>Name</th><th>DOB</th><th>Event</th><th>Action</th></tr>${DB.entries.map((e,i)=>`<tr><td>${e.bib}</td><td><input value="${e.name}" onchange="editEntry(${i},'name',this.value)"></td><td><input type="date" value="${e.dob}" onchange="editEntry(${i},'dob',this.value)"></td><td><input value="${e.event}" onchange="editEntry(${i},'event',this.value)"></td><td><button class="btn-red" onclick="delEntry(${i})">Delete</button></td></tr>`).join('')}</table>`;
 }
 function editEntry(i,f,v){DB.entries[i][f]=v;showToast('✏️ Edited - SAVE ALL CHANGES Click Pannunga')}
 function delEntry(i){if(confirm('Delete this entry?')){DB.entries.splice(i,1);saveAll()}}
@@ -167,9 +164,18 @@ function logoutRef(){document.getElementById('refLoginBox').classList.remove('hi
 function renderRef(){
 let evName=document.getElementById('refEvent').value;let ev=DB.events.find(x=>x.name===evName);if(!ev)return;
 let list=DB.entries.filter(e=>e.event===evName);
-let cols='';for(let a=1;a<=ev.att;a++)cols+=`<th>Att ${a}</th>`;
-document.getElementById('refTable').innerHTML=`<table><tr><th>Bib</th><th>Name</th>${cols}<th>Best</th></tr>${list.map(e=>{let idx=DB.entries.indexOf(e);let cells='';for(let a=1;a<=ev.att;a++){let val=(e.results&&e.results['a'+a])||'';cells+=`<td><input value="${val}" onchange="setResult(${idx},'a${a}',this.value)" placeholder="0.00"></td>`}let best=Math.max(0,...Object.values(e.results||{}).map(x=>parseFloat(x)||0));return `<tr><td>${e.bib}</td><td>${e.name}</td>${cells}<td><b>${best||'-'}</b></td></tr>`}).join('')}</table>${list.length?'':'<p>No athletes in this event - Register in Public first</p>'}`;
+if(isVertical(ev)){
+let heights=['1.00','1.05','1.10','1.15','1.20','1.25','1.30','1.35','1.40','1.45','1.50','1.60','1.70','1.80','2.00','2.20','2.50','3.00','3.50','4.00'];
+let hHead=heights.map(h=>`<th>${h}m</th>`).join('');
+document.getElementById('refTable').innerHTML=`<p style="background:#fff7ed;padding:10px;border-radius:8px;font-weight:700">🔝 ${evName} - Ovvvoru Height-kkum 3 Chances! O = Clear ✅ | X = Fail ❌ | - = Pass (Skip)</p>
+<table><tr><th>Bib</th><th>Name</th>${hHead}<th>Best Height</th></tr>${list.map(e=>{let idx=DB.entries.indexOf(e);let cells=heights.map(h=>{let v=(e.heights&&e.heights[h])||'';return `<td><select class="small" onchange="setHeight(${idx},'${h}',this.value)"><option value="">-</option><option value="O" ${v==='O'?'selected':''}>O ✅</option><option value="X" ${v==='X'?'selected':''}>X ❌</option><option value="XX" ${v==='XX'?'selected':''}>XX</option><option value="XXX" ${v==='XXX'?'selected':''}>XXX Out</option></select></td>`}).join('');let best='-';for(let i=heights.length-1;i>=0;i--){if(e.heights&&e.heights[heights[i]]==='O'){best=heights[i]+'m';break}}return `<tr><td>${e.bib}</td><td>${e.name}</td>${cells}<td><b>${best}</b></td></tr>`}).join('')}</table>
+<p style="font-size:13px;color:#64748b">Example: 1.20m la O potta Clear! 1.25m la XXX potta Out! Best Height Auto Calculate Aagum!</p>${list.length?'':'<p>No athletes in this event - Register in Public first</p>'}`;
+return;
 }
+let cols='';for(let a=1;a<=ev.att;a++)cols+=`<th>Att ${a}</th>`;
+document.getElementById('refTable').innerHTML=`<table><tr><th>Bib</th><th>Name</th>${cols}<th>Best</th></tr>${list.map(e=>{let idx=DB.entries.indexOf(e);let cells='';for(let a=1;a<=ev.att;a++){let val=(e.results&&e.results['a'+a])||'';cells+=`<td><input value="${val}" onchange="setResult(${idx},'a${a}',this.value)" placeholder="0.00"></td>`}let best=Math.max(0,...Object.values(e.results||{}).map(x=>parseFloat(x)||0));return `<tr><td>${e.bib}</td><td>${e.name}</td>${cells}<td><b>${best||'-'}</b></td></tr>`}).join('')}</table>${list.length?'':'<p>No athletes in this event</p>'}`;
+}
+function setHeight(idx,h,v){if(!DB.entries[idx].heights)DB.entries[idx].heights={};DB.entries[idx].heights[h]=v;showToast('✅ Height Saved - SAVE RESULTS Click Pannunga')}
 function setResult(idx,k,v){DB.entries[idx].results[k]=v;showToast('✏️ Result Typed - SAVE RESULTS Click Pannunga')}
 function offLogin(){if(document.getElementById('oPass').value===DB.pass.off){document.getElementById('offLoginBox').classList.add('hidden');document.getElementById('offPanel').classList.remove('hidden');document.getElementById('offList').innerHTML=DB.entries.map(e=>`<div style="padding:10px;border-bottom:1px solid #eee"><b>${e.bib} - ${e.name}</b> - ${e.event} - ${e.dobOk&&e.payOk?'✅ Ready for Certificate':'⏳ Pending Verification'} <button class="btn-orange" onclick="window.print()">🖨️ Print Certificate</button></div>`).join('')||'No entries'}else alert('Wrong Officials Password')}
 let init=new URLSearchParams(location.search).get('role')||'admin';go(init);
