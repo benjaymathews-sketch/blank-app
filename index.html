@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masters Championship - High Jump Fix</title>
+<title>Masters Championship - Password Reset Fix</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:10px;color:#111}
 .card{background:#fff;border-radius:12px;padding:16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
@@ -15,6 +15,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:20px;z-index:99}
 .ev-row{display:flex;gap:6px;align-items:center;justify-content:space-between;padding:10px;border-bottom:1px solid #eee;flex-wrap:wrap}
 select.small{width:auto;padding:6px;margin:0}
+.reset-box{background:#fee2e2;border:2px dashed #dc2626;padding:12px;border-radius:10px;margin-top:12px;text-align:center}
 </style></head>
 <body>
 <h1>🏆 Masters Championship - Athletics</h1>
@@ -45,6 +46,11 @@ select.small{width:auto;padding:6px;margin:0}
 <label>User ID</label><input id="aUser" value="admin">
 <label>Password</label><input id="aPass" type="password" value="admin123">
 <button class="btn-blue" onclick="adminLogin()">Login as Admin</button>
+<div class="reset-box">
+<b style="color:#dc2626">⚠️ Ellam Password-um Marandhutingala?</b><br>
+<button onclick="resetAllPasswords()" style="background:#dc2626;color:#fff;width:100%;margin-top:8px;font-size:16px;padding:14px">🔴 FORGOT PASSWORD? RESET ALL - CLICK HERE</button>
+<p style="font-size:12px">Idha Click Panna Ellam Password-um Default-kku Varum. Entries Azhiyadhu - Password Mattum Reset Aagum!</p>
+</div>
 </div>
 <div id="adminPanel" class="hidden">
 <div style="background:#fef3c7;padding:12px;border-radius:10px"><b>✅ Admin Logged In</b> <button class="btn-red" style="float:right" onclick="logoutAdmin()">Logout</button></div>
@@ -52,12 +58,10 @@ select.small{width:auto;padding:6px;margin:0}
 <div class="flex"><button class="btn-blue" onclick="changePassPopup('ref')">Change Referee Password</button><button class="btn-blue" onclick="changePassPopup('off')">Change Officials Password</button></div>
 <button class="btn-blue" onclick="changePassPopup('admin')" style="margin-top:8px">Change Admin Password</button>
 <p style="font-weight:700">Current - Admin: <span id="curAdmin"></span> | Ref: <span id="curRef"></span> | Off: <span id="curOff"></span></p>
-
 <h2>🏆 Event Setup</h2>
 <p style="color:#dc2626;font-weight:700">⬇️ ADD Button Click Pannunga - Popup la Name + Type + Attempts Type Pannunga ⬇️</p>
 <button class="btn-blue" style="background:#16a34a;font-size:18px;padding:16px" onclick="addEventPopup()">➕ + ADD NEW EVENT - CLICK HERE</button>
 <div id="evList" style="margin-top:10px"></div>
-
 <h2>✅ DOB Verification</h2><div id="dobList"></div>
 <h2>💰 Payment Verification</h2><div id="payList"></div>
 <h2>✏️ Edit / Delete Entries</h2><div id="adminEntries"></div>
@@ -71,6 +75,7 @@ select.small{width:auto;padding:6px;margin:0}
 <label>User ID</label><input value="referee" readonly>
 <label>Password</label><input id="rPass" type="password" placeholder="Password: ref123">
 <button class="btn-blue" onclick="refLogin()">Login as Referee</button>
+<div class="reset-box"><b>Password Marandhutingala?</b><br><button onclick="resetAllPasswords()" style="background:#dc2626;color:#fff;width:100%;margin-top:8px">🔴 RESET ALL PASSWORDS</button></div>
 </div>
 <div id="refPanel" class="hidden">
 <p><b>✅ Referee Logged In</b> <button class="btn-red" onclick="logoutRef()">Logout</button></p>
@@ -86,6 +91,7 @@ select.small{width:auto;padding:6px;margin:0}
 <label>User ID</label><input value="official" readonly>
 <label>Password</label><input id="oPass" type="password" placeholder="Password: off123">
 <button class="btn-blue" onclick="offLogin()">Login as Officials</button>
+<div class="reset-box"><b>Password Marandhutingala?</b><br><button onclick="resetAllPasswords()" style="background:#dc2626;color:#fff;width:100%;margin-top:8px">🔴 RESET ALL PASSWORDS</button></div>
 </div>
 <div id="offPanel" class="hidden"><p><b>✅ Officials Logged In</b></p><div id="offList"></div></div>
 </div>
@@ -93,6 +99,16 @@ select.small{width:auto;padding:6px;margin:0}
 <div id="toast" class="toast hidden"></div>
 <script>
 let DB=JSON.parse(localStorage.getItem('mastersDB')||'{"entries":[],"events":[{"name":"Shot Put","att":6,"type":"throws"},{"name":"Long Jump","att":6,"type":"throws"},{"name":"High Jump","att":3,"type":"vertical"},{"name":"Pole Vault","att":3,"type":"vertical"}],"pass":{"admin":"admin123","ref":"ref123","off":"off123"}}');
+if(new URLSearchParams(location.search).get('reset')==='1'){DB.pass={admin:'admin123',ref:'ref123',off:'off123'};localStorage.setItem('mastersDB',JSON.stringify(DB));alert('✅ Passwords Reset! Admin: admin123 / Ref: ref123 / Off: off123');}
+function resetAllPasswords(){
+let c=prompt("Ellam Password-um Reset Panna YES nu Type Pannunga","YES");
+if(!c || c.toUpperCase()!=='YES'){alert('Cancel Pannitinga');return}
+DB.pass={admin:'admin123',ref:'ref123',off:'off123'};
+localStorage.setItem('mastersDB',JSON.stringify(DB));
+alert('✅ RESET DONE!\\nAdmin: admin123\\nReferee: ref123\\nOfficials: off123\\n\\nIppo Login Pannunga!');
+document.getElementById('aPass').value='admin123';document.getElementById('rPass').value='ref123';document.getElementById('oPass').value='off123';
+renderAll();
+}
 function showToast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2500)}
 function saveAll(){localStorage.setItem('mastersDB',JSON.stringify(DB));showToast('✅ Saved Successfully!');renderAll()}
 function go(role){
@@ -108,19 +124,16 @@ let e=document.getElementById('fEvent');e.innerHTML='';DB.events.forEach(ev=>{le
 let re=document.getElementById('refEvent');if(re){re.innerHTML='';DB.events.forEach(ev=>{let o2=document.createElement('option');o2.textContent=ev.name;re.appendChild(o2)})}
 document.getElementById('evList').innerHTML=DB.events.map((ev,i)=>`
 <div class="ev-row">
-<span style="flex:1;min-width:140px"><b>${ev.name}</b><br>${isVertical(ev)?'<span style="color:#ea580c;font-weight:700">🔝 Vertical Jump - 3 Chances PER HEIGHT</span>':'<span style="color:#16a34a;font-weight:700">👉 '+ev.att+' Attempts Total</span>'}</span>
+<span style="flex:1;min-width:140px"><b>${ev.name}</b><br>${isVertical(ev)?'<span style="color:#ea580c;font-weight:700">🔝 Vertical - 3 Chances PER HEIGHT</span>':'<span style="color:#16a34a;font-weight:700">👉 '+ev.att+' Attempts Total</span>'}</span>
 <div style="display:flex;gap:6px;flex-wrap:wrap">
 ${isVertical(ev)?'':`<button class="btn-grey" style="background:${ev.att==3?'#16a34a':'#64748b'}" onclick="setAttempts(${i},3)">3 Attempts</button><button class="btn-grey" style="background:${ev.att==6?'#16a34a':'#64748b'}" onclick="setAttempts(${i},6)">6 Attempts</button><button class="btn-orange" onclick="changeAttemptsPopup(${i})">✏️ Change</button>`}
-<button class="btn-grey" style="background:#7c3aed" onclick="toggleVertical(${i})">${isVertical(ev)?'Make Normal':'Make High Jump / Pole Vault Type'}</button>
+<button class="btn-grey" style="background:#7c3aed" onclick="toggleVertical(${i})">${isVertical(ev)?'Make Normal':'Make Vertical'}</button>
 <button class="btn-red" onclick="delEvent(${i})">Delete</button>
 </div></div>`).join('')||'No Events';
 }
-function toggleVertical(i){DB.events[i].type=isVertical(DB.events[i])?'throws':'vertical';if(isVertical(DB.events[i]))DB.events[i].att=3;saveAll();alert('✅ '+DB.events[i].name+' - '+(isVertical(DB.events[i])?'Ippo Vertical Type - 3 Chances Per Height':'Ippo Normal Type'))}
+function toggleVertical(i){DB.events[i].type=isVertical(DB.events[i])?'throws':'vertical';if(isVertical(DB.events[i]))DB.events[i].att=3;saveAll();alert('✅ '+DB.events[i].name+' - '+(isVertical(DB.events[i])?'Ippo Vertical - 3 Per Height':'Ippo Normal'))}
 function setAttempts(i,att){DB.events[i].att=att;saveAll();alert('✅ '+DB.events[i].name+' - Ippo '+att+' Attempts!')}
-function changeAttemptsPopup(i){
-let a=prompt(DB.events[i].name+' - Attempts Evlo Venum? Ex: 3, 6 nu Type Pannunga', DB.events[i].att);
-if(!a) return; DB.events[i].att=parseInt(a)||3;saveAll();alert('✅ '+DB.events[i].name+' - '+DB.events[i].att+' Attempts a Maathiten!');
-}
+function changeAttemptsPopup(i){let a=prompt(DB.events[i].name+' - Attempts Evlo?', DB.events[i].att);if(!a) return;DB.events[i].att=parseInt(a)||3;saveAll();alert('✅ '+DB.events[i].name+' - '+DB.events[i].att+' Attempts!')}
 function register(){
 let n=document.getElementById('fName').value.trim(),d=document.getElementById('fDob').value;
 if(!n||!d){alert('Name + DOB Required');return}
@@ -132,20 +145,19 @@ function renderPub(){
 document.getElementById('pubList').innerHTML=DB.entries.map(e=>`<div style="padding:8px;border-bottom:1px solid #eee"><b>${e.bib} - ${e.name}</b> | ${e.event} | DOB: ${e.dob} ${e.dobOk?'<span class=badge>✅ DOB Verified</span>':'<span class=badge2>⏳ DOB Pending</span>'} ${e.payOk?'<span class=badge>✅ Paid</span>':'<span class=badge2>⏳ Pay Pending</span>'}</div>`).join('')||'No entries yet - Register above';
 }
 function adminLogin(){
-if(document.getElementById('aUser').value==='admin' && document.getElementById('aPass').value===DB.pass.admin){document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');renderAdminLists();showToast('Admin Login Success')}else alert('Wrong User ID / Password - admin / '+DB.pass.admin);
+if(document.getElementById('aUser').value==='admin' && document.getElementById('aPass').value===DB.pass.admin){document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');renderAdminLists();showToast('Admin Login Success')}else alert('Wrong Admin Password! Current Password Enna-nu Theriyalana - Keela RESET Button Click Pannunga!');
 }
 function logoutAdmin(){document.getElementById('adminLoginBox').classList.remove('hidden');document.getElementById('adminPanel').classList.add('hidden')}
 function changePassPopup(who){
 let label=who==='ref'?'Referee':who==='off'?'Officials':'Admin';
-let v=prompt(label+' Pudhu Password Enna?',''); if(!v){alert('Cancel Pannitinga');return}
+let v=prompt(label+' Pudhu Password Enna?',''); if(!v){alert('Cancel');return}
 DB.pass[who]=v;saveAll();alert('✅ '+label+' Password Changed! New: '+v);
 }
 function addEventPopup(){
-let n=prompt("New Event Name Enna? Ex: Javelin Throw / Pole Vault","");
-if(!n){alert("Name Kudukkala - Cancel");return}
-let isV=confirm("Idhu High Jump / Pole Vault Maadhiri Vertical Event-a? \nOK = YES - Vertical (3 Chances Per Height) \nCancel = NO - Normal (3 / 6 Attempts Total)");
-let a="6"; if(!isV){ a=prompt("Attempts Evlo? 3 Illa 6 nu Type Pannunga","6"); if(!a) a="6"; } else { a="3"; }
-DB.events.push({name:n,att:parseInt(a)||6,type:isV?'vertical':'throws'});saveAll();alert("✅ Added: "+n+" - "+(isV?"3 Chances PER HEIGHT":""+a+" Attempts Total"));
+let n=prompt("New Event Name Enna? Ex: Javelin Throw / Pole Vault","");if(!n){alert("Cancel");return}
+let isV=confirm("Idhu High Jump / Pole Vault Maadhiri Vertical Event-a? OK = YES - Vertical (3 Per Height) Cancel = NO - Normal");
+let a="6"; if(!isV){ a=prompt("Attempts Evlo? 3 Illa 6","6"); if(!a) a="6"; } else { a="3"; }
+DB.events.push({name:n,att:parseInt(a)||6,type:isV?'vertical':'throws'});saveAll();alert("✅ Added: "+n+" - "+(isV?"3 Per Height":""+a+" Attempts"));
 }
 function addEvent(){addEventPopup()}
 function delEvent(i){if(confirm('Delete this event?')){DB.events.splice(i,1);saveAll()}}
@@ -159,7 +171,7 @@ function editEntry(i,f,v){DB.entries[i][f]=v;showToast('✏️ Edited - SAVE ALL
 function delEntry(i){if(confirm('Delete this entry?')){DB.entries.splice(i,1);saveAll()}}
 function verifyDob(i,v){DB.entries[i].dobOk=v;saveAll()}
 function verifyPay(i,v){DB.entries[i].payOk=v;saveAll()}
-function refLogin(){if(document.getElementById('rPass').value===DB.pass.ref){document.getElementById('refLoginBox').classList.add('hidden');document.getElementById('refPanel').classList.remove('hidden');renderRef()}else alert('Wrong Referee Password')}
+function refLogin(){if(document.getElementById('rPass').value===DB.pass.ref){document.getElementById('refLoginBox').classList.add('hidden');document.getElementById('refPanel').classList.remove('hidden');renderRef()}else alert('Wrong Referee Password! RESET Button Click Pannunga!')}
 function logoutRef(){document.getElementById('refLoginBox').classList.remove('hidden');document.getElementById('refPanel').classList.add('hidden')}
 function renderRef(){
 let evName=document.getElementById('refEvent').value;let ev=DB.events.find(x=>x.name===evName);if(!ev)return;
@@ -167,9 +179,8 @@ let list=DB.entries.filter(e=>e.event===evName);
 if(isVertical(ev)){
 let heights=['1.00','1.05','1.10','1.15','1.20','1.25','1.30','1.35','1.40','1.45','1.50','1.60','1.70','1.80','2.00','2.20','2.50','3.00','3.50','4.00'];
 let hHead=heights.map(h=>`<th>${h}m</th>`).join('');
-document.getElementById('refTable').innerHTML=`<p style="background:#fff7ed;padding:10px;border-radius:8px;font-weight:700">🔝 ${evName} - Ovvvoru Height-kkum 3 Chances! O = Clear ✅ | X = Fail ❌ | - = Pass (Skip)</p>
-<table><tr><th>Bib</th><th>Name</th>${hHead}<th>Best Height</th></tr>${list.map(e=>{let idx=DB.entries.indexOf(e);let cells=heights.map(h=>{let v=(e.heights&&e.heights[h])||'';return `<td><select class="small" onchange="setHeight(${idx},'${h}',this.value)"><option value="">-</option><option value="O" ${v==='O'?'selected':''}>O ✅</option><option value="X" ${v==='X'?'selected':''}>X ❌</option><option value="XX" ${v==='XX'?'selected':''}>XX</option><option value="XXX" ${v==='XXX'?'selected':''}>XXX Out</option></select></td>`}).join('');let best='-';for(let i=heights.length-1;i>=0;i--){if(e.heights&&e.heights[heights[i]]==='O'){best=heights[i]+'m';break}}return `<tr><td>${e.bib}</td><td>${e.name}</td>${cells}<td><b>${best}</b></td></tr>`}).join('')}</table>
-<p style="font-size:13px;color:#64748b">Example: 1.20m la O potta Clear! 1.25m la XXX potta Out! Best Height Auto Calculate Aagum!</p>${list.length?'':'<p>No athletes in this event - Register in Public first</p>'}`;
+document.getElementById('refTable').innerHTML=`<p style="background:#fff7ed;padding:10px;border-radius:8px;font-weight:700">🔝 ${evName} - Ovvvoru Height-kkum 3 Chances! O = Clear ✅ | X = Fail ❌</p>
+<table><tr><th>Bib</th><th>Name</th>${hHead}<th>Best</th></tr>${list.map(e=>{let idx=DB.entries.indexOf(e);let cells=heights.map(h=>{let v=(e.heights&&e.heights[h])||'';return `<td><select class="small" onchange="setHeight(${idx},'${h}',this.value)"><option value="">-</option><option value="O" ${v==='O'?'selected':''}>O ✅</option><option value="X" ${v==='X'?'selected':''}>X ❌</option><option value="XX" ${v==='XX'?'selected':''}>XX</option><option value="XXX" ${v==='XXX'?'selected':''}>XXX Out</option></select></td>`}).join('');let best='-';for(let i=heights.length-1;i>=0;i--){if(e.heights&&e.heights[heights[i]]==='O'){best=heights[i]+'m';break}}return `<tr><td>${e.bib}</td><td>${e.name}</td>${cells}<td><b>${best}</b></td></tr>`}).join('')}</table>${list.length?'':'<p>No athletes in this event</p>'}`;
 return;
 }
 let cols='';for(let a=1;a<=ev.att;a++)cols+=`<th>Att ${a}</th>`;
@@ -177,6 +188,6 @@ document.getElementById('refTable').innerHTML=`<table><tr><th>Bib</th><th>Name</
 }
 function setHeight(idx,h,v){if(!DB.entries[idx].heights)DB.entries[idx].heights={};DB.entries[idx].heights[h]=v;showToast('✅ Height Saved - SAVE RESULTS Click Pannunga')}
 function setResult(idx,k,v){DB.entries[idx].results[k]=v;showToast('✏️ Result Typed - SAVE RESULTS Click Pannunga')}
-function offLogin(){if(document.getElementById('oPass').value===DB.pass.off){document.getElementById('offLoginBox').classList.add('hidden');document.getElementById('offPanel').classList.remove('hidden');document.getElementById('offList').innerHTML=DB.entries.map(e=>`<div style="padding:10px;border-bottom:1px solid #eee"><b>${e.bib} - ${e.name}</b> - ${e.event} - ${e.dobOk&&e.payOk?'✅ Ready for Certificate':'⏳ Pending Verification'} <button class="btn-orange" onclick="window.print()">🖨️ Print Certificate</button></div>`).join('')||'No entries'}else alert('Wrong Officials Password')}
+function offLogin(){if(document.getElementById('oPass').value===DB.pass.off){document.getElementById('offLoginBox').classList.add('hidden');document.getElementById('offPanel').classList.remove('hidden');document.getElementById('offList').innerHTML=DB.entries.map(e=>`<div style="padding:10px;border-bottom:1px solid #eee"><b>${e.bib} - ${e.name}</b> - ${e.event} - ${e.dobOk&&e.payOk?'✅ Ready for Certificate':'⏳ Pending Verification'} <button class="btn-orange" onclick="window.print()">🖨️ Print Certificate</button></div>`).join('')||'No entries'}else alert('Wrong Officials Password! RESET Button Click Pannunga!')}
 let init=new URLSearchParams(location.search).get('role')||'admin';go(init);
 </script></body></html>
