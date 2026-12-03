@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masters Championship - Fixed</title>
+<title>Masters Championship - Fixed Full Code</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:10px;color:#111}
 .card{background:#fff;border-radius:12px;padding:16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-h2{margin:5px 0}input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff}
-button{padding:12px 16px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-size:15px}
-.btn-blue{background:#1d4ed8;color:#fff;width:100%}.btn-green{background:#16a34a;color:#fff}.btn-red{background:#dc2626;color:#fff;padding:6px 12px}.btn-orange{background:#ea580c;color:#fff}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{flex:1;background:#e2e8f0;padding:12px;border-radius:10px;text-align:center;cursor:pointer;font-weight:700}.tab.active{background:#111;color:#fff}
+h1{font-size:22px}h2{margin:12px 0 6px;font-size:18px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:2px solid #94a3b8;border-radius:8px;font-size:15px;background:#fff}
+input:focus{border-color:#1d4ed8;outline:none}
+button{padding:13px 16px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-size:15px}
+.btn-blue{background:#1d4ed8;color:#fff;width:100%}.btn-green{background:#16a34a;color:#fff}.btn-red{background:#dc2626;color:#fff;padding:7px 12px}.btn-orange{background:#ea580c;color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{flex:1;background:#e2e8f0;padding:13px;border-radius:10px;text-align:center;cursor:pointer;font-weight:700}.tab.active{background:#111;color:#fff}
 table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #ddd;padding:8px;text-align:left;font-size:14px}th{background:#f8fafc}
 .badge{background:#dcfce7;padding:4px 8px;border-radius:20px;font-size:12px}.badge2{background:#fee2e2;padding:4px 8px;border-radius:20px;font-size:12px}
 .flex{display:flex;gap:8px}.flex>*{flex:1}.hidden{display:none!important}
@@ -31,7 +33,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid
 <label>Gender</label><select id="fGender"><option>Male</option><option>Female</option></select>
 <label>Event</label><select id="fEvent"></select>
 <label>Phone</label><input id="fPhone" placeholder="98765 43210">
-<label>Payment UTR / Screenshot Note</label><input id="fPay" placeholder="Ex: UTR 123456">
+<label>Payment UTR</label><input id="fPay" placeholder="Ex: UTR 123456">
 <button class="btn-blue" onclick="register()">✅ REGISTER & SAVE</button>
 <p id="pubMsg"></p>
 <h3>Entries List</h3><div id="pubList"></div>
@@ -49,16 +51,18 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid
 <div id="adminPanel" class="hidden">
 <div style="background:#fef3c7;padding:12px;border-radius:10px"><b>✅ Admin Logged In</b> <button class="btn-red" style="float:right" onclick="logoutAdmin()">Logout</button></div>
 
-<h2>🔑 Change Passwords - Admin Only</h2>
-<div class="flex"><input id="newRefPass" placeholder="New Referee Password"><button class="btn-blue" onclick="changePass('ref')">Change Referee</button></div>
-<div class="flex"><input id="newOffPass" placeholder="New Officials Password"><button class="btn-blue" onclick="changePass('off')">Change Officials</button></div>
-<div class="flex"><input id="newAdminPass" placeholder="New Admin Password"><button class="btn-blue" onclick="changePass('admin')">Change Admin</button></div>
+<h2>🔑 Change Passwords</h2>
+<p style="font-size:13px;color:#64748b">Popup la Pudhu Password Type Pannunga - Save Aagidum</p>
+<div class="flex"><button class="btn-blue" onclick="changePassPopup('ref')">Change Referee Password</button><button class="btn-blue" onclick="changePassPopup('off')">Change Officials Password</button></div>
+<button class="btn-blue" onclick="changePassPopup('admin')" style="margin-top:8px">Change Admin Password</button>
+<p id="passShow" style="font-weight:700">Current - Admin: <span id="curAdmin"></span> | Ref: <span id="curRef"></span> | Off: <span id="curOff"></span></p>
 
-<h2>🏆 Event Setup - Attempts Admin Decide</h2>
-<div class="flex"><input id="evName" placeholder="Event Name - Ex: Shot Put"><select id="evAtt"><option value="3">3 Attempts</option><option value="6" selected>6 Attempts</option></select><button class="btn-blue" onclick="addEvent()">+ Add Event</button></div>
-<div id="evList"></div>
+<h2>🏆 Event Setup</h2>
+<p style="color:#dc2626;font-weight:700">⬇️ Keela Button Click Pannunga - Popup Varum - Anga Name Type Pannunga ⬇️</p>
+<button class="btn-blue" style="background:#16a34a;font-size:18px;padding:16px" onclick="addEventPopup()">➕ + ADD NEW EVENT - CLICK HERE</button>
+<div id="evList" style="margin-top:10px"></div>
 
-<h2>✅ DOB Verification - AI + Admin</h2>
+<h2>✅ DOB Verification</h2>
 <div id="dobList"></div>
 
 <h2>💰 Payment Verification</h2>
@@ -67,8 +71,8 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid
 <h2>✏️ Edit / Delete Entries</h2>
 <div id="adminEntries"></div>
 
-<button class="btn-green" style="width:100%;margin-top:12px;padding:16px;font-size:17px" onclick="saveAll()">💾 SAVE ALL CHANGES</button>
-<p style="text-align:center;color:#16a34a;font-weight:700">↑ Indha Button-a Press Panna Dhan Ellam Save Aagum ↑</p>
+<button class="btn-green" style="width:100%;margin-top:12px;padding:16px;font-size:17px" onclick="saveAll()">💾 SAVE ALL CHANGES - CLICK HERE</button>
+<p style="text-align:center;color:#16a34a;font-weight:700">↑ Idha Click Pannina Dhan Ellam Save Aagum ↑</p>
 </div>
 </div>
 
@@ -110,14 +114,14 @@ function saveAll(){localStorage.setItem('mastersDB',JSON.stringify(DB));showToas
 function go(role){
 document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
 ['public','admin','referee','official'].forEach(r=>document.getElementById('p-'+r).style.display='none');
-document.getElementById('t-'+role).classList.add('active');document.getElementById('p-'+role).style.display='block';
-renderAll();
+document.getElementById('t-'+role).classList.add('active');document.getElementById('p-'+role).style.display='block';renderAll();
 }
-function renderAll(){renderEvents();renderPub();renderAdminLists();}
+function renderAll(){renderEvents();renderPub();renderAdminLists();updatePassShow()}
+function updatePassShow(){document.getElementById('curAdmin').textContent=DB.pass.admin;document.getElementById('curRef').textContent=DB.pass.ref;document.getElementById('curOff').textContent=DB.pass.off}
 function renderEvents(){
 let e=document.getElementById('fEvent');e.innerHTML='';DB.events.forEach(ev=>{let o=document.createElement('option');o.textContent=ev.name;e.appendChild(o)});
-let re=document.getElementById('refEvent');if(re){re.innerHTML='';DB.events.forEach(ev=>{let o=document.createElement('option');o.textContent=ev.name;e.appendChild(o);let o2=document.createElement('option');o2.textContent=ev.name;re.appendChild(o2)})}
-document.getElementById('evList').innerHTML=DB.events.map((ev,i)=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span>${ev.name} - ${ev.att} Attempts</span><button class="btn-red" onclick="delEvent(${i})">Delete</button></div>`).join('')||'No Events';
+let re=document.getElementById('refEvent');if(re){re.innerHTML='';DB.events.forEach(ev=>{let o2=document.createElement('option');o2.textContent=ev.name;re.appendChild(o2)})}
+document.getElementById('evList').innerHTML=DB.events.map((ev,i)=>`<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee"><span><b>${ev.name}</b> - ${ev.att} Attempts</span><button class="btn-red" onclick="delEvent(${i})">Delete</button></div>`).join('')||'No Events';
 }
 function register(){
 let n=document.getElementById('fName').value.trim(),d=document.getElementById('fDob').value;
@@ -130,19 +134,31 @@ function renderPub(){
 document.getElementById('pubList').innerHTML=DB.entries.map(e=>`<div style="padding:8px;border-bottom:1px solid #eee"><b>${e.bib} - ${e.name}</b> | ${e.event} | DOB: ${e.dob} ${e.dobOk?'<span class=badge>✅ DOB Verified</span>':'<span class=badge2>⏳ DOB Pending</span>'} ${e.payOk?'<span class=badge>✅ Paid</span>':'<span class=badge2>⏳ Pay Pending</span>'}</div>`).join('')||'No entries yet - Register above';
 }
 function adminLogin(){
-if(document.getElementById('aUser').value==='admin' && document.getElementById('aPass').value===DB.pass.admin){document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');renderAdminLists();showToast('Admin Login Success')}else alert('Wrong User ID / Password - admin / admin123');
+if(document.getElementById('aUser').value==='admin' && document.getElementById('aPass').value===DB.pass.admin){document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');renderAdminLists();showToast('Admin Login Success')}else alert('Wrong User ID / Password - admin / '+DB.pass.admin);
 }
 function logoutAdmin(){document.getElementById('adminLoginBox').classList.remove('hidden');document.getElementById('adminPanel').classList.add('hidden')}
-function changePass(who){let v=document.getElementById(who==='ref'?'newRefPass':who==='off'?'newOffPass':'newAdminPass').value.trim();if(!v){alert('Enter new password');return}DB.pass[who]=v;saveAll();alert('Password Changed! New: '+v)}
-function addEvent(){let n=document.getElementById('evName').value.trim();if(!n){alert('Enter Event Name');return}DB.events.push({name:n,att:parseInt(document.getElementById('evAtt').value)});document.getElementById('evName').value='';saveAll()}
+function changePassPopup(who){
+let label=who==='ref'?'Referee':who==='off'?'Officials':'Admin';
+let v=prompt(label+' Pudhu Password Enna?','');
+if(!v){alert('Cancel Pannitinga');return}
+DB.pass[who]=v;saveAll();alert('✅ '+label+' Password Changed! New: '+v);
+}
+function addEventPopup(){
+let n=prompt("New Event Name Enna? Ex: Javelin Throw","");
+if(!n){alert("Name Kudukkala - Cancel Aayiduchu");return}
+let a=prompt("Attempts Evlo? 3 Illa 6 nu Type Pannunga","6");
+if(!a) a="6";
+DB.events.push({name:n,att:parseInt(a)||6});saveAll();alert("✅ Added: "+n+" - "+a+" Attempts");
+}
+function addEvent(){addEventPopup()}
 function delEvent(i){if(confirm('Delete this event?')){DB.events.splice(i,1);saveAll()}}
 function renderAdminLists(){
 if(document.getElementById('adminPanel').classList.contains('hidden'))return;
-document.getElementById('dobList').innerHTML=DB.entries.map((e,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px solid #eee"><span style="flex:1">${e.bib} - ${e.name} - DOB: ${e.dob}</span><button class="btn-green" onclick="verifyDob(${i},true)">✅ Verify</button><button class="btn-red" onclick="verifyDob(${i},false)">❌ Reject</button></div>`).join('')||'No entries - Register in Public first';
-document.getElementById('payList').innerHTML=DB.entries.map((e,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px solid #eee"><span style="flex:1">${e.bib} - ${e.name} - Pay: ${e.pay||'No UTR'}</span><button class="btn-green" onclick="verifyPay(${i},true)">✅ Paid</button><button class="btn-red" onclick="verifyPay(${i},false)">❌ Not Paid</button></div>`).join('')||'No entries';
+document.getElementById('dobList').innerHTML=DB.entries.map((e,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px solid #eee"><span style="flex:1">${e.bib} - ${e.name} - DOB: ${e.dob} ${e.dobOk?'✅ Verified':''}</span><button class="btn-green" onclick="verifyDob(${i},true)">✅ Verify</button><button class="btn-red" onclick="verifyDob(${i},false)">❌ Reject</button></div>`).join('')||'No entries - Register in Public first';
+document.getElementById('payList').innerHTML=DB.entries.map((e,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:8px;border-bottom:1px solid #eee"><span style="flex:1">${e.bib} - ${e.name} - Pay: ${e.pay||'No UTR'} ${e.payOk?'✅ Paid':''}</span><button class="btn-green" onclick="verifyPay(${i},true)">✅ Paid</button><button class="btn-red" onclick="verifyPay(${i},false)">❌ Not Paid</button></div>`).join('')||'No entries';
 document.getElementById('adminEntries').innerHTML=`<table><tr><th>Bib</th><th>Name</th><th>DOB</th><th>Event</th><th>Action</th></tr>${DB.entries.map((e,i)=>`<tr><td>${e.bib}</td><td><input value="${e.name}" onchange="editEntry(${i},'name',this.value)"></td><td><input type="date" value="${e.dob}" onchange="editEntry(${i},'dob',this.value)"></td><td><input value="${e.event}" onchange="editEntry(${i},'event',this.value)"></td><td><button class="btn-red" onclick="delEntry(${i})">Delete</button></td></tr>`).join('')}</table><p style="color:#16a34a;font-weight:700">✏️ Name / DOB / Event-a Direct-a Type Pannunga - Aprom Keela SAVE ALL CHANGES Click Pannunga!</p>`;
 }
-function editEntry(i,f,v){DB.entries[i][f]=v;showToast('✏️ Edited - Save All Changes Click Pannunga')}
+function editEntry(i,f,v){DB.entries[i][f]=v;showToast('✏️ Edited - SAVE ALL CHANGES Click Pannunga')}
 function delEntry(i){if(confirm('Delete this entry?')){DB.entries.splice(i,1);saveAll()}}
 function verifyDob(i,v){DB.entries[i].dobOk=v;saveAll()}
 function verifyPay(i,v){DB.entries[i].payOk=v;saveAll()}
