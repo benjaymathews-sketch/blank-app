@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Masters Championship - Separate Links - Final</title>
+<title>Masters Championship - Clean Links - Final</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:10px;color:#111}
 .card{background:#fff;border-radius:12px;padding:16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
@@ -44,12 +44,17 @@ select.small{width:auto;padding:6px;margin:0}input.small{width:90px;padding:8px;
 <button id="btnTA" class="lang-btn" onclick="setLang('ta')">🇮🇳 தமிழ்</button>
 </div>
 <div id="roleBanner" class="role-banner" style="background:#111;color:#fff">Loading...</div>
-<div style="background:#dc2626;color:#fff;padding:12px;border-radius:10px;text-align:center;margin-bottom:10px"><b>⚠️ Only 5 Events Varudha? Click Here 👇</b><br><button onclick="hardReset()" style="background:#fff;color:#dc2626;margin-top:8px;width:100%">🔴 CLEAR OLD DATA & LOAD ALL 40 EVENTS</button></div>
-<h1>🏆 Masters Championship - Athletics + Swimming</h1>
-<div style="background:#dcfce7;padding:12px;border-radius:8px;font-weight:700;text-align:center;font-size:16px">Total Events: <span id="totalEventsTop">...</span> | Athletics: <span id="athCountTop">...</span> | Swimming: <span id="swmCountTop">...</span> | Fee: ₹<span id="feeTop">500</span> | Public Showing: <span id="publicShowingTop" style="color:#dc2626">All</span></div>
 
-<!-- TABS - Admin-ku Mattum Ellam Kaattum, Vera Role-ku Oru Tab Mattum Kaattum -->
-<div class="tabs" id="mainTabs">
+<!-- HARD RESET + TOP STATS - ADMIN LINK LA MATTUM KAATTUM - Vera Link la Maranjidum -->
+<div id="adminOnlyTop" style="display:none">
+<div style="background:#dc2626;color:#fff;padding:12px;border-radius:10px;text-align:center;margin-bottom:10px"><b>⚠️ Admin Only - Only 5 Events Varudha? Click Here 👇</b><br><button onclick="hardReset()" style="background:#fff;color:#dc2626;margin-top:8px;width:100%">🔴 CLEAR OLD DATA & LOAD ALL 40 EVENTS</button></div>
+<div style="background:#dcfce7;padding:12px;border-radius:8px;font-weight:700;text-align:center;font-size:16px">Total Events: <span id="totalEventsTop">...</span> | Athletics: <span id="athCountTop">...</span> | Swimming: <span id="swmCountTop">...</span> | Fee: ₹<span id="feeTop">500</span> | Public Showing: <span id="publicShowingTop" style="color:#dc2626">All</span></div>
+</div>
+
+<h1>🏆 Masters Championship - Athletics + Swimming</h1>
+
+<!-- TABS - ADMIN LINK LA MATTUM 4 TABS KAATTUM - Vera Link la Tab-e Illa! -->
+<div class="tabs" id="mainTabs" style="display:none">
 <div class="tab" id="t-public" onclick="go('public')">🌐 Public</div>
 <div class="tab" id="t-admin" onclick="go('admin')">🔐 Admin</div>
 <div class="tab" id="t-referee" onclick="go('referee')">🏁 Referee</div>
@@ -57,15 +62,14 @@ select.small{width:auto;padding:6px;margin:0}input.small{width:90px;padding:8px;
 </div>
 <p id="roleHint" style="text-align:center;font-size:13px;color:#64748b"></p>
 
-<div id="p-public" class="card">
-<h2>📝 Public Entry</h2>
+<div id="p-public" class="card" style="display:none">
+<h2>📝 Public Entry - Public Link Only</h2>
 <div class="public-notice" id="publicNotice">🌐 Showing: All Sports</div>
 <label>Full Name *</label><input id="fName" placeholder="Ex: Ramesh Kumar">
 <label>DOB *</label><input id="fDob" type="date" onchange="showBibPreview()">
 <p id="bibPreview" style="font-weight:700;color:#16a34a"></p>
 <label>Gender</label><select id="fGender"><option>Male</option><option>Female</option></select>
 <h3>🏆 Select Events <span id="maxEvInfo" style="color:#dc2626"></span></h3>
-<p style="font-size:13px;color:#64748b">Admin selected sport events only will show here!</p>
 <div class="fee-box">💰 <b>Fee Per Event: ₹<span id="feePerEventShow">500</span></b> | Pay To UPI: <b id="upiPublicShow">Not Set</b></div>
 <div id="selectedCount" style="font-weight:700;background:#fef3c7;padding:10px;border-radius:8px">Selected: 0 / 3 Events</div>
 <div id="eventChecks"></div>
@@ -83,28 +87,26 @@ select.small{width:auto;padding:6px;margin:0}input.small{width:90px;padding:8px;
 <h3>Entries List</h3><div id="pubList"></div>
 </div>
 
-<div id="p-admin" class="card">
-<h2>🔐 Admin Login</h2>
+<div id="p-admin" class="card" style="display:none">
+<h2>🔐 Admin Login - Admin Link Only</h2>
 <div id="adminLoginBox">
 <label>User ID</label><input id="aUser" value="admin">
 <label>Password</label><input id="aPass" type="password" value="admin123">
 <button class="btn-blue" onclick="adminLogin()">Login as Admin</button>
-<div class="reset-box"><b style="color:#dc2626">⚠️ Forgot Password?</b><br><button onclick="resetAllPasswords()" style="background:#dc2626;color:#fff;width:100%;margin-top:8px">🔴 FORGOT PASSWORD? RESET ALL</button></div>
+<!-- RESET PASSWORD - ADMIN LINK LA MATTUM IRUKKUM -->
+<div class="reset-box admin-only-reset"><b style="color:#dc2626">⚠️ Forgot Password? - Admin Only</b><br><button onclick="resetAllPasswords()" style="background:#dc2626;color:#fff;width:100%;margin-top:8px">🔴 FORGOT PASSWORD? RESET ALL</button><p style="font-size:12px">Admin Mattum Idha Paakka Mudiyum - Vera Link la Idhu Varaadhu!</p></div>
 </div>
 <div id="adminPanel" class="hidden">
 <div style="background:#fef3c7;padding:12px;border-radius:10px"><b>✅ Admin Logged In - You Can See All Tabs!</b> <button class="btn-red" style="float:right" onclick="logoutAdmin()">Logout</button></div>
-
-<!-- ADMIN LINK SHARING - ADMIN MATTUM PAAPPANGA -->
 <div class="link-box">
 <h2 style="margin-top:0;color:#1d4ed8">🔗 SHARE LINKS - Admin Mattum Inga Paappaanga!</h2>
 <p style="font-size:13px">Admin - Indha Links-a Copy Panni Concerned Person-ku Anuppunga! Avanga Link-la Avanga Page Mattum Dhan Paappaanga!</p>
-<div class="link-row"><b>🔐 Admin Link - Admin-ku Mattum - Ellam Paakkalam:</b><input id="linkAdmin" readonly><button class="btn-blue" onclick="copyLink('linkAdmin')">📋 COPY ADMIN LINK</button></div>
-<div class="link-row"><b>🌐 Public Link - Ellarukkum Anuppalam - Public Mattum:</b><input id="linkPublic" readonly><button class="btn-green" onclick="copyLink('linkPublic')">📋 COPY PUBLIC LINK</button></div>
-<div class="link-row"><b>🏁 Referee Link - Referee-ku Mattum - Referee Mattum:</b><input id="linkRef" readonly><button class="btn-orange" onclick="copyLink('linkRef')">📋 COPY REFEREE LINK</button></div>
-<div class="link-row"><b>🖨️ Officials Link - Officials-ku Mattum - Officials Mattum:</b><input id="linkOff" readonly><button class="btn-grey" onclick="copyLink('linkOff')">📋 COPY OFFICIALS LINK</button></div>
-<p style="font-size:12px;background:#fff;padding:8px;border-radius:6px">⚠️ Referee Link-a Referee-ku Anuppa - Avanga Referee Page Mattum Dhan Paappaanga - Admin Page-a Paakka Mudiyadhu! Adhe Maadhiri Officials-um!</p>
+<div class="link-row"><b>🔐 Admin Link - Admin-ku Mattum:</b><input id="linkAdmin" readonly><button class="btn-blue" onclick="copyLink('linkAdmin')">📋 COPY ADMIN LINK</button></div>
+<div class="link-row"><b>🌐 Public Link - Ellarukkum Anuppalam:</b><input id="linkPublic" readonly><button class="btn-green" onclick="copyLink('linkPublic')">📋 COPY PUBLIC LINK</button></div>
+<div class="link-row"><b>🏁 Referee Link - Referee-ku Mattum:</b><input id="linkRef" readonly><button class="btn-orange" onclick="copyLink('linkRef')">📋 COPY REFEREE LINK</button></div>
+<div class="link-row"><b>🖨️ Officials Link - Officials-ku Mattum:</b><input id="linkOff" readonly><button class="btn-grey" onclick="copyLink('linkOff')">📋 COPY OFFICIALS LINK</button></div>
+<p style="font-size:12px;background:#fff;padding:8px;border-radius:6px">⚠️ Referee Link-a Referee-ku Anuppa - Avanga Referee Page Mattum Dhan Paappaanga!</p>
 </div>
-
 <div class="fee-edit-box">
 <h2 style="margin-top:0;color:#166534">💰 ENTRY FEE EDITING - ENABLED ✅</h2>
 <label style="font-size:16px">💰 Fee Per Event - ₹ Type Pannunga:</label>
@@ -122,7 +124,6 @@ select.small{width:auto;padding:6px;margin:0}input.small{width:90px;padding:8px;
 <div class="flex"><input id="upiInput" placeholder="Ex: 9876543210@okhdfcbank"><button class="btn-green" onclick="saveUPI()">💾 SAVE UPI</button></div>
 <p>Saved UPI: <b id="upiShow">Not Set</b></p>
 </div>
-
 <h2>🔑 Change Passwords</h2>
 <div class="flex"><button class="btn-blue" onclick="changePassPopup('ref')">Change Referee Password</button><button class="btn-blue" onclick="changePassPopup('off')">Change Officials Password</button></div>
 <button class="btn-blue" onclick="changePassPopup('admin')" style="margin-top:8px">Change Admin Password</button>
@@ -159,14 +160,15 @@ select.small{width:auto;padding:6px;margin:0}input.small{width:90px;padding:8px;
 </div>
 </div>
 
-<div id="p-referee" class="card">
+<div id="p-referee" class="card" style="display:none">
 <h2>🏁 Referee Login - Referee Link Only</h2>
-<p style="background:#fff7ed;padding:10px;border-radius:8px;font-size:13px">Referee - Neenga Referee Page Mattum Dhan Paakka Mudiyum. Admin / Public Page-a Paakka Mudiyadhu.</p>
+<p style="background:#fff7ed;padding:10px;border-radius:8px;font-size:13px">Referee - Neenga Referee Page Mattum Dhan Paakka Mudiyum. Admin / Public Page-a Paakka Mudiyadhu. Password Marandha Admin kitta Kelunga - Inga Reset Button Illa!</p>
 <div id="refLoginBox">
 <label>User ID</label><input value="referee" readonly>
-<label>Password</label><input id="rPass" type="password" placeholder="Password: ref123">
+<label>Password</label><input id="rPass" type="password" placeholder="Password: ref123 - Admin kitta Kelunga">
 <button class="btn-blue" onclick="refLogin()">Login as Referee</button>
-<div class="reset-box"><button onclick="resetAllPasswords()" style="background:#dc2626;color:#fff;width:100%">🔴 RESET ALL PASSWORDS</button></div>
+<!-- NO RESET BUTTON HERE - Admin Mattum Reset Panna Mudiyum -->
+<p style="font-size:12px;text-align:center;color:#64748b;margin-top:10px">🔒 Password Marandha? Admin-a Contact Pannunga. Reset Option Admin Link la Mattum Dhan Irukku!</p>
 </div>
 <div id="refPanel" class="hidden">
 <p><b>✅ Referee Logged In</b> <button class="btn-red" onclick="logoutRef()">Logout</button></p>
@@ -177,14 +179,15 @@ select.small{width:auto;padding:6px;margin:0}input.small{width:90px;padding:8px;
 </div>
 </div>
 
-<div id="p-official" class="card">
+<div id="p-official" class="card" style="display:none">
 <h2>🖨️ Officials Login - Officials Link Only</h2>
-<p style="background:#eff6ff;padding:10px;border-radius:8px;font-size:13px">Officials - Neenga Officials Page Mattum Dhan Paakka Mudiyum.</p>
+<p style="background:#eff6ff;padding:10px;border-radius:8px;font-size:13px">Officials - Neenga Officials Page Mattum Dhan Paakka Mudiyum. Password Marandha Admin kitta Kelunga!</p>
 <div id="offLoginBox">
 <label>User ID</label><input value="official" readonly>
-<label>Password</label><input id="oPass" type="password" placeholder="Password: off123">
+<label>Password</label><input id="oPass" type="password" placeholder="Password: off123 - Admin kitta Kelunga">
 <button class="btn-blue" onclick="offLogin()">Login as Officials</button>
-<div class="reset-box"><button onclick="resetAllPasswords()" style="background:#dc2626;color:#fff;width:100%">🔴 RESET ALL PASSWORDS</button></div>
+<!-- NO RESET BUTTON HERE -->
+<p style="font-size:12px;text-align:center;color:#64748b;margin-top:10px">🔒 Password Marandha? Admin-a Contact Pannunga. Reset Option Admin Link la Mattum Dhan Irukku!</p>
 </div>
 <div id="offPanel" class="hidden"><p><b>✅ Officials Logged In</b></p>
 <label>Filter</label><select id="offFilter" onchange="renderOff()"><option value="All">All - Athletics + Swimming</option><option>Athletics</option><option>Swimming</option></select>
@@ -194,30 +197,31 @@ select.small{width:auto;padding:6px;margin:0}input.small{width:90px;padding:8px;
 <script>
 let LANG=localStorage.getItem('mastersLang')||'en';
 function setLang(l){LANG=l;localStorage.setItem('mastersLang',l);document.getElementById('btnEN').classList.toggle('active',l==='en');document.getElementById('btnTA').classList.toggle('active',l==='ta');renderAll();showToast(l==='ta'?'✅ தமிழுக்கு மாற்றப்பட்டது!':'✅ Changed to English!')}
-// *** ROLE SYSTEM - Admin = All, Others = Only Their Page ***
+// *** ROLE SYSTEM - Admin = All, Others = Only Their Page, No Other Buttons ***
 let URL_ROLE=(new URLSearchParams(location.search).get('role')||'public').toLowerCase();
 if(!['public','admin','referee','official'].includes(URL_ROLE))URL_ROLE='public';
 let CURRENT_ROLE=URL_ROLE;
 function applyRole(){
 let banner=document.getElementById('roleBanner');
 let hint=document.getElementById('roleHint');
-let tabs={public:document.getElementById('t-public'),admin:document.getElementById('t-admin'),referee:document.getElementById('t-referee'),official:document.getElementById('t-official')};
+let tabsBox=document.getElementById('mainTabs');
+let adminTop=document.getElementById('adminOnlyTop');
 if(CURRENT_ROLE==='admin'){
 banner.textContent='🔐 ADMIN MODE - You Can See All - Public + Admin + Referee + Officials';banner.style.background='#111';banner.style.color='#fff';
-hint.textContent='Admin - Keezha Share Links la irundhu Referee / Officials-ku Link Anuppunga!';
-Object.values(tabs).forEach(t=>t.style.display='block');
+hint.textContent='Admin - Keezha Share Links la irundhu Referee / Officials-ku Link Anuppunga! Admin Link-a Yaarukkum Anuppaadhinga!';
+tabsBox.style.display='flex';adminTop.style.display='block';
 }else if(CURRENT_ROLE==='public'){
-banner.textContent='🌐 PUBLIC MODE - Public Entry Only - Admin / Referee / Officials Hidden';banner.style.background='#1d4ed8';banner.style.color='#fff';
-hint.textContent='Public Link - Entry Mattum Panna Mudiyum';
-tabs.public.style.display='block';tabs.admin.style.display='none';tabs.referee.style.display='none';tabs.official.style.display='none';
+banner.textContent='🌐 PUBLIC MODE - Public Entry Only';banner.style.background='#1d4ed8';banner.style.color='#fff';
+hint.textContent='Public Link - Entry Mattum Panna Mudiyum - Vera Button-e Illa!';
+tabsBox.style.display='none';adminTop.style.display='none';
 }else if(CURRENT_ROLE==='referee'){
-banner.textContent='🏁 REFEREE MODE - Referee Only - Admin / Public / Officials Hidden';banner.style.background='#ea580c';banner.style.color='#fff';
-hint.textContent='Referee Link - Referee Page Mattum Kaattum';
-tabs.public.style.display='none';tabs.admin.style.display='none';tabs.referee.style.display='block';tabs.official.style.display='none';
+banner.textContent='🏁 REFEREE MODE - Referee Only';banner.style.background='#ea580c';banner.style.color='#fff';
+hint.textContent='Referee Link - Admin Anuppina Link - Referee Page Mattum!';
+tabsBox.style.display='none';adminTop.style.display='none';
 }else if(CURRENT_ROLE==='official'){
-banner.textContent='🖨️ OFFICIALS MODE - Officials Only - Admin / Public / Referee Hidden';banner.style.background='#0369a1';banner.style.color='#fff';
-hint.textContent='Officials Link - Officials Page Mattum Kaattum';
-tabs.public.style.display='none';tabs.admin.style.display='none';tabs.referee.style.display='none';tabs.official.style.display='block';
+banner.textContent='🖨️ OFFICIALS MODE - Officials Only';banner.style.background='#0369a1';banner.style.color='#fff';
+hint.textContent='Officials Link - Admin Anuppina Link - Officials Page Mattum!';
+tabsBox.style.display='none';adminTop.style.display='none';
 }
 }
 function buildLinks(){
@@ -233,8 +237,13 @@ let el=document.getElementById(id);el.select();el.setSelectionRange(0,99999);
 try{navigator.clipboard.writeText(el.value);showToast('✅ Link Copied! Ippo WhatsApp la Paste Pannunga!');}catch(e){document.execCommand('copy');showToast('✅ Link Copied!');}
 }
 let ALL_EVENTS=[{name:"100m Race",sport:"Athletics",type:"track",att:1},{name:"200m Race",sport:"Athletics",type:"track",att:1},{name:"400m Race",sport:"Athletics",type:"track",att:1},{name:"800m Race",sport:"Athletics",type:"track",att:1},{name:"1500m Race",sport:"Athletics",type:"track",att:1},{name:"5000m Race",sport:"Athletics",type:"track",att:1},{name:"100m Hurdles",sport:"Athletics",type:"track",att:1},{name:"110m Hurdles",sport:"Athletics",type:"track",att:1},{name:"400m Hurdles",sport:"Athletics",type:"track",att:1},{name:"5000m Race Walk",sport:"Athletics",type:"track",att:1},{name:"4x100m Relay",sport:"Athletics",type:"track",att:1},{name:"4x400m Relay",sport:"Athletics",type:"track",att:1},{name:"Shot Put",sport:"Athletics",type:"throws",att:6},{name:"Discus Throw",sport:"Athletics",type:"throws",att:6},{name:"Hammer Throw",sport:"Athletics",type:"throws",att:6},{name:"Javelin Throw",sport:"Athletics",type:"throws",att:6},{name:"Long Jump",sport:"Athletics",type:"throws",att:6},{name:"Triple Jump",sport:"Athletics",type:"throws",att:6},{name:"High Jump",sport:"Athletics",type:"vertical",att:3},{name:"Pole Vault",sport:"Athletics",type:"vertical",att:3},{name:"50m Freestyle",sport:"Swimming",type:"swim",att:1},{name:"100m Freestyle",sport:"Swimming",type:"swim",att:1},{name:"200m Freestyle",sport:"Swimming",type:"swim",att:1},{name:"400m Freestyle",sport:"Swimming",type:"swim",att:1},{name:"800m Freestyle",sport:"Swimming",type:"swim",att:1},{name:"1500m Freestyle",sport:"Swimming",type:"swim",att:1},{name:"50m Backstroke",sport:"Swimming",type:"swim",att:1},{name:"100m Backstroke",sport:"Swimming",type:"swim",att:1},{name:"200m Backstroke",sport:"Swimming",type:"swim",att:1},{name:"50m Breaststroke",sport:"Swimming",type:"swim",att:1},{name:"100m Breaststroke",sport:"Swimming",type:"swim",att:1},{name:"200m Breaststroke",sport:"Swimming",type:"swim",att:1},{name:"50m Butterfly",sport:"Swimming",type:"swim",att:1},{name:"100m Butterfly",sport:"Swimming",type:"swim",att:1},{name:"200m Butterfly",sport:"Swimming",type:"swim",att:1},{name:"100m Individual Medley",sport:"Swimming",type:"swim",att:1},{name:"200m Individual Medley",sport:"Swimming",type:"swim",att:1},{name:"400m Individual Medley",sport:"Swimming",type:"swim",att:1},{name:"4x50m Freestyle Relay",sport:"Swimming",type:"swim",att:1},{name:"4x50m Medley Relay",sport:"Swimming",type:"swim",att:1}];
-function hardReset(){if(!confirm('Pazhaya Data Delete Panni Pudhu 40 Events Load Pannava?'))return;localStorage.removeItem('mastersDB');localStorage.setItem('mastersDB',JSON.stringify({entries:[],events:ALL_EVENTS,pass:{admin:"admin123",ref:"ref123",off:"off123"},bibCounters:{},maxEvents:3,feePerEvent:500,upi:"",adminSport:"All"}));alert('✅ HARD RESET DONE!');location.href=location.pathname+'?role='+CURRENT_ROLE;}
-if(new URLSearchParams(location.search).get('reset')==='all'){localStorage.removeItem('mastersDB');localStorage.setItem('mastersDB',JSON.stringify({entries:[],events:ALL_EVENTS,pass:{admin:"admin123",ref:"ref123",off:"off123"},bibCounters:{},maxEvents:3,feePerEvent:500,upi:"",adminSport:"All"}));alert('✅ RESET ALL DONE!');history.replaceState(null,'',location.pathname+'?role='+CURRENT_ROLE);}
+function hardReset(){
+if(CURRENT_ROLE!=='admin'){alert('⚠️ Hard Reset Admin Link la Mattum Dhan Panna Mudiyum!');return;}
+if(!confirm('Pazhaya Data Delete Panni Pudhu 40 Events Load Pannava?'))return;localStorage.removeItem('mastersDB');localStorage.setItem('mastersDB',JSON.stringify({entries:[],events:ALL_EVENTS,pass:{admin:"admin123",ref:"ref123",off:"off123"},bibCounters:{},maxEvents:3,feePerEvent:500,upi:"",adminSport:"All"}));alert('✅ HARD RESET DONE!');location.href=location.pathname+'?role='+CURRENT_ROLE;}
+if(new URLSearchParams(location.search).get('reset')==='all'){
+if(CURRENT_ROLE!=='admin'){alert('⚠️ Reset Admin Link la Mattum Dhan!');}
+else{localStorage.removeItem('mastersDB');localStorage.setItem('mastersDB',JSON.stringify({entries:[],events:ALL_EVENTS,pass:{admin:"admin123",ref:"ref123",off:"off123"},bibCounters:{},maxEvents:3,feePerEvent:500,upi:"",adminSport:"All"}));alert('✅ RESET ALL DONE!');history.replaceState(null,'',location.pathname+'?role='+CURRENT_ROLE);}
+}
 let DB=JSON.parse(localStorage.getItem('mastersDB')||JSON.stringify({entries:[],events:ALL_EVENTS,pass:{admin:"admin123",ref:"ref123",off:"off123"},bibCounters:{},maxEvents:3,feePerEvent:500,upi:"",adminSport:"All"}));
 if(!DB.maxEvents)DB.maxEvents=3;
 if(DB.feePerEvent===undefined||DB.feePerEvent===null)DB.feePerEvent=500;
@@ -253,32 +262,36 @@ alert('✅ SAVED! '+(v==='All'?'Public la Rendum Kaattum!':v==='Athletics'?'Publ
 renderAll();
 }
 function getFee(){return parseInt(DB.feePerEvent)||0;}
-function setQuickFee(v){let inp=document.getElementById('feeInput');if(inp){inp.value=v;inp.disabled=false;inp.readOnly=false;}DB.feePerEvent=v;localStorage.setItem('mastersDB',JSON.stringify(DB));renderAll();alert('✅ Fee Set To ₹'+v+'!');}
+function setQuickFee(v){let inp=document.getElementById('feeInput');if(inp){inp.value=v;}DB.feePerEvent=v;localStorage.setItem('mastersDB',JSON.stringify(DB));renderAll();alert('✅ Fee Set To ₹'+v+'!');}
 function saveFee(){
 let inp=document.getElementById('feeInput');
 let v=parseInt(inp.value);
 if(isNaN(v)){alert('⚠️ Fee-a Number la Type Pannunga! Ex: 500');return;}
 if(v<0)v=0;
 DB.feePerEvent=v;localStorage.setItem('mastersDB',JSON.stringify(DB));renderAll();
-alert('✅ FEE SAVED! Fee: ₹'+v+' | 1 Event = ₹'+v+' | 2 Events = ₹'+(v*2)+' | 3 Events = ₹'+(v*3));
+alert('✅ FEE SAVED! Fee: ₹'+v);
 }
 function saveUPI(){let v=document.getElementById('upiInput').value.trim();DB.upi=v;localStorage.setItem('mastersDB',JSON.stringify(DB));renderAll();alert('✅ UPI Saved: '+v);}
 function guessType(ev){let n=String(ev.name||'').toLowerCase().trim();if(n==='100m'||n.includes('100m'))return 'track';if(/high jump|pole vault/.test(n))return 'vertical';if(/freestyle|breaststroke|backstroke|butterfly|medley/.test(n))return 'swim';if(/race|hurdle|relay|walk|run|sprint|200m|400m|800m|1500m|5000m/.test(n))return 'track';if(/shot put|discus|javelin|hammer|long jump|triple jump/.test(n))return 'throws';return ev.type||'throws'}
 function guessSport(ev){let n=String(ev.name||'').toLowerCase();if(/freestyle|breaststroke|backstroke|butterfly|medley/.test(n))return 'Swimming';return 'Athletics'}
-function fixEventTypes(){DB.events.forEach(ev=>{let nt=guessType(ev),ns=guessSport(ev);ev.type=nt;ev.sport=ns;if(nt==='vertical')ev.att=3;else if(nt==='throws')ev.att=6;else ev.att=1;if(ev.name==='100m')ev.name='100m Race';});localStorage.setItem('mastersDB',JSON.stringify(DB));alert('✅ Fixed! Total: '+DB.events.length);renderAll();}
+function fixEventTypes(){DB.events.forEach(ev=>{let nt=guessType(ev),ns=guessSport(ev);ev.type=nt;ev.sport=ns;if(nt==='vertical')ev.att=3;else if(nt==='throws')ev.att=6;else ev.att=1;if(ev.name==='100m')ev.name='100m Race';});localStorage.setItem('mastersDB',JSON.stringify(DB));if(CURRENT_ROLE==='admin')alert('✅ Fixed! Total: '+DB.events.length);renderAll();}
 function loadAllEvents(){let a=0;ALL_EVENTS.forEach(ae=>{if(!DB.events.find(e=>e.name===ae.name)){DB.events.push({name:ae.name,sport:ae.sport,type:ae.type,att:ae.att});a++}});localStorage.setItem('mastersDB',JSON.stringify(DB));renderAll();alert('✅ Added '+a+' Events! Total: '+DB.events.length);}
 function calcAge(dobStr){let d=new Date(dobStr),tt=new Date(),a=tt.getFullYear()-d.getFullYear();let m=tt.getMonth()-d.getMonth();if(m<0||(m===0&&tt.getDate()<d.getDate()))a--;return a}
 function calcCategory(dobStr){let age=calcAge(dobStr);if(age<30)return{cat:30,label:"30+ (Under 30)",age};let c=Math.floor(age/5)*5;return{cat:c,label:c+"+ ("+c+"-"+(c+4)+")",age}}
 function getNextBib(cat){if(!DB.bibCounters)DB.bibCounters={};if(!DB.bibCounters[cat]){let mx=0;DB.entries.forEach(e=>{if(e.cat===cat){let s=parseInt(String(e.bib).slice(-2))||0;if(s>mx)mx=s}});DB.bibCounters[cat]=mx}DB.bibCounters[cat]++;return cat*100+DB.bibCounters[cat]}
 function showBibPreview(){let d=document.getElementById('fDob').value;if(!d)return;let i=calcCategory(d);let n=(DB.bibCounters&&DB.bibCounters[i.cat]||0)+1;document.getElementById('bibPreview').textContent='👉 Age: '+i.age+' | Category: '+i.label+' | Bib: '+(i.cat*100+n)}
 function saveMaxEvents(){let v=parseInt(document.getElementById('maxEvInput').value)||3;DB.maxEvents=v;saveAll();alert('✅ Max Events: '+v)}
-function resetAllPasswords(){let c=prompt("Reset Panna YES nu Type Pannunga","YES");if(!c||c.toUpperCase()!=='YES')return;DB.pass={admin:"admin123",ref:"ref123",off:"off123"};localStorage.setItem('mastersDB',JSON.stringify(DB));alert("✅ RESET DONE! Admin: admin123 / Ref: ref123 / Off: off123");renderAll()}
+function resetAllPasswords(){
+if(CURRENT_ROLE!=='admin'){alert('⚠️ Reset Password Admin Link la Mattum Dhan Panna Mudiyum! Admin-a Contact Pannunga!');return;}
+let c=prompt("Reset Panna YES nu Type Pannunga","YES");if(!c||c.toUpperCase()!=='YES')return;DB.pass={admin:"admin123",ref:"ref123",off:"off123"};localStorage.setItem('mastersDB',JSON.stringify(DB));alert("✅ RESET DONE! Admin: admin123 / Ref: ref123 / Off: off123");renderAll()}
 function showToast(m){let tt=document.getElementById('toast');tt.textContent=m;tt.classList.remove('hidden');setTimeout(()=>tt.classList.add('hidden'),2500)}
 function saveAll(){localStorage.setItem('mastersDB',JSON.stringify(DB));showToast("✅ Saved!");renderAll()}
 function go(role){
-// Admin mattum vera tab-ku poga mudiyum - Vera role-ku avanga page mattum dhan!
-if(CURRENT_ROLE!=='admin' && role!==CURRENT_ROLE){alert('⚠️ Neenga '+CURRENT_ROLE+' Link la Irukkinga - '+role+' Page-a Paakka Mudiyadhu! Admin Link Venum-na Admin kitta Kelunga!');return;}
-document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));['public','admin','referee','official'].forEach(r=>document.getElementById('p-'+r).style.display='none');document.getElementById('t-'+role).classList.add('active');document.getElementById('p-'+role).style.display='block';renderAll();
+if(CURRENT_ROLE!=='admin' && role!==CURRENT_ROLE){alert('⚠️ Neenga '+CURRENT_ROLE+' Link la Irukkinga - '+role+' Page-a Paakka Mudiyadhu! Admin Anuppina Link Mattum Use Pannunga!');return;}
+['public','admin','referee','official'].forEach(r=>{let p=document.getElementById('p-'+r);if(p)p.style.display='none';let tb=document.getElementById('t-'+r);if(tb)tb.classList.remove('active');});
+let target=document.getElementById('p-'+role);if(target)target.style.display='block';
+let tab=document.getElementById('t-'+role);if(tab)tab.classList.add('active');
+renderAll();
 }
 function updateFeeUI(){
 let fee=getFee();
@@ -286,7 +299,7 @@ let fee=getFee();
 let f2=document.getElementById('fee2');if(f2)f2.textContent=fee*2;
 let f3=document.getElementById('fee3');if(f3)f3.textContent=fee*3;
 let fi=document.getElementById('feeInput');if(fi){fi.value=fee;fi.disabled=false;fi.readOnly=false;}
-let upiIn=document.getElementById('upiInput');if(upiIn){upiIn.value=DB.upi||"";upiIn.disabled=false;}
+let upiIn=document.getElementById('upiInput');if(upiIn){upiIn.value=DB.upi||"";}
 let upiShow=document.getElementById('upiShow');if(upiShow)upiShow.textContent=DB.upi||"Not Set";
 let upiPub=document.getElementById('upiPublicShow');if(upiPub)upiPub.textContent=DB.upi||"Not Set";
 let tot=0,paid=0;DB.entries.forEach(e=>{let amt=e.totalAmount||((e.events||[]).length*fee);tot+=amt;if(e.payOk)paid+=amt;});
@@ -347,7 +360,7 @@ document.getElementById('pubList').innerHTML=DB.entries.map(e=>`<div style="padd
 }
 function adminLogin(){if(document.getElementById('aUser').value==='admin' && document.getElementById('aPass').value===DB.pass.admin){document.getElementById('adminLoginBox').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');renderAdminLists();showToast('Admin Login Success');}else alert('Wrong Password!')}
 function logoutAdmin(){document.getElementById('adminLoginBox').classList.remove('hidden');document.getElementById('adminPanel').classList.add('hidden')}
-function changePassPopup(who){let label=who==='ref'?'Referee':who==='off'?'Officials':'Admin';let v=prompt(label+' Pudhu Password?','');if(!v)return;DB.pass[who]=v;saveAll();alert('✅ '+label+' Password: '+v)}
+function changePassPopup(who){if(CURRENT_ROLE!=='admin'){alert('⚠️ Change Password Admin Link la Mattum Dhan!');return;}let label=who==='ref'?'Referee':who==='off'?'Officials':'Admin';let v=prompt(label+' Pudhu Password?','');if(!v)return;DB.pass[who]=v;saveAll();alert('✅ '+label+' Password: '+v)}
 function addEventPopup(){
 let adminSport=DB.adminSport||'All';
 let sport='';
@@ -391,7 +404,7 @@ function editEntry(i,f,v){DB.entries[i][f]=v;if(f==='dob'){let info=calcCategory
 function delEntry(i){if(confirm('Delete Bib '+DB.entries[i].bib+' ?')){DB.entries.splice(i,1);saveAll()}}
 function verifyDob(i,v){DB.entries[i].dobOk=v;saveAll()}
 function verifyPay(i,v){DB.entries[i].payOk=v;saveAll()}
-function refLogin(){if(document.getElementById('rPass').value===DB.pass.ref){document.getElementById('refLoginBox').classList.add('hidden');document.getElementById('refPanel').classList.remove('hidden');renderRefSports()}else alert('Wrong Password!')}
+function refLogin(){if(document.getElementById('rPass').value===DB.pass.ref){document.getElementById('refLoginBox').classList.add('hidden');document.getElementById('refPanel').classList.remove('hidden');renderRefSports()}else alert('Wrong Password! Admin kitta Kelunga!')}
 function logoutRef(){document.getElementById('refLoginBox').classList.remove('hidden');document.getElementById('refPanel').classList.add('hidden')}
 function renderRefSports(){renderEvents();renderRef()}
 function renderRef(){
@@ -412,7 +425,7 @@ document.getElementById('refTable').innerHTML=`<p style="font-weight:700">🎯 $
 function setHeight(idx,evName,h,v){if(!DB.entries[idx].evDetails)DB.entries[idx].evDetails={};if(!DB.entries[idx].evDetails[evName])DB.entries[idx].evDetails[evName]={heights:{}};if(!DB.entries[idx].evDetails[evName].heights)DB.entries[idx].evDetails[evName].heights={};DB.entries[idx].evDetails[evName].heights[h]=v;showToast('✅ Height Saved')}
 function setResult(idx,evName,k,v){if(!DB.entries[idx].evDetails)DB.entries[idx].evDetails={};if(!DB.entries[idx].evDetails[evName])DB.entries[idx].evDetails[evName]={results:{}};if(!DB.entries[idx].evDetails[evName].results)DB.entries[idx].evDetails[evName].results={};DB.entries[idx].evDetails[evName].results[k]=v;showToast('✏️ Result Typed')}
 function setEvField(idx,evName,k,v){if(!DB.entries[idx].evDetails)DB.entries[idx].evDetails={};if(!DB.entries[idx].evDetails[evName])DB.entries[idx].evDetails[evName]={};DB.entries[idx].evDetails[evName][k]=v;showToast('✅ Saved')}
-function offLogin(){if(document.getElementById('oPass').value===DB.pass.off){document.getElementById('offLoginBox').classList.add('hidden');document.getElementById('offPanel').classList.remove('hidden');renderOff()}else alert('Wrong Password!')}
+function offLogin(){if(document.getElementById('oPass').value===DB.pass.off){document.getElementById('offLoginBox').classList.add('hidden');document.getElementById('offPanel').classList.remove('hidden');renderOff()}else alert('Wrong Password! Admin kitta Kelunga!')}
 function renderOff(){
 let f=document.getElementById('offFilter').value;
 let list=DB.entries.filter(e=>f==='All'||e.sport.includes(f));
