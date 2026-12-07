@@ -212,5 +212,53 @@ function updateTpl(type,key,prop,val){
   var tpl=type==="cert"?certTpl:idTpl;
   tpl[key][prop]=parseInt(val)||0; saveTpl();
 }
+</script> 
+  <script>
+// FIX V3.5.3 - EVENT ORDER UPLOAD + START NO STOP + CERT ID PREVIEW
+// 1. STARTING STOP - CSS la Ye Hide Pannidalaam - Pazhaya Code Vandhalum Varaadhu!
+var st=document.createElement("style");
+st.innerHTML="#laneBox button{display:none !important} #startPanel .lane-row button{display:none !important}";
+document.head.appendChild(st);
+
+// 2. EVENT ORDER UPLOAD + CERT ID PREVIEW BUTTONS
+function addV353(){
+  // Event Order Upload - Admin la
+  var ap=document.getElementById("adminPanel");
+  if(ap && !document.getElementById("evOrderBox")){
+    var d=document.createElement("div"); d.id="evOrderBox";
+    d.innerHTML='<div style="border:3px solid #0369a1;background:#eff6ff;padding:12px;border-radius:12px;margin:10px 0"><h3>📋 EVENT ORDER UPLOAD - Order-a Type Pannunga!</h3><p>Ex: 1. 50m Free<br>2. 100m Free<br>3. 50m Back</p><textarea id="evOrderText" placeholder="50m Freestyle&#10;100m Freestyle&#10;50m Backstroke" style="height:100px"></textarea><button onclick="uploadEventOrder()" style="background:#0369a1;color:#fff;width:100%;padding:14px;border:0;border-radius:8px">📤 UPLOAD EVENTS IN ORDER</button><div id="evOrderShow"></div></div>';
+    ap.insertBefore(d, ap.firstChild.nextSibling);
+  }
+  // Cert + ID Preview Buttons - Admin + Official la
+  var btns='<div style="display:flex;gap:8px;margin:8px 0"><button onclick="previewCertSample()" style="background:#7c3aed;color:#fff;flex:1;padding:14px;border:0;border-radius:8px">👀 PREVIEW CERT</button><button onclick="previewIDSample()" style="background:#0369a1;color:#fff;flex:1;padding:14px;border:0;border-radius:8px">👀 PREVIEW ID CARD</button></div>';
+  if(ap && !document.getElementById("previewBtns1")){ var p=document.createElement("div"); p.id="previewBtns1"; p.innerHTML=btns; ap.appendChild(p); }
+  var op=document.getElementById("officialPanel");
+  if(op && !document.getElementById("previewBtns2")){ var p2=document.createElement("div"); p2.id="previewBtns2"; p2.innerHTML=btns; op.appendChild(p2); }
+  // Event Order List Kaamikkanum
+  var sh=document.getElementById("evOrderShow");
+  if(sh) sh.innerHTML='<b>Current Order:</b><br>'+DB.events.map(function(e,i){return (i+1)+". "+e.name}).join("<br>");
+}
+function uploadEventOrder(){
+  var txt=document.getElementById("evOrderText").value.trim(); if(!txt) return alert("Events Type Pannunga!");
+  var lines=txt.split("\n").map(function(s){return s.replace(/^\d+[\.\)\-]\s*/,"").trim()}).filter(Boolean);
+  lines.forEach(function(name,i){
+    var ex=DB.events.find(function(e){return e.name.toLowerCase()===name.toLowerCase()});
+    if(ex) ex.order=i+1; else DB.events.push({name:name,order:i+1});
+  });
+  DB.events.sort(function(a,b){return a.order-b.order}); save(); renderAll(); addV353(); alert("✅ "+lines.length+" Events Upload Aayiduchu - Order la!");
+}
+function previewCertSample(){
+  if(!DB.entries.length) return alert("First Swimmer Add Pannunga - Apram Preview Varum!");
+  var e=DB.entries[0]; var ev=e.events[0]||"50m Free";
+  var h='<div class="certA4"><div style="text-align:center;padding:20px"><h1>🏆 CERTIFICATE</h1><h2 style="font-size:32px">'+e.name+'</h2><h3>'+ev+'</h3><p>Rank 1 - 00:32.45</p><p>Group: '+e.group+' | Team: '+e.team+'</p><p>Idhu Preview Dhan! Template la Position Maarina - Inga Maarum!</p></div></div>';
+  if(typeof openPrintWindowFINAL!=="undefined") openPrintWindowFINAL(h,"Cert Preview - "+e.name); else showPreviewModal(h,"Cert Preview");
+}
+function previewIDSample(){
+  if(!DB.entries.length) return alert("First Swimmer Add Pannunga!");
+  var e=DB.entries[0];
+  var h='<div class="idT"><div style="padding:12px"><h3>🏊 SWIM MEET - ID CARD</h3><p><b>Name:</b> '+e.name+'</p><p><b>Group:</b> '+e.group+'</p><p><b>Team:</b> '+e.team+'</p><p><b>Events:</b> '+e.events.join(", ")+'</p><p>Idhu Preview Dhan!</p></div></div>';
+  if(typeof openPrintWindowFINAL!=="undefined") openPrintWindowFINAL(h,"ID Preview - "+e.name); else showPreviewModal(h,"ID Preview");
+}
+setTimeout(addV353,800); setInterval(addV353,3000);
 </script>
 </body></html>
