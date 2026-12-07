@@ -1,318 +1,95 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Swim Meet - Full V3.5.0</title>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swim Meet - Full App</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f1f5f9;padding:10px}
-header{background:#0369a1;color:#fff;padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-nav button,.btn-blue{background:#0369a1;color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
-.btn-green{background:#16a34a;color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
-.btn-red{background:#dc2626;color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
-.panel{background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;display:none}
-.panel.active{display:block}
-input,select{padding:10px;border:1px solid #ccc;border-radius:8px;width:100%;margin:4px 0}
-label{font-weight:700;font-size:13px}
-.card{border:1px solid #ddd;border-radius:10px;padding:10px;margin:8px 0}
-.lane-row{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
-.lane-row.stopped{opacity:.9}
-table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px;font-size:14px;text-align:left}
-#swBox,#swBoxStart,#swBoxFinish,#dispTimer{font-size:48px;font-weight:900;text-align:center;background:#111;color:#0f0;padding:16px;border-radius:12px}
-.flex{display:flex;gap:8px;flex-wrap:wrap}.flex>*{flex:1;min-width:140px}
-</yle></head><body>
-<header><b>🏊 SWIM MEET - FULL V3.5.0</b><span id="roleLabel"></span></header>
-<nav id="mainNav">
-<button onclick="show('admin')">👑 Admin</button>
-<button onclick="show('start')">🏁 Starting</button>
-<button onclick="show('finish')">🏁 Finishing</button>
-<button onclick="show('official')">🧑‍💼 Official</button>
-<button onclick="show('display')">📺 Display</button>
-</nav>
-
-<!-- ADMIN -->
-<div id="adminPanel" class="panel"><h2>👑 Admin Panel - All</h2>
-<div id="shareLinksBox" style="border:3px solid #0369a1;background:#eff6ff;padding:12px;border-radius:12px"></div>
-<div style="border:3px solid #dc2626;background:#fee2e2;padding:12px;border-radius:12px;margin:10px 0"><h3>🏁 MEET FULL RESET</h3><button onclick="meetFullReset()" style="background:#dc2626;color:#fff;width:100%;padding:16px;font-size:18px;border:0;border-radius:8px">🗑️ MEET FULL RESET - ALL CLEAN</button></div>
-<h3>Add Event</h3><div class="flex"><input id="evName" placeholder="Event Name - Ex: 50m Free"><input id="evOrder" type="number" value="1"><button class="btn-blue" onclick="addEvent()">Add Event</button></div><div id="eventList"></div>
-<h3>Add Swimmer</h3><div class="flex"><input id="sName" placeholder="Name"><input id="sGroup" placeholder="Group Ex: U12"><input id="sTeam" placeholder="Team / School"><input id="sDob" placeholder="DOB"></div>
-<label>Events Select:</label><div id="sEvents"></div>
-<button class="btn-green" onclick="addEntry()" style="width:100%;padding:14px">Add Swimmer</button>
-<h3>Entries (<span id="entryCount">0</span>)</h3><div id="entryList"></div>
-<h3>Results - Enter Time</h3><div id="resultEntry"></div>
-<h3>Prints - Preview First</h3><div class="flex"><button class="btn-blue" onclick="printAllHeats()">🖨️ Heat List</button><button class="btn-green" onclick="printAllIDCards()">🖨️ All ID Cards</button><button class="btn-blue" onclick="printResults()">🖨️ Results</button></div><div id="adminCertList"></div>
-</div>
-
-<!-- START -->
-<div id="startPanel" class="panel"><h2>🏁 Starting Referee</h2><div id="swBoxStart">00:00.00</div><div id="laneBox"></div><div id="laneResult">Ready</div><div class="flex"><button class="btn-green" onclick="swStart()" style="padding:16px;font-size:18px">▶️ START ALL</button><button class="btn-red" onclick="swReset()" style="padding:16px">🔄 RESET</button></div><p>Start Mattum Dhan - Vera Panel Paakka Mudiyaadhu!</p></div>
-
-<!-- FINISH -->
-<div id="finishPanel" class="panel"><h2>🏁 Finishing Referee</h2><div id="swBoxFinish">00:00.00</div><div id="laneBoxFinish"></div><div id="laneResultFinish">No Lane Finished</div><div class="flex"><button onclick="nextHeatEnable()" style="background:#16a34a;color:#fff;padding:16px;font-size:18px;border:0;border-radius:8px">▶️ NEXT HEAT - Enable All</button><button onclick="nextEventEnable()" style="background:#0369a1;color:#fff;padding:16px;border:0;border-radius:8px">⏭️ NEXT EVENT</button></div><p>STOP Pannadhum Button Disable Aayidum! Adutha Heat-kku NEXT HEAT Click Pannunga!</p></div>
-
-<!-- OFFICIAL -->
-<div id="officialPanel" class="panel"><h2>🧑‍💼 Official - Print Mattum</h2>
-<div class="card"><h3>1. Heat List</h3><button class="btn-blue" onclick="printAllHeats()" style="width:100%;padding:16px">🖨️ PRINT ALL HEATS</button></div>
-<div class="card"><h3>2. ID Card</h3><button class="btn-green" onclick="printAllIDCards()" style="width:100%;padding:16px">🖨️ PRINT ALL ID CARDS</button><div id="officialIDList"></div></div>
-<div class="card"><h3>3. Cert - Per Event 3 Only</h3><select id="officialCertEvent"></select><button class="btn-blue" onclick="printEventCerts(document.getElementById('officialCertEvent').value,3)" style="width:100%;padding:16px">🏆 PRINT 3 CERTS</button><div id="officialCertList"></div></div>
-<div class="card"><h3>4. Results</h3><button onclick="printResults()" style="width:100%;padding:14px">🖨️ PRINT RESULTS</button></div></div>
-
-<!-- DISPLAY -->
-<div id="displayPanel" class="panel"><h2>📺 Display</h2><div id="dispTimer">00:00.00</div><div id="dispLanes"></div><div id="dispResults"></div></div>
-
+body{font-family:Arial,sans-serif;margin:0;padding:10px;background:#f1f5f9}
+.card{background:#fff;border:2px solid #111;border-radius:10px;padding:12px;margin:10px 0}
+h2{text-align:center;margin:5px 0}
+.timer{font-size:42px;font-weight:900;text-align:center}
+button{padding:10px 16px;border:none;border-radius:8px;cursor:pointer;font-weight:700;margin:3px}
+.green{background:#16a34a;color:#fff}.red{background:#dc2626;color:#fff}.dark{background:#111;color:#fff}.blue{background:#2563eb;color:#fff}.purple{background:#7c3aed;color:#fff}.orange{background:#ea580c;color:#fff}
+input,select,textarea{padding:8px;margin:3px;border:1px solid #999;border-radius:6px;width:95%}
+table{width:100%;border-collapse:collapse;margin-top:8px;background:#fff}
+th,td{border:1px solid #111;padding:8px;text-align:center}
+th{background:#111;color:#fff}
+.laneBtn{width:100%;padding:14px;font-size:18px}
+</style>
+</head>
+<body>
+<div id="app"></div>
 <script>
-var DB = JSON.parse(localStorage.getItem("swimDB")||'{"events":[],"entries":[],"pass":{"admin":"1234"}}');
-if(!DB.events)DB.events=[]; if(!DB.entries)DB.entries=[]; if(!DB.pass)DB.pass={admin:"1234"};
-var swRunning=false, swElapsed=0, swTimer=null, swLaneDone={}, laneDisabled={};
-function save(){localStorage.setItem("swimDB",JSON.stringify(DB));}
-function fmt(ms){ms=Math.max(0,Math.round(ms));var m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,cs=Math.floor(ms/10)%100;return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+"."+String(cs).padStart(2,"0");}
-function getRole(){var u=new URLSearchParams(location.search);return (u.get("role")||"admin").toLowerCase();}
-function show(p){var role=getRole();if(role!=="admin"&&role!=="official"){var map={start:"startPanel",finish:"finishPanel",display:"displayPanel"};if(p!==role){alert("⛔ ACCESS DENIED! Neenga "+role.toUpperCase()+" Panel Mattum Dhan Paakkalaam!");enforceRoleLock();return;}}if(role==="official"&&p!=="official"){alert("⛔ ACCESS DENIED! Official Panel Mattum!");enforceRoleLock();return;}
-document.querySelectorAll(".panel").forEach(function(e){e.classList.remove("active")});var el=document.getElementById(p+"Panel");if(el)el.classList.add("active");setTimeout(enforceRoleLock,100);}
-function enforceRoleLock(){var role=getRole();document.getElementById("roleLabel").textContent="Role: "+role.toUpperCase();var nav=document.getElementById("mainNav");if(role==="admin"){if(nav)nav.style.display="flex";return;}if(nav)nav.style.display="none";document.querySelectorAll(".panel").forEach(function(e){e.style.display="none"});var map={start:"startPanel",finish:"finishPanel",display:"displayPanel",official:"officialPanel"};var my=map[role]||"startPanel";var el=document.getElementById(my);if(el){el.style.display="block";el.classList.add("active");}if(role==="official")renderOfficialPanel();}
-function addEvent(){var n=document.getElementById("evName").value.trim();if(!n)return alert("Event Name Podunga");DB.events.push({name:n,order:parseInt(document.getElementById("evOrder").value)||1});DB.events.sort(function(a,b){return a.order-b.order});document.getElementById("evName").value="";save();renderAll();}
-function addEntry(){var n=document.getElementById("sName").value.trim();if(!n)return alert("Name Podunga");var evs=[];document.querySelectorAll(".evChk:checked").forEach(function(c){evs.push(c.value)});var det={};evs.forEach(function(e){det[e]={time:"",ms:0}});DB.entries.push({name:n,group:document.getElementById("sGroup").value,team:document.getElementById("sTeam").value,dob:document.getElementById("sDob").value,events:evs,evDetails:det});document.getElementById("sName").value="";save();renderAll();alert("Added: "+n);}
-function renderAll(){var el=document.getElementById("eventList");el.innerHTML=DB.events.map(function(ev,i){return '<div class="card"><b>'+ev.order+'. '+ev.name+'</b> <button onclick="DB.events.splice('+i+',1);save();renderAll()">Delete</button></div>'}).join("")||"No Events";
-document.getElementById("sEvents").innerHTML=DB.events.map(function(ev){return '<label><input type="checkbox" class="evChk" value="'+ev.name+'"> '+ev.name+'</label><br>'}).join("");
-document.getElementById("entryCount").textContent=DB.entries.length;
-document.getElementById("entryList").innerHTML=DB.entries.map(function(e,i){return '<div class="card"><b>'+e.name+'</b> - '+e.group+' - '+e.team+'<br><small>'+e.events.join(", ")+'</small><br><button onclick="printSingleID('+i+')">ID</button> <button onclick="printSingleCert('+i+')">Cert</button> <button onclick="DB.entries.splice('+i+',1);save();renderAll()">Delete</button></div>'}).join("")||"No Entries";
-document.getElementById("resultEntry").innerHTML=DB.entries.map(function(e,i){return '<div class="card"><b>'+e.name+'</b><br>'+e.events.map(function(ev){var v=e.evDetails[ev]?e.evDetails[ev].time:"";return ev+': <input value="'+v+'" onchange="setTime('+i+',\''+ev+'\',this.value)" placeholder="MM:SS.CC"> '}).join("<br>")+'</div>'}).join("");
-document.getElementById("adminCertList").innerHTML=DB.events.map(function(ev){return '<div class="card"><b>'+ev.name+'</b> <button class="btn-green" onclick="printEventCerts(\''+ev.name+'\',3)">PRINT 3 CERTS</button></div>'}).join("");
-// Share links
-var base=location.origin+location.pathname;document.getElementById("shareLinksBox").innerHTML='<h3>🔗 LINK SHARE - ADMIN ONLY</h3>'+["start","finish","official","display"].map(function(r){return '<div><b>'+r.toUpperCase()+':</b><br><input readonly value="'+base+'?role='+r+'&v=FULL-V34" onclick="this.select()"><button onclick="navigator.clipboard.writeText(\''+base+'?role='+r+'&v=FULL-V34\');alert(\'Copied!\')">COPY</button></div>'}).join("");
-renderOfficialPanel();renderLanes();}
-function setTime(i,ev,val){var ms=parseTime(val);DB.entries[i].evDetails[ev]={time:val,ms:ms};save();renderAll();}
-function parseTime(s){if(!s)return 0;var p=s.split(":");if(p.length===2){var q=p[1].split(".");return (parseInt(p[0])*60+parseInt(q[0]))*1000+(parseInt(q[1]||0)*10)}return 0;}
-function swStart(){if(swRunning)return;swRunning=true;var st=Date.now()-swElapsed;swTimer=setInterval(function(){swElapsed=Date.now()-st;["swBox","swBoxStart","swBoxFinish","dispTimer"].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=fmt(swElapsed)});renderFinishLanesDisabled();},50);}
-function swReset(){swRunning=false;clearInterval(swTimer);swElapsed=0;swLaneDone={};laneDisabled={};renderLanes();}
-function renderLanes(){var h="";for(var i=1;i<=8;i++){var done=swLaneDone[i];h+='<div class="lane-row"><b>Lane '+i+'</b> <span style="background:#111;color:#0f0;padding:10px;border-radius:8px">'+(done?fmt(done)+" STOPPED":fmt(swElapsed))+'</span><button class="btn-red" onclick="swStopLane('+i+')" '+(laneDisabled[i]?"disabled style=\'opacity:.4\'":"")+'>'+(laneDisabled[i]?"✅ STOPPED":"STOP Lane "+i)+'</button></div>';}var lb=document.getElementById("laneBox");if(lb)lb.innerHTML=h;renderFinishLanesDisabled();}
-function renderFinishLanesDisabled(){var lb=document.getElementById("laneBoxFinish");if(!lb)return;var h="";for(var i=1;i<=8;i++){var done=swLaneDone[i];h+='<div class="lane-row"><b>Lane '+i+'</b> <span style="background:#111;color:#0f0;padding:10px;border-radius:8px">'+(done?fmt(done)+" STOPPED":fmt(swElapsed))+'</span><button class="btn-red" onclick="swStopLane('+i+')" '+(laneDisabled[i]?"disabled style=\'opacity:.4\'":"")+'>'+(laneDisabled[i]?"✅ STOPPED "+fmt(done):"STOP Lane "+i)+'</button></div>';}lb.innerHTML=h;}
-function swStopLane(lane){if(laneDisabled[lane]){alert("Lane "+lane+" Already Stopped!");return;}if(!swRunning&&!swElapsed){alert("First START ALL!");return;}swLaneDone[lane]=swElapsed;laneDisabled[lane]=true;renderLanes();var all=true;for(var i=1;i<=8;i++){if(!swLaneDone[i])all=false;}if(all){swRunning=false;clearInterval(swTimer);alert("All Lanes Stopped! NEXT HEAT Click Pannunga!");}}
-function nextHeatEnable(){if(!confirm("Adutha Heat-kku Pogava? Timer Reset Aagum!"))return;swRunning=false;clearInterval(swTimer);swElapsed=0;swLaneDone={};laneDisabled={};renderLanes();alert("NEXT HEAT READY!");}
-function nextEventEnable(){nextHeatEnable();}
-function meetFullReset(){if(!confirm("MEET FULL RESET? Entries + Results + Timer Delete Aagum!"))return;if(!confirm("Nichayama?"))return;var p=prompt("Admin Password:");if(p!==DB.pass.admin){alert("Wrong Password!");return;}DB.entries=[];DB.events.forEach(function(ev){});swRunning=false;clearInterval(swTimer);swElapsed=0;swLaneDone={};laneDisabled={};save();renderAll();renderLanes();alert("✅ MEET FULL RESET DONE!");}
-function renderOfficialPanel(){var sel=document.getElementById("officialCertEvent");if(sel)sel.innerHTML=DB.events.map(function(ev){return '<option value="'+ev.name+'">'+ev.name+'</option>'}).join("");var cl=document.getElementById("officialCertList");if(cl)cl.innerHTML=DB.events.map(function(ev){var list=DB.entries.filter(function(e){return e.events.indexOf(ev.name)>=0&&e.evDetails[ev.name]&&e.evDetails[ev.name].ms});list.sort(function(a,b){return a.evDetails[ev.name].ms-b.evDetails[ev.name].ms});var top=list.slice(0,3).map(function(e,k){return (k+1)+". "+e.name+" - "+e.evDetails[ev.name].time}).join(" | ")||"No Results";return '<div class="card"><b>'+ev.name+'</b><br><small>'+top+'</small><br><button class="btn-green" onclick="printEventCerts(\''+ev.name+'\',3)">PRINT 3 CERTS</button></div>'}).join("");var il=document.getElementById("officialIDList");if(il)il.innerHTML=DB.entries.map(function(e,i){return '<div class="card"><b>'+e.name+'</b> - '+e.group+' <button onclick="printSingleID('+i+')">ID</button> <button onclick="printSingleCert('+i+')">Cert</button></div>'}).join("");}
-// PRINT + PREVIEW
-var currentPreviewHTML="",currentPreviewTitle="";
-function showPreviewModal(html,title){currentPreviewHTML=html;currentPreviewTitle=title||"Preview";var o=document.getElementById("previewModal");if(o)o.remove();var m=document.createElement("div");m.id="previewModal";m.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:9999;overflow:auto;padding:10px";m.innerHTML='<div style="background:#fff;max-width:900px;margin:20px auto;border-radius:12px;overflow:hidden"><div style="background:#0369a1;color:#fff;padding:12px;display:flex;justify-content:space-between"><b>👀 PREVIEW - '+currentPreviewTitle+'</b><button onclick="document.getElementById(\'previewModal\').remove()">❌ CLOSE</button></div><div style="padding:12px"><p style="background:#fef3c7;padding:10px;border-radius:8px;font-weight:700">Preview Dhan! Correct-a Irundha PRINT Click Pannunga!</p><div style="background:#fff;padding:10px;border:1px solid #ddd">'+html+'</div></div><div style="padding:12px;display:flex;gap:8px"><button onclick="closePreviewAndPrint()" style="background:#16a34a;color:#fff;flex:1;padding:18px;font-size:20px;border:0;border-radius:8px">🖨️ YES - PRINT NOW</button><button onclick="document.getElementById(\'previewModal\').remove()" style="background:#dc2626;color:#fff;flex:1;padding:16px;border:0;border-radius:8px">❌ NO - CLOSE</button></div></div>';document.body.appendChild(m);}
-function closePreviewAndPrint(){var html=currentPreviewHTML,title=currentPreviewTitle;var m=document.getElementById("previewModal");if(m)m.remove();var w=window.open("","_blank");if(!w){alert("Popup Block! Allow Pannunga!");return;}w.document.write('<html><head><title>'+title+'</title><style>body{font-family:Arial;padding:10px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #000;padding:8px}h1,h2{background:#0369a1;color:#fff;padding:8px}.certA4{width:210mm;height:297mm;position:relative;background:#fff;border:1px solid #ccc;margin:10px auto;page-break-after:always}.certField{position:absolute;font-weight:700;text-align:center}.idT{width:85mm;height:55mm;position:relative;background:#fff;border:2px solid #0369a1;border-radius:8px;margin:10px auto;page-break-after:always}.idF{position:absolute;font-weight:700;font-size:11px}</style></head><body>'+html+'</body></html>');w.document.close();setTimeout(function(){w.focus();w.print();},600);}
-function openPrintWindowFINAL(html,title){showPreviewModal(html,title);}
-function printAllHeats(){var h="<h1>HEAT LIST</h1>";DB.events.forEach(function(ev){h+="<h2>"+ev.order+". "+ev.name+"</h2><table><tr><th>Heat</th><th>Lane</th><th>Name</th><th>Group</th><th>Team</th></tr>";var list=DB.entries.filter(function(e){return e.events.indexOf(ev.name)>=0});list.forEach(function(e,i){h+="<tr><td>"+(Math.floor(i/8)+1)+"</td><td>"+((i%8)+1)+"</td><td>"+e.name+"</td><td>"+e.group+"</td><td>"+e.team+"</td></tr>"});h+="</table>";});openPrintWindowFINAL(h,"Heat List");}
-function printAllIDCards(){var h=DB.entries.map(function(e){return '<div class="idT"><div class="idF" style="top:8px;left:10px">🏊 SWIM MEET - ID CARD</div><div class="idF" style="top:26px;left:10px">Name: '+e.name+'</div><div class="idF" style="top:42px;left:10px">Group: '+e.group+' | Team: '+e.team+'</div><div class="idF" style="top:58px;left:10px">Events: '+e.events.join(", ")+'</div></div>'}).join("");openPrintWindowFINAL(h||"No Entries","ID Cards");}
-function printSingleID(i){var e=DB.entries[i];var h='<div class="idT"><div class="idF" style="top:8px;left:10px">🏊 SWIM MEET - ID CARD</div><div class="idF" style="top:26px;left:10px">Name: '+e.name+'</div><div class="idF" style="top:42px;left:10px">Group: '+e.group+' | Team: '+e.team+'</div><div class="idF" style="top:58px;left:10px">Events: '+e.events.join(", ")+'</div></div>';openPrintWindowFINAL(h,"ID - "+e.name);}
-function printSingleCert(i){var e=DB.entries[i];var ev=e.events[0]||"";var t=e.evDetails[ev]?e.evDetails[ev].time:"";var h='<div class="certA4"><div class="certField" style="top:30%;left:0;width:100%;font-size:36px">🏆 CERTIFICATE</div><div class="certField" style="top:45%;left:0;width:100%;font-size:28px">'+e.name+'</div><div class="certField" style="top:55%;left:0;width:100%;font-size:20px">'+ev+' - '+t+'</div><div class="certField" style="top:65%;left:0;width:100%">Group: '+e.group+' | Team: '+e.team+'</div></div>';openPrintWindowFINAL(h,"Cert - "+e.name);}
-function printEventCerts(evName,n){n=n||3;var list=DB.entries.filter(function(e){return e.events.indexOf(evName)>=0&&e.evDetails[evName]&&e.evDetails[evName].ms});list.sort(function(a,b){return a.evDetails[evName].ms-b.evDetails[evName].ms});list=list.slice(0,n);if(!list.length)return alert("No Results for "+evName);var h=list.map(function(e,k){return '<div class="certA4"><div class="certField" style="top:25%;left:0;width:100%;font-size:36px">🏆 CERTIFICATE</div><div class="certField" style="top:38%;left:0;width:100%;font-size:28px">'+e.name+'</div><div class="certField" style="top:48%;left:0;width:100%;font-size:22px">'+evName+'</div><div class="certField" style="top:58%;left:0;width:100%;font-size:26px">Rank '+(k+1)+' - '+e.evDetails[evName].time+'</div><div class="certField" style="top:68%;left:0;width:100%">Group: '+e.group+' | Team: '+e.team+'</div></div>'}).join("");openPrintWindowFINAL(h,"Certs - "+evName);}
-function printResults(){var h="<h1>RESULTS</h1>";DB.events.forEach(function(ev){h+="<h2>"+ev.name+"</h2><table><tr><th>Rank</th><th>Name</th><th>Time</th><th>Team</th></tr>";var list=DB.entries.filter(function(e){return e.events.indexOf(ev.name)>=0&&e.evDetails[ev.name]&&e.evDetails[ev.name].ms});list.sort(function(a,b){return a.evDetails[ev.name].ms-b.evDetails[ev.name].ms});list.forEach(function(e,k){h+="<tr><td>"+(k+1)+"</td><td>"+e.name+"</td><td>"+e.evDetails[ev.name].time+"</td><td>"+e.team+"</td></tr>"});h+="</table>";});openPrintWindowFINAL(h,"Results");}
-renderAll();show(getRole()==="admin"?"admin":getRole());enforceRoleLock();
-</script>
-  <script>
-// FIX V3.5.2 - CERT + ID TEMPLATE EDITOR - DRAG ANYWHERE + EDITABLE
-var certTpl = JSON.parse(localStorage.getItem("certTpl")||'{"name":{"x":50,"y":38,"size":28},"event":{"x":50,"y":48,"size":22},"rank":{"x":50,"y":58,"size":26},"time":{"x":50,"y":66,"size":18},"group":{"x":50,"y":74,"size":16},"team":{"x":50,"y":80,"size":16},"date":{"x":50,"y":88,"size":14}}');
-var idTpl = JSON.parse(localStorage.getItem("idTpl")||'{"name":{"x":10,"y":26,"size":14},"group":{"x":10,"y":42,"size":11},"team":{"x":10,"y":56,"size":11},"events":{"x":10,"y":70,"size":10},"dob":{"x":10,"y":82,"size":10}}');
-function saveTpl(){localStorage.setItem("certTpl",JSON.stringify(certTpl));localStorage.setItem("idTpl",JSON.stringify(idTpl));}
+var Q=new URLSearchParams(location.search);
+var role=Q.get('role')||'admin';
+var DB=JSON.parse(localStorage.getItem('SWIMDB')||'{}');
+function save(){localStorage.setItem('SWIMDB',JSON.stringify(DB));}
+if(!DB.meet) DB.meet={name:'SWIM MEET 2026',date:'',place:''};
+if(!DB.events) DB.events=[];
+if(!DB.swimmers) DB.swimmers=[];
+if(!DB.results) DB.results=[];
+function fmt(ms){var s=Math.floor(ms/1000);var cc=Math.floor((ms%1000)/10);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+'.'+String(cc).padStart(2,'0');}
+function rankWord(n){return n==1?'First':n==2?'Second':n==3?'Third':n+'th';}
+var _ti=null,_ts=0,_te=0,_running=false;
+function startTimer(){if(_running)return;_running=true;_ts=Date.now()-_te;clearInterval(_ti);_ti=setInterval(function(){_te=Date.now()-_ts;var el=document.getElementById('mainTimer');if(el)el.textContent=fmt(_te);},31);}
+function stopTimer(){clearInterval(_ti);_running=false;}
+function resetTimer(){clearInterval(_ti);_running=false;_te=0;var el=document.getElementById('mainTimer');if(el)el.textContent='00:00.00';DB.results=[];save();render();alert('RESET DONE - All 00:00.00');}
+function laneStop(lane){var t=document.getElementById('mainTimer')?document.getElementById('mainTimer').textContent:fmt(_te);var ex=DB.results.find(function(r){return r.lane==lane});if(ex){ex.time=t;}else{DB.results.push({lane:lane,time:t,eventNo:DB.meet.eventNo||1,heatNo:DB.meet.heatNo||1});}save();render();alert('Lane '+lane+' STOPPED - '+t);}
 
-function openTplEditor(type){
-  var old=document.getElementById("tplEditor"); if(old) old.remove();
-  var isCert = type==="cert";
-  var tpl = isCert?certTpl:idTpl;
-  var sample = isCert?{name:"SAMPLE NAME",event:"50m Freestyle",rank:"Rank 1",time:"00:32.45",group:"U12",team:"ABC School",date:"07-Dec-2026"}:{name:"SAMPLE NAME",group:"U12",team:"ABC School",events:"50m Free, 100m Free",dob:"12-05-2014"};
-  var m=document.createElement("div"); m.id="tplEditor";
-  m.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);z-index:10000;overflow:auto;padding:10px";
-  var fields = Object.keys(tpl).map(function(k){
-    return '<div style="display:flex;gap:6px;align-items:center;margin:4px 0"><b style="min-width:70px">'+k.toUpperCase()+'</b> X:<input type="number" value="'+tpl[k].x+'" onchange="updateTpl(\''+type+'\',\''+k+'\',\'x\',this.value)" style="width:70px"> Y:<input type="number" value="'+tpl[k].y+'" onchange="updateTpl(\''+type+'\',\''+k+'\',\'y\',this.value)" style="width:70px"> Size:<input type="number" value="'+tpl[k].size+'" onchange="updateTpl(\''+type+'\',\''+k+'\',\'size\',this.value)" style="width:70px"> <button onclick="toggleTplField(\''+type+'\',\''+k+'\')">Hide/Show</button></div>';
-  }).join("");
-  m.innerHTML='<div style="background:#fff;max-width:1000px;margin:10px auto;border-radius:12px;overflow:hidden">'
-  +'<div style="background:#0369a1;color:#fff;padding:12px;display:flex;justify-content:space-between"><b>🎨 '+(isCert?"CERTIFICATE":"ID CARD")+' TEMPLATE EDITOR - Drag Panni Move Pannunga!</b><button onclick="document.getElementById(\'tplEditor\').remove()">❌ CLOSE</button></div>'
-  +'<p style="background:#fef3c7;padding:10px;margin:10px;font-weight:700">👆 Template la - Edha Field Venumo - Adha Mouse / Finger Vaichu Drag Pannunga! Position Auto Save Aagum! Keezha X / Y / Size-um Type Pannalaam!</p>'
-  +'<div style="display:flex;gap:10px;flex-wrap:wrap;padding:10px"><div style="flex:1;min-width:280px">'+fields+'<br><button onclick="saveTpl();alert(\'✅ Template Saved! Ippo Print Pannunga - Adhe Position la Varum!\')" style="background:#16a34a;color:#fff;width:100%;padding:14px;border:0;border-radius:8px">💾 SAVE TEMPLATE</button><br><br><button onclick="resetTpl(\''+type+'\')" style="background:#dc2626;color:#fff;width:100%;padding:12px;border:0;border-radius:8px">🔄 RESET TO DEFAULT</button><br><br><button onclick="previewTplSample(\''+type+'\')" style="background:#0369a1;color:#fff;width:100%;padding:14px;border:0;border-radius:8px">👀 PREVIEW WITH SAMPLE</button></div>'
-  +'<div id="tplCanvas" style="flex:2;min-width:300px;position:relative;background:#fff;border:2px dashed #0369a1;height:500px;overflow:hidden">'+renderTplFields(type,sample)+'</div></div></div>';
-  document.body.appendChild(m);
-  makeDraggable(type);
-}
-function renderTplFields(type,sample){
-  var tpl = type==="cert"?certTpl:idTpl;
-  var h="";
-  Object.keys(tpl).forEach(function(k){
-    if(tpl[k].hidden) return;
-    h+='<div class="tplField" data-key="'+k+'" style="position:absolute;left:'+tpl[k].x+'%;top:'+tpl[k].y+'%;font-size:'+tpl[k].size+'px;font-weight:700;cursor:move;background:rgba(255,255,0,.3);border:1px dashed #999;padding:4px 8px;touch-action:none;user-select:none">'+k.toUpperCase()+': '+(sample[k]||"")+'</div>';
-  });
-  return h;
-}
-function makeDraggable(type){
-  var canvas=document.getElementById("tplCanvas"); if(!canvas) return;
-  canvas.querySelectorAll(".tplField").forEach(function(el){
-    var key=el.dataset.key;
-    function move(e){
-      var r=canvas.getBoundingClientRect();
-      var cx=(e.touches?e.touches[0].clientX:e.clientX), cy=(e.touches?e.touches[0].clientY:e.clientY);
-      var x=Math.max(0,Math.min(90,((cx-r.left)/r.width)*100));
-      var y=Math.max(0,Math.min(92,((cy-r.top)/r.height)*100));
-      el.style.left=x+"%"; el.style.top=y+"%";
-      var tpl=type==="cert"?certTpl:idTpl; tpl[key].x=Math.round(x); tpl[key].y=Math.round(y);
-      // Input-um Update Pannu
-      document.querySelectorAll("#tplEditor input").forEach(function(){});
-      saveTpl();
-    }
-    el.addEventListener("mousedown",function(e){ function up(){document.removeEventListener("mousemove",move);document.removeEventListener("mouseup",up);} document.addEventListener("mousemove",move); document.addEventListener("mouseup",up); });
-    el.addEventListener("touchstart",function(e){ function up(){document.removeEventListener("touchmove",move);document.removeEventListener("touchend",up);} document.addEventListener("touchmove",move); document.addEventListener("touchend",up); });
-  });
-}
-function updateTpl(type,key,prop,val){ var tpl=type==="cert"?certTpl:idTpl; tpl[key][prop]=parseInt(val)||0; saveTpl(); openTplEditor(type); }
-function toggleTplField(type,key){ var tpl=type==="cert"?certTpl:idTpl; tpl[key].hidden=!tpl[key].hidden; saveTpl(); openTplEditor(type); }
-function resetTpl(type){ if(!confirm("Reset to Default?")) return; localStorage.removeItem(type==="cert"?"certTpl":"idTpl"); location.reload(); }
-function previewTplSample(type){
-  if(type==="cert") printEventCerts(DB.events[0]?DB.events[0].name:"Test",1);
-  else printAllIDCards();
-}
-// OLD Cert / ID Print-a Override - Template Position la Varum!
-var oldPrintEventCerts = printEventCerts;
-printEventCerts = function(evName,n){
-  n=n||3; var list=DB.entries.filter(function(e){return e.events.indexOf(evName)>=0&&e.evDetails[evName]&&e.evDetails[evName].ms;}); list.sort(function(a,b){return a.evDetails[evName].ms-b.evDetails[evName].ms;}); list=list.slice(0,n); if(!list.length) return alert("No Results for "+evName);
-  var h=list.map(function(e,k){
-    function f(key,val){ var t=certTpl[key]; if(!t||t.hidden) return ""; return '<div class="certField" style="left:'+t.x+'%;top:'+t.y+'%;font-size:'+t.size+'px;width:100%;transform:translateX(-50%);left:50%">'+val+'</div>'; }
-    // Custom Position - Left % + Top % - Center Align Illa - Exact Position
-    function f2(key,val){ var t=certTpl[key]; if(!t||t.hidden) return ""; return '<div class="certField" style="left:'+t.x+'%;top:'+t.y+'%;font-size:'+t.size+'px">'+val+'</div>'; }
-    return '<div class="certA4"><div class="certField" style="top:8%;left:0;width:100%;font-size:32px">🏆 CERTIFICATE</div>'
-    +f2("name",e.name)+f2("event",evName)+f2("rank","Rank "+(k+1))+f2("time",e.evDetails[evName].time)+f2("group","Group: "+e.group)+f2("team","Team: "+e.team)+f2("date","Date: "+new Date().toLocaleDateString("en-IN"))
-    +'</div>';
-  }).join("");
-  openPrintWindowFINAL(h,"Certs - "+evName);
-};
-var oldPrintAllID = printAllIDCards;
-printAllIDCards = function(){
-  var h=DB.entries.map(function(e){
-    function f2(key,val){ var t=idTpl[key]; if(!t||t.hidden) return ""; return '<div class="idF" style="left:'+t.x+'%;top:'+t.y+'%;font-size:'+t.size+'px">'+val+'</div>'; }
-    return '<div class="idT"><div class="idF" style="top:4%;left:10px;font-size:13px">🏊 SWIM MEET - ID CARD</div>'+f2("name","Name: "+e.name)+f2("group","Group: "+e.group)+f2("team","Team: "+e.team)+f2("events","Events: "+e.events.join(", "))+f2("dob","DOB: "+(e.dob||""))+'</div>';
-  }).join("");
-  openPrintWindowFINAL(h||"No Entries","ID Cards");
-};
-var oldPrintSingleID = printSingleID;
-printSingleID = function(i){ var e=DB.entries[i]; function f2(key,val){ var t=idTpl[key]; if(!t||t.hidden) return ""; return '<div class="idF" style="left:'+t.x+'%;top:'+t.y+'%;font-size:'+t.size+'px">'+val+'</div>'; } var h='<div class="idT"><div class="idF" style="top:4%;left:10px;font-size:13px">🏊 SWIM MEET - ID CARD</div>'+f2("name","Name: "+e.name)+f2("group","Group: "+e.group)+f2("team","Team: "+e.team)+f2("events","Events: "+e.events.join(", "))+f2("dob","DOB: "+(e.dob||""))+'</div>'; openPrintWindowFINAL(h,"ID - "+e.name); };
+function headerHTML(){return '<div class="card"><h2>'+DB.meet.name+'</h2><p style="text-align:center">Date: '+(DB.meet.date||'-')+' | Place: '+(DB.meet.place||'-')+'</p><table><tr><td><b>Event No.</b><br>'+(DB.meet.eventNo||1)+'</td><td><b>Event Name</b><br>'+(DB.meet.eventName||'-')+'</td><td><b>Heat No.</b><br>'+(DB.meet.heatNo||1)+'</td></tr></table></div>';}
+function timerHTML(){return '<div class="card"><h3>⏱️ STOPWATCH - Min:Sec.CC (2 Decimal)</h3><div class="timer" id="mainTimer">'+fmt(_te)+'</div><div style="text-align:center"><button class="green" onclick="startTimer()">▶ START</button><button class="red" onclick="stopTimer()">⏹ STOP</button><button class="dark" onclick="resetTimer()">🔄 RESET</button></div></div>';}
 
-// Admin + Official la Template Editor Buttons Add Pannu
-function addTplEditorButtons(){
-  var ap=document.getElementById("adminPanel");
-  if(ap && !document.getElementById("tplEditorBtns")){
-    var d=document.createElement("div"); d.id="tplEditorBtns";
-    d.innerHTML='<div style="border:3px solid #7c3aed;background:#f5f3ff;padding:12px;border-radius:12px;margin:10px 0"><h3>🎨 TEMPLATE EDITOR - Cert + ID - Drag & Move!</h3><p>Cert / ID la - Field-a Enga Venumnaalum Move Pannalaam!</p><div style="display:flex;gap:8px"><button onclick="openTplEditor(\'cert\')" style="background:#7c3aed;color:#fff;flex:1;padding:16px;border:0;border-radius:8px;font-size:16px">🎨 EDIT CERT TEMPLATE</button><button onclick="openTplEditor(\'id\')" style="background:#0369a1;color:#fff;flex:1;padding:16px;border:0;border-radius:8px;font-size:16px">🎨 EDIT ID TEMPLATE</button></div></div>';
-    ap.insertBefore(d, ap.firstChild.nextSibling);
-  }
-  var op=document.getElementById("officialPanel");
-  if(op && !document.getElementById("tplEditorBtns2")){
-    var d2=document.createElement("div"); d2.id="tplEditorBtns2";
-    d2.innerHTML='<div style="border:3px solid #7c3aed;background:#f5f3ff;padding:12px;border-radius:12px;margin:10px 0"><h3>🎨 TEMPLATE EDITOR</h3><div style="display:flex;gap:8px"><button onclick="openTplEditor(\'cert\')" style="background:#7c3aed;color:#fff;flex:1;padding:14px;border:0;border-radius:8px">EDIT CERT TEMPLATE</button><button onclick="openTplEditor(\'id\')" style="background:#0369a1;color:#fff;flex:1;padding:14px;border:0;border-radius:8px">EDIT ID TEMPLATE</button></div></div>';
-    op.insertBefore(d2, op.firstChild);
-  }
+function render(){
+var app=document.getElementById('app');
+if(role=='admin'){
+app.innerHTML=headerHTML()+timerHTML()
++'<div class="card"><h3>🏊 MEET DETAILS</h3>Meet Name:<input id="mName" value="'+DB.meet.name+'">Date:<input type="date" id="mDate" value="'+DB.meet.date+'">Place:<input id="mPlace" placeholder="Ex: Chennai" value="'+DB.meet.place+'">Event No:<input type="number" id="mEvNo" value="'+(DB.meet.eventNo||1)+'">Event Name:<input id="mEvName" placeholder="50m Freestyle" value="'+(DB.meet.eventName||'')+'">Heat No:<input type="number" id="mHeat" value="'+(DB.meet.heatNo||1)+'"><button class="blue" onclick="saveMeet()">💾 SAVE MEET DETAILS</button></div>'
++'<div class="card"><h3>📋 EVENT ORDER UPLOAD</h3><textarea id="evOrder" rows="4" placeholder="1. 50m Freestyle\n2. 100m Backstroke">'+DB.events.join('\n')+'</textarea><br><input type="file" id="evFile" accept=".txt,.csv"><br><button class="purple" onclick="saveOrder()">📤 UPLOAD EVENT ORDER</button><div id="orderList"></div></div>'
++'<div class="card"><h3>👥 BULK UPLOAD - Swimmers (Lane,Name,Team)</h3><textarea id="bulk" rows="5" placeholder="1,Arjun,ABC School\n2,Meena,XYZ School">'+DB.swimmers.map(function(s){return s.lane+','+s.name+','+s.team}).join('\n')+'</textarea><br><input type="file" id="bulkFile" accept=".csv,.txt"><br><button class="green" onclick="saveBulk()">📤 BULK UPLOAD SWIMMERS</button></div>'
++'<div class="card"><h3>👀 PREVIEW ALL</h3><button class="orange" onclick="showPreview()">👀 PREVIEW TABLE</button> <button class="dark" onclick="window.print()">🖨️ PRINT</button><div id="preview"></div></div>'
++'<div class="card"><h3>🔗 LINKS</h3><p>Starting: ?role=start<br>Finishing: ?role=finish<br>Display: ?role=display<br>Official: ?role=official</p></div>';
+document.getElementById('evFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){document.getElementById('evOrder').value=r.result};r.readAsText(f);});
+document.getElementById('bulkFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){document.getElementById('bulk').value=r.result};r.readAsText(f);});
+if(DB.events.length){document.getElementById('orderList').innerHTML='<ol>'+DB.events.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>';}
 }
-setTimeout(addTplEditorButtons, 800);
-setInterval(addTplEditorButtons, 2500);
-</script><script>
-// FIX V3.5.2 PART-1 - TEMPLATE SAVE ONLY - CHINNA CODE
-var certTpl = JSON.parse(localStorage.getItem("certTpl")||'{"name":{"x":50,"y":38,"size":28},"event":{"x":50,"y":48,"size":22},"rank":{"x":50,"y":58,"size":26},"time":{"x":50,"y":66,"size":18},"group":{"x":50,"y":74,"size":16},"team":{"x":50,"y":80,"size":16}}');
-var idTpl = JSON.parse(localStorage.getItem("idTpl")||'{"name":{"x":10,"y":26,"size":14},"group":{"x":10,"y":42,"size":11},"team":{"x":10,"y":56,"size":11},"events":{"x":10,"y":70,"size":10}}');
-function saveTpl(){localStorage.setItem("certTpl",JSON.stringify(certTpl));localStorage.setItem("idTpl",JSON.stringify(idTpl));}
-function updateTpl(type,key,prop,val){
-  var tpl=type==="cert"?certTpl:idTpl;
-  tpl[key][prop]=parseInt(val)||0; saveTpl();
+if(role=='start'){
+app.innerHTML=headerHTML()+timerHTML()+'<div class="card"><h3>🏁 STARTING REFEREE</h3><p>START press panna Timer Odum. STOP press panna Nikkum. RESET press panna 00:00.00 Aayidum.</p></div>';
 }
-</script> 
-  <script>
-// FIX V3.5.3 - EVENT ORDER UPLOAD + START NO STOP + CERT ID PREVIEW
-// 1. STARTING STOP - CSS la Ye Hide Pannidalaam - Pazhaya Code Vandhalum Varaadhu!
-var st=document.createElement("style");
-
-document.head.appendChild(st);
-
-// 2. EVENT ORDER UPLOAD + CERT ID PREVIEW BUTTONS
-function addV353(){
-  // Event Order Upload - Admin la
-  var ap=document.getElementById("adminPanel");
-  if(ap && !document.getElementById("evOrderBox")){
-    var d=document.createElement("div"); d.id="evOrderBox";
-    d.innerHTML='<div style="border:3px solid #0369a1;background:#eff6ff;padding:12px;border-radius:12px;margin:10px 0"><h3>📋 EVENT ORDER UPLOAD - Order-a Type Pannunga!</h3><p>Ex: 1. 50m Free<br>2. 100m Free<br>3. 50m Back</p><textarea id="evOrderText" placeholder="50m Freestyle&#10;100m Freestyle&#10;50m Backstroke" style="height:100px"></textarea><button onclick="uploadEventOrder()" style="background:#0369a1;color:#fff;width:100%;padding:14px;border:0;border-radius:8px">📤 UPLOAD EVENTS IN ORDER</button><div id="evOrderShow"></div></div>';
-    ap.insertBefore(d, ap.firstChild.nextSibling);
-  }
-  // Cert + ID Preview Buttons - Admin + Official la
-  var btns='<div style="display:flex;gap:8px;margin:8px 0"><button onclick="previewCertSample()" style="background:#7c3aed;color:#fff;flex:1;padding:14px;border:0;border-radius:8px">👀 PREVIEW CERT</button><button onclick="previewIDSample()" style="background:#0369a1;color:#fff;flex:1;padding:14px;border:0;border-radius:8px">👀 PREVIEW ID CARD</button></div>';
-  if(ap && !document.getElementById("previewBtns1")){ var p=document.createElement("div"); p.id="previewBtns1"; p.innerHTML=btns; ap.appendChild(p); }
-  var op=document.getElementById("officialPanel");
-  if(op && !document.getElementById("previewBtns2")){ var p2=document.createElement("div"); p2.id="previewBtns2"; p2.innerHTML=btns; op.appendChild(p2); }
-  // Event Order List Kaamikkanum
-  var sh=document.getElementById("evOrderShow");
-  if(sh) sh.innerHTML='<b>Current Order:</b><br>'+DB.events.map(function(e,i){return (i+1)+". "+e.name}).join("<br>");
+if(role=='finish'){
+var lanes=DB.swimmers.length?DB.swimmers:[1,2,3,4,5,6,7,8].map(function(n){return {lane:n,name:'Swimmer '+n,team:''}});
+var btns=lanes.map(function(s){var res=DB.results.find(function(r){return r.lane==s.lane});return '<button class="red laneBtn" onclick="laneStop('+s.lane+')">⏹ STOP - Lane '+s.lane+' - '+(s.name||'')+'<br>'+(res?res.time:'00:00.00')+'</button>';}).join('');
+app.innerHTML=headerHTML()+timerHTML()+'<div class="card"><h3>🏁 FINISHING - Lane Wise STOP</h3>'+btns+'<br><button class="dark" onclick="resetTimer()">🔄 RESET ALL</button></div>';
 }
-function uploadEventOrder(){
-  var txt=document.getElementById("evOrderText").value.trim(); if(!txt) return alert("Events Type Pannunga!");
-  var lines=txt.split("\n").map(function(s){return s.replace(/^\d+[\.\)\-]\s*/,"").trim()}).filter(Boolean);
-  lines.forEach(function(name,i){
-    var ex=DB.events.find(function(e){return e.name.toLowerCase()===name.toLowerCase()});
-    if(ex) ex.order=i+1; else DB.events.push({name:name,order:i+1});
-  });
-  DB.events.sort(function(a,b){return a.order-b.order}); save(); renderAll(); addV353(); alert("✅ "+lines.length+" Events Upload Aayiduchu - Order la!");
+if(role=='display'){
+app.innerHTML=headerHTML()+'<div class="card"><h3>📺 DISPLAY - RESULTS</h3><label><input type="checkbox" id="isFinal" '+(localStorage.getItem('isFinal')=='1'?'checked':'')+' onchange="localStorage.setItem(\'isFinal\',this.checked?\'1\':\'0\');render()"> ✅ This is FINAL - Show Rank</label><div id="dispTable"></div><br><button class="orange" onclick="render()">👀 PREVIEW</button> <button class="dark" onclick="window.print()">🖨️ PRINT</button></div>';
+var isFinal=localStorage.getItem('isFinal')=='1';
+var sorted=[...DB.results].sort(function(a,b){return a.time.localeCompare(b.time);});
+var html='<table><tr><th>Lane No.</th><th>Name</th><th>Timing (Min:Sec.CC)</th><th>Rank</th></tr>';
+if(sorted.length==0){(DB.swimmers.length?DB.swimmers:[1,2,3,4].map(function(n){return {lane:n,name:'Swimmer '+n}})).forEach(function(s){html+='<tr><td>'+s.lane+'</td><td>'+s.name+'</td><td>--:--.--</td><td>Heat - No Rank</td></tr>';});}
+else{sorted.forEach(function(r,i){var sw=DB.swimmers.find(function(s){return s.lane==r.lane});html+='<tr><td>'+r.lane+'</td><td>'+(sw?sw.name:'Swimmer '+r.lane)+'</td><td>'+r.time+'</td><td>'+(isFinal?rankWord(i+1):'Heat - No Rank')+'</td></tr>';});}
+html+='</table><p>Timing Ascending Order - Fastest First ✅</p>';
+document.getElementById('dispTable').innerHTML=html;
 }
-function previewCertSample(){
-  if(!DB.entries.length) return alert("First Swimmer Add Pannunga - Apram Preview Varum!");
-  var e=DB.entries[0]; var ev=e.events[0]||"50m Free";
-  var h='<div class="certA4"><div style="text-align:center;padding:20px"><h1>🏆 CERTIFICATE</h1><h2 style="font-size:32px">'+e.name+'</h2><h3>'+ev+'</h3><p>Rank 1 - 00:32.45</p><p>Group: '+e.group+' | Team: '+e.team+'</p><p>Idhu Preview Dhan! Template la Position Maarina - Inga Maarum!</p></div></div>';
-  if(typeof openPrintWindowFINAL!=="undefined") openPrintWindowFINAL(h,"Cert Preview - "+e.name); else showPreviewModal(h,"Cert Preview");
+if(role=='official'){
+var sorted=[...DB.results].sort(function(a,b){return a.time.localeCompare(b.time);});
+var certs=sorted.map(function(r,i){var sw=DB.swimmers.find(function(s){return s.lane==r.lane});var name=sw?sw.name:'Swimmer '+r.lane;return '<div class="card" style="text-align:center;border:3px double #111"><h2>'+DB.meet.name+'</h2><p>Date: '+(DB.meet.date||'-')+' | Place: '+(DB.meet.place||'-')+'</p><h3>🏆 CERTIFICATE</h3><p>This is to certify that <b>'+name+'</b> has secured <b>'+rankWord(i+1)+'</b> Place in <b>'+(DB.meet.eventName||'')+'</b></p><p>Timing: <b>'+r.time+'</b> | Event No: '+(DB.meet.eventNo||1)+' | Heat No: '+(DB.meet.heatNo||1)+' | Lane: '+r.lane+'</p><button class="blue" onclick="window.print()">🖨️ PRINT CERTIFICATE</button></div>';}).join('')||'<p>No Results Yet. Finish la STOP press pannunga.</p>';
+app.innerHTML=headerHTML()+'<div class="card"><h3>🏅 OFFICIAL - CERTIFICATES - First / Second / Third</h3><button class="orange" onclick="render()">👀 PREVIEW ALL CERTIFICATES</button></div>'+certs;
 }
-function previewIDSample(){
-  if(!DB.entries.length) return alert("First Swimmer Add Pannunga!");
-  var e=DB.entries[0];
-  var h='<div class="idT"><div style="padding:12px"><h3>🏊 SWIM MEET - ID CARD</h3><p><b>Name:</b> '+e.name+'</p><p><b>Group:</b> '+e.group+'</p><p><b>Team:</b> '+e.team+'</p><p><b>Events:</b> '+e.events.join(", ")+'</p><p>Idhu Preview Dhan!</p></div></div>';
-  if(typeof openPrintWindowFINAL!=="undefined") openPrintWindowFINAL(h,"ID Preview - "+e.name); else showPreviewModal(h,"ID Preview");
 }
-setTimeout(addV353,800); setInterval(addV353,3000);
+function saveMeet(){DB.meet.name=document.getElementById('mName').value;DB.meet.date=document.getElementById('mDate').value;DB.meet.place=document.getElementById('mPlace').value;DB.meet.eventNo=document.getElementById('mEvNo').value;DB.meet.eventName=document.getElementById('mEvName').value;DB.meet.heatNo=document.getElementById('mHeat').value;save();alert('Meet Saved ✅');render();}
+function saveOrder(){var v=document.getElementById('evOrder').value;DB.events=v.split('\n').filter(function(x){return x.trim()});save();alert('Event Order Uploaded ✅');render();}
+function saveBulk(){var v=document.getElementById('bulk').value;DB.swimmers=v.split('\n').filter(function(x){return x.trim()}).map(function(l){var p=l.split(',');return {lane:p[0].trim(),name:(p[1]||'').trim(),team:(p[2]||'').trim()}});save();alert('Bulk Upload Done ✅ - '+DB.swimmers.length+' Swimmers');render();}
+function showPreview(){
+var isFinal=localStorage.getItem('isFinal')=='1';
+var sorted=[...DB.results].sort(function(a,b){return a.time.localeCompare(b.time);});
+var html='<table><tr><th>Lane No.</th><th>Name</th><th>Timing</th><th>Rank</th></tr>';
+if(sorted.length==0){DB.swimmers.forEach(function(s){html+='<tr><td>'+s.lane+'</td><td>'+s.name+'</td><td>--:--.--</td><td>Heat - No Rank</td></tr>';});}
+else{sorted.forEach(function(r,i){var sw=DB.swimmers.find(function(s){return s.lane==r.lane});html+='<tr><td>'+r.lane+'</td><td>'+(sw?sw.name:'')+'</td><td>'+r.time+'</td><td>'+(isFinal?rankWord(i+1):'Heat - No Rank')+'</td></tr>';});}
+html+='</table>';
+document.getElementById('preview').innerHTML=html;
+}
+render();
 </script>
 </body>
-<script>
-// === V3.6.0 FULL FIX - ALL ISSUES ===
-var MEET={name:localStorage.getItem('meetName')||'SWIM MEET 2026',date:localStorage.getItem('meetDate')||'',place:localStorage.getItem('meetPlace')||'',eventNo:1,eventName:'',heatNo:1};
-
-// 1. ADMIN - STOPWATCH + EVENT ORDER + BULK UPLOAD
-setTimeout(function(){
- if(!document.getElementById('v360Admin')){
-  var d=document.createElement('div'); d.id='v360Admin';
-  d.style.cssText='padding:12px;background:#fff;border:2px solid #111;border-radius:10px;margin:10px 0';
-  d.innerHTML='<h3>⏱️ ADMIN STOPWATCH</h3><div id="v360Timer" style="font-size:32px;font-weight:900;text-align:center">00:00.00</div><div style="text-align:center"><button onclick="v360Start()" style="padding:8px 18px;background:#16a34a;color:#fff;border:none;border-radius:8px">▶ START</button> <button onclick="v360Stop()" style="padding:8px 18px;background:#dc2626;color:#fff;border:none;border-radius:8px">⏹ STOP</button> <button onclick="v360Reset()" style="padding:8px 18px;background:#333;color:#fff;border:none;border-radius:8px">🔄 RESET</button></div><hr><b>🏊 MEET DETAILS</b><br>Meet Name: <input id="v360Meet" value="'+MEET.name+'" style="width:95%;padding:6px;margin:3px"><br>Date: <input type="date" id="v360Date" value="'+MEET.date+'" style="padding:6px;margin:3px"> Place: <input id="v360Place" placeholder="Ex: Chennai" value="'+MEET.place+'" style="padding:6px;margin:3px"><br>Event No: <input id="v360EvNo" type="number" value="1" style="width:60px;padding:6px"> Event Name: <input id="v360EvName" placeholder="50m Freestyle" style="padding:6px"> Heat No: <input id="v360Heat" type="number" value="1" style="width:60px;padding:6px"><br><button onclick="v360SaveMeet()" style="padding:8px;background:#2563eb;color:#fff;border:none;border-radius:8px;margin-top:6px">💾 SAVE MEET DETAILS</button><hr><b>📋 EVENT ORDER UPLOAD</b><br><textarea id="v360EventOrder" rows="4" style="width:95%;padding:6px" placeholder="1. 50m Freestyle&#10;2. 100m Backstroke&#10;3. 50m Breaststroke"></textarea><br><input type="file" id="v360EventFile" accept=".txt,.csv"><br><button onclick="v360SaveOrder()" style="padding:8px;background:#7c3aed;color:#fff;border:none;border-radius:8px;margin-top:6px">📤 UPLOAD EVENT ORDER</button><hr><b>👥 BULK UPLOAD - Swimmers</b><br><textarea id="v360Bulk" rows="4" style="width:95%;padding:6px" placeholder="Lane,Name,Team&#10;1,Arjun,ABC School&#10;2,Meena,XYZ School"></textarea><br><input type="file" id="v360BulkFile" accept=".csv,.txt"><br><button onclick="v360BulkSave()" style="padding:8px;background:#059669;color:#fff;border:none;border-radius:8px;margin-top:6px">📤 BULK UPLOAD SWIMMERS</button> <button onclick="v360PreviewAll()" style="padding:8px;background:#ea580c;color:#fff;border:none;border-radius:8px">👀 PREVIEW ALL</button><div id="v360PreviewArea"></div>';
-  document.body.insertBefore(d, document.body.firstChild);
- }
-},500);
-
-// Timer Logic - MM:SS.CC - 2 Decimal
-var _ti=null,_ts=0,_te=0;
-function fmt(ms){ var s=Math.floor(ms/1000); var cc=Math.floor((ms%1000)/10); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+'.'+String(cc).padStart(2,'0'); }
-window.v360Start=function(){ _ts=Date.now()-_te; clearInterval(_ti); _ti=setInterval(function(){ _te=Date.now()-_ts; var t=fmt(_te); var el=document.getElementById('v360Timer'); if(el) el.textContent=t; var main=document.querySelector('[id*="Timer"], [class*="timer"]'); },31); };
-window.v360Stop=function(){ clearInterval(_ti); };
-window.v360Reset=function(){ clearInterval(_ti); _te=0; var el=document.getElementById('v360Timer'); if(el) el.textContent='00:00.00'; document.querySelectorAll('[id*="lane"], [class*="lane"]').forEach(function(e){ if(e.textContent.includes(':')) e.textContent='00:00.00'; }); localStorage.removeItem('lastTime'); alert('RESET DONE ✅ - All Lanes 00:00.00'); };
-
-window.v360SaveMeet=function(){ localStorage.setItem('meetName',document.getElementById('v360Meet').value); localStorage.setItem('meetDate',document.getElementById('v360Date').value); localStorage.setItem('meetPlace',document.getElementById('v360Place').value); localStorage.setItem('eventName',document.getElementById('v360EvName').value); localStorage.setItem('eventNo',document.getElementById('v360EvNo').value); localStorage.setItem('heatNo',document.getElementById('v360Heat').value); alert('Meet Details Saved! ✅'); };
-window.v360SaveOrder=function(){ localStorage.setItem('eventOrder',document.getElementById('v360EventOrder').value); alert('Event Order Uploaded! ✅'); };
-window.v360BulkSave=function(){ localStorage.setItem('bulkSwimmers',document.getElementById('v360Bulk').value); alert('Bulk Upload Done! ✅'); };
-
-// 2. FINISHING STOP FIX - Lane Wise Stop
-window.v360LaneStop=function(lane){ var t=document.getElementById('v360Timer')?document.getElementById('v360Timer').textContent:'00:00.00'; var arr=JSON.parse(localStorage.getItem('finishResults')||'[]'); arr.push({lane:lane,time:t}); localStorage.setItem('finishResults',JSON.stringify(arr)); alert('Lane '+lane+' STOPPED - '+t+' ✅'); };
-document.addEventListener('click',function(e){ if(e.target.textContent && e.target.textContent.includes('STOP')){ var laneBtn=e.target.closest('[id*="lane"], [class*="lane"]'); } });
-
-// 3. RANK WORDS - First / Second / Third + DATE + PLACE
-window.rankWord=function(n){ return n==1?'First':n==2?'Second':n==3?'Third':n+'th'; };
-window.fixCert=function(name,time,rank){ var d=localStorage.getItem('meetDate')||''; var p=localStorage.getItem('meetPlace')||''; var m=localStorage.getItem('meetName')||''; return '<div style="border:3px double #111;padding:20px;text-align:center"><h2>'+m+'</h2><p>Date: '+d+' | Place: '+p+'</p><h3>CERTIFICATE</h3><p>This is to certify that <b>'+name+'</b> has secured <b>'+rankWord(rank)+'</b> Place in <b>'+(localStorage.getItem('eventName')||'')+'</b> with Timing <b>'+time+'</b></p><p>Event No: '+localStorage.getItem('eventNo')+' | Heat No: '+localStorage.getItem('heatNo')+'</p></div>'; };
-
-// 4. DISPLAY - TABLE FORMAT - HEADER + RESULTS
-window.v360PreviewAll=function(){
- var meet=document.getElementById('v360Meet')?.value||localStorage.getItem('meetName')||'SWIM MEET';
- var evNo=document.getElementById('v360EvNo')?.value||'1'; var evName=document.getElementById('v360EvName')?.value||localStorage.getItem('eventName')||'50m Freestyle'; var heat=document.getElementById('v360Heat')?.value||'1';
- var date=document.getElementById('v360Date')?.value||localStorage.getItem('meetDate')||''; var place=document.getElementById('v360Place')?.value||localStorage.getItem('meetPlace')||'';
- var bulk=localStorage.getItem('bulkSwimmers')||document.getElementById('v360Bulk')?.value||'1,Sample,ABC School';
- var rows=bulk.split('\n').map(function(l){ var p=l.split(','); return {lane:p[0]||'',name:p[1]||l,time:p[2]||''}; });
- // Timing Ascending Order Sort
- var res=JSON.parse(localStorage.getItem('finishResults')||'[]');
- // Merge
- var html='<div style="border:2px solid #111;padding:12px;background:#fff;margin-top:10px"><h2 style="text-align:center;margin:0">'+meet+'</h2><p style="text-align:center">Date: '+date+' | Place: '+place+'</p><table border="1" style="width:100%;border-collapse:collapse;text-align:center"><tr><td><b>Event No.</b><br>'+evNo+'</td><td><b>Event Name</b><br>'+evName+'</td><td><b>Heat No.</b><br>'+heat+'</td></tr></table><br><table border="1" style="width:100%;border-collapse:collapse;text-align:center"><tr style="background:#111;color:#fff"><th>Lane No.</th><th>Name</th><th>Timing (Min:Sec.CC)</th><th>Rank</th></tr>';
- // Sort by time ascending
- var sorted=[...res].sort(function(a,b){ return a.time.localeCompare(b.time); });
- if(sorted.length==0){ rows.forEach(function(r){ html+='<tr><td>'+r.lane+'</td><td>'+r.name+'</td><td>--:--.--</td><td>Heat - No Rank</td></tr>'; }); }
- else { sorted.forEach(function(r,i){ var isFinal = (localStorage.getItem('isFinal')=='1'); html+='<tr><td>'+r.lane+'</td><td>'+(r.name||'Swimmer '+r.lane)+'</td><td>'+r.time+'</td><td>'+(isFinal? rankWord(i+1) : 'Heat - No Rank')+'</td></tr>'; }); }
- html+='</table><p><label><input type="checkbox" onchange="localStorage.setItem(\'isFinal\',this.checked?\'1\':\'0\');v360PreviewAll()"> ✅ This is FINAL - Show Rank in Last Column</label></p><button onclick="window.print()" style="padding:8px;background:#111;color:#fff;border:none;border-radius:8px">🖨️ PRINT / PREVIEW</button></div>';
- document.getElementById('v360PreviewArea').innerHTML=html;
-};
-console.log('V360 LOADED');
-</script>
 </html>
