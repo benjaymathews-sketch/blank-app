@@ -101,4 +101,116 @@ function printSingleCert(i){var e=DB.entries[i];var ev=e.events[0]||"";var t=e.e
 function printEventCerts(evName,n){n=n||3;var list=DB.entries.filter(function(e){return e.events.indexOf(evName)>=0&&e.evDetails[evName]&&e.evDetails[evName].ms});list.sort(function(a,b){return a.evDetails[evName].ms-b.evDetails[evName].ms});list=list.slice(0,n);if(!list.length)return alert("No Results for "+evName);var h=list.map(function(e,k){return '<div class="certA4"><div class="certField" style="top:25%;left:0;width:100%;font-size:36px">🏆 CERTIFICATE</div><div class="certField" style="top:38%;left:0;width:100%;font-size:28px">'+e.name+'</div><div class="certField" style="top:48%;left:0;width:100%;font-size:22px">'+evName+'</div><div class="certField" style="top:58%;left:0;width:100%;font-size:26px">Rank '+(k+1)+' - '+e.evDetails[evName].time+'</div><div class="certField" style="top:68%;left:0;width:100%">Group: '+e.group+' | Team: '+e.team+'</div></div>'}).join("");openPrintWindowFINAL(h,"Certs - "+evName);}
 function printResults(){var h="<h1>RESULTS</h1>";DB.events.forEach(function(ev){h+="<h2>"+ev.name+"</h2><table><tr><th>Rank</th><th>Name</th><th>Time</th><th>Team</th></tr>";var list=DB.entries.filter(function(e){return e.events.indexOf(ev.name)>=0&&e.evDetails[ev.name]&&e.evDetails[ev.name].ms});list.sort(function(a,b){return a.evDetails[ev.name].ms-b.evDetails[ev.name].ms});list.forEach(function(e,k){h+="<tr><td>"+(k+1)+"</td><td>"+e.name+"</td><td>"+e.evDetails[ev.name].time+"</td><td>"+e.team+"</td></tr>"});h+="</table>";});openPrintWindowFINAL(h,"Results");}
 renderAll();show(getRole()==="admin"?"admin":getRole());enforceRoleLock();
-</script></body></html>
+</script>
+  <script>
+// FIX V3.5.2 - CERT + ID TEMPLATE EDITOR - DRAG ANYWHERE + EDITABLE
+var certTpl = JSON.parse(localStorage.getItem("certTpl")||'{"name":{"x":50,"y":38,"size":28},"event":{"x":50,"y":48,"size":22},"rank":{"x":50,"y":58,"size":26},"time":{"x":50,"y":66,"size":18},"group":{"x":50,"y":74,"size":16},"team":{"x":50,"y":80,"size":16},"date":{"x":50,"y":88,"size":14}}');
+var idTpl = JSON.parse(localStorage.getItem("idTpl")||'{"name":{"x":10,"y":26,"size":14},"group":{"x":10,"y":42,"size":11},"team":{"x":10,"y":56,"size":11},"events":{"x":10,"y":70,"size":10},"dob":{"x":10,"y":82,"size":10}}');
+function saveTpl(){localStorage.setItem("certTpl",JSON.stringify(certTpl));localStorage.setItem("idTpl",JSON.stringify(idTpl));}
+
+function openTplEditor(type){
+  var old=document.getElementById("tplEditor"); if(old) old.remove();
+  var isCert = type==="cert";
+  var tpl = isCert?certTpl:idTpl;
+  var sample = isCert?{name:"SAMPLE NAME",event:"50m Freestyle",rank:"Rank 1",time:"00:32.45",group:"U12",team:"ABC School",date:"07-Dec-2026"}:{name:"SAMPLE NAME",group:"U12",team:"ABC School",events:"50m Free, 100m Free",dob:"12-05-2014"};
+  var m=document.createElement("div"); m.id="tplEditor";
+  m.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);z-index:10000;overflow:auto;padding:10px";
+  var fields = Object.keys(tpl).map(function(k){
+    return '<div style="display:flex;gap:6px;align-items:center;margin:4px 0"><b style="min-width:70px">'+k.toUpperCase()+'</b> X:<input type="number" value="'+tpl[k].x+'" onchange="updateTpl(\''+type+'\',\''+k+'\',\'x\',this.value)" style="width:70px"> Y:<input type="number" value="'+tpl[k].y+'" onchange="updateTpl(\''+type+'\',\''+k+'\',\'y\',this.value)" style="width:70px"> Size:<input type="number" value="'+tpl[k].size+'" onchange="updateTpl(\''+type+'\',\''+k+'\',\'size\',this.value)" style="width:70px"> <button onclick="toggleTplField(\''+type+'\',\''+k+'\')">Hide/Show</button></div>';
+  }).join("");
+  m.innerHTML='<div style="background:#fff;max-width:1000px;margin:10px auto;border-radius:12px;overflow:hidden">'
+  +'<div style="background:#0369a1;color:#fff;padding:12px;display:flex;justify-content:space-between"><b>🎨 '+(isCert?"CERTIFICATE":"ID CARD")+' TEMPLATE EDITOR - Drag Panni Move Pannunga!</b><button onclick="document.getElementById(\'tplEditor\').remove()">❌ CLOSE</button></div>'
+  +'<p style="background:#fef3c7;padding:10px;margin:10px;font-weight:700">👆 Template la - Edha Field Venumo - Adha Mouse / Finger Vaichu Drag Pannunga! Position Auto Save Aagum! Keezha X / Y / Size-um Type Pannalaam!</p>'
+  +'<div style="display:flex;gap:10px;flex-wrap:wrap;padding:10px"><div style="flex:1;min-width:280px">'+fields+'<br><button onclick="saveTpl();alert(\'✅ Template Saved! Ippo Print Pannunga - Adhe Position la Varum!\')" style="background:#16a34a;color:#fff;width:100%;padding:14px;border:0;border-radius:8px">💾 SAVE TEMPLATE</button><br><br><button onclick="resetTpl(\''+type+'\')" style="background:#dc2626;color:#fff;width:100%;padding:12px;border:0;border-radius:8px">🔄 RESET TO DEFAULT</button><br><br><button onclick="previewTplSample(\''+type+'\')" style="background:#0369a1;color:#fff;width:100%;padding:14px;border:0;border-radius:8px">👀 PREVIEW WITH SAMPLE</button></div>'
+  +'<div id="tplCanvas" style="flex:2;min-width:300px;position:relative;background:#fff;border:2px dashed #0369a1;height:500px;overflow:hidden">'+renderTplFields(type,sample)+'</div></div></div>';
+  document.body.appendChild(m);
+  makeDraggable(type);
+}
+function renderTplFields(type,sample){
+  var tpl = type==="cert"?certTpl:idTpl;
+  var h="";
+  Object.keys(tpl).forEach(function(k){
+    if(tpl[k].hidden) return;
+    h+='<div class="tplField" data-key="'+k+'" style="position:absolute;left:'+tpl[k].x+'%;top:'+tpl[k].y+'%;font-size:'+tpl[k].size+'px;font-weight:700;cursor:move;background:rgba(255,255,0,.3);border:1px dashed #999;padding:4px 8px;touch-action:none;user-select:none">'+k.toUpperCase()+': '+(sample[k]||"")+'</div>';
+  });
+  return h;
+}
+function makeDraggable(type){
+  var canvas=document.getElementById("tplCanvas"); if(!canvas) return;
+  canvas.querySelectorAll(".tplField").forEach(function(el){
+    var key=el.dataset.key;
+    function move(e){
+      var r=canvas.getBoundingClientRect();
+      var cx=(e.touches?e.touches[0].clientX:e.clientX), cy=(e.touches?e.touches[0].clientY:e.clientY);
+      var x=Math.max(0,Math.min(90,((cx-r.left)/r.width)*100));
+      var y=Math.max(0,Math.min(92,((cy-r.top)/r.height)*100));
+      el.style.left=x+"%"; el.style.top=y+"%";
+      var tpl=type==="cert"?certTpl:idTpl; tpl[key].x=Math.round(x); tpl[key].y=Math.round(y);
+      // Input-um Update Pannu
+      document.querySelectorAll("#tplEditor input").forEach(function(){});
+      saveTpl();
+    }
+    el.addEventListener("mousedown",function(e){ function up(){document.removeEventListener("mousemove",move);document.removeEventListener("mouseup",up);} document.addEventListener("mousemove",move); document.addEventListener("mouseup",up); });
+    el.addEventListener("touchstart",function(e){ function up(){document.removeEventListener("touchmove",move);document.removeEventListener("touchend",up);} document.addEventListener("touchmove",move); document.addEventListener("touchend",up); });
+  });
+}
+function updateTpl(type,key,prop,val){ var tpl=type==="cert"?certTpl:idTpl; tpl[key][prop]=parseInt(val)||0; saveTpl(); openTplEditor(type); }
+function toggleTplField(type,key){ var tpl=type==="cert"?certTpl:idTpl; tpl[key].hidden=!tpl[key].hidden; saveTpl(); openTplEditor(type); }
+function resetTpl(type){ if(!confirm("Reset to Default?")) return; localStorage.removeItem(type==="cert"?"certTpl":"idTpl"); location.reload(); }
+function previewTplSample(type){
+  if(type==="cert") printEventCerts(DB.events[0]?DB.events[0].name:"Test",1);
+  else printAllIDCards();
+}
+// OLD Cert / ID Print-a Override - Template Position la Varum!
+var oldPrintEventCerts = printEventCerts;
+printEventCerts = function(evName,n){
+  n=n||3; var list=DB.entries.filter(function(e){return e.events.indexOf(evName)>=0&&e.evDetails[evName]&&e.evDetails[evName].ms;}); list.sort(function(a,b){return a.evDetails[evName].ms-b.evDetails[evName].ms;}); list=list.slice(0,n); if(!list.length) return alert("No Results for "+evName);
+  var h=list.map(function(e,k){
+    function f(key,val){ var t=certTpl[key]; if(!t||t.hidden) return ""; return '<div class="certField" style="left:'+t.x+'%;top:'+t.y+'%;font-size:'+t.size+'px;width:100%;transform:translateX(-50%);left:50%">'+val+'</div>'; }
+    // Custom Position - Left % + Top % - Center Align Illa - Exact Position
+    function f2(key,val){ var t=certTpl[key]; if(!t||t.hidden) return ""; return '<div class="certField" style="left:'+t.x+'%;top:'+t.y+'%;font-size:'+t.size+'px">'+val+'</div>'; }
+    return '<div class="certA4"><div class="certField" style="top:8%;left:0;width:100%;font-size:32px">🏆 CERTIFICATE</div>'
+    +f2("name",e.name)+f2("event",evName)+f2("rank","Rank "+(k+1))+f2("time",e.evDetails[evName].time)+f2("group","Group: "+e.group)+f2("team","Team: "+e.team)+f2("date","Date: "+new Date().toLocaleDateString("en-IN"))
+    +'</div>';
+  }).join("");
+  openPrintWindowFINAL(h,"Certs - "+evName);
+};
+var oldPrintAllID = printAllIDCards;
+printAllIDCards = function(){
+  var h=DB.entries.map(function(e){
+    function f2(key,val){ var t=idTpl[key]; if(!t||t.hidden) return ""; return '<div class="idF" style="left:'+t.x+'%;top:'+t.y+'%;font-size:'+t.size+'px">'+val+'</div>'; }
+    return '<div class="idT"><div class="idF" style="top:4%;left:10px;font-size:13px">🏊 SWIM MEET - ID CARD</div>'+f2("name","Name: "+e.name)+f2("group","Group: "+e.group)+f2("team","Team: "+e.team)+f2("events","Events: "+e.events.join(", "))+f2("dob","DOB: "+(e.dob||""))+'</div>';
+  }).join("");
+  openPrintWindowFINAL(h||"No Entries","ID Cards");
+};
+var oldPrintSingleID = printSingleID;
+printSingleID = function(i){ var e=DB.entries[i]; function f2(key,val){ var t=idTpl[key]; if(!t||t.hidden) return ""; return '<div class="idF" style="left:'+t.x+'%;top:'+t.y+'%;font-size:'+t.size+'px">'+val+'</div>'; } var h='<div class="idT"><div class="idF" style="top:4%;left:10px;font-size:13px">🏊 SWIM MEET - ID CARD</div>'+f2("name","Name: "+e.name)+f2("group","Group: "+e.group)+f2("team","Team: "+e.team)+f2("events","Events: "+e.events.join(", "))+f2("dob","DOB: "+(e.dob||""))+'</div>'; openPrintWindowFINAL(h,"ID - "+e.name); };
+
+// Admin + Official la Template Editor Buttons Add Pannu
+function addTplEditorButtons(){
+  var ap=document.getElementById("adminPanel");
+  if(ap && !document.getElementById("tplEditorBtns")){
+    var d=document.createElement("div"); d.id="tplEditorBtns";
+    d.innerHTML='<div style="border:3px solid #7c3aed;background:#f5f3ff;padding:12px;border-radius:12px;margin:10px 0"><h3>🎨 TEMPLATE EDITOR - Cert + ID - Drag & Move!</h3><p>Cert / ID la - Field-a Enga Venumnaalum Move Pannalaam!</p><div style="display:flex;gap:8px"><button onclick="openTplEditor(\'cert\')" style="background:#7c3aed;color:#fff;flex:1;padding:16px;border:0;border-radius:8px;font-size:16px">🎨 EDIT CERT TEMPLATE</button><button onclick="openTplEditor(\'id\')" style="background:#0369a1;color:#fff;flex:1;padding:16px;border:0;border-radius:8px;font-size:16px">🎨 EDIT ID TEMPLATE</button></div></div>';
+    ap.insertBefore(d, ap.firstChild.nextSibling);
+  }
+  var op=document.getElementById("officialPanel");
+  if(op && !document.getElementById("tplEditorBtns2")){
+    var d2=document.createElement("div"); d2.id="tplEditorBtns2";
+    d2.innerHTML='<div style="border:3px solid #7c3aed;background:#f5f3ff;padding:12px;border-radius:12px;margin:10px 0"><h3>🎨 TEMPLATE EDITOR</h3><div style="display:flex;gap:8px"><button onclick="openTplEditor(\'cert\')" style="background:#7c3aed;color:#fff;flex:1;padding:14px;border:0;border-radius:8px">EDIT CERT TEMPLATE</button><button onclick="openTplEditor(\'id\')" style="background:#0369a1;color:#fff;flex:1;padding:14px;border:0;border-radius:8px">EDIT ID TEMPLATE</button></div></div>';
+    op.insertBefore(d2, op.firstChild);
+  }
+}
+setTimeout(addTplEditorButtons, 800);
+setInterval(addTplEditorButtons, 2500);
+</script><script>
+// FIX V3.5.2 PART-1 - TEMPLATE SAVE ONLY - CHINNA CODE
+var certTpl = JSON.parse(localStorage.getItem("certTpl")||'{"name":{"x":50,"y":38,"size":28},"event":{"x":50,"y":48,"size":22},"rank":{"x":50,"y":58,"size":26},"time":{"x":50,"y":66,"size":18},"group":{"x":50,"y":74,"size":16},"team":{"x":50,"y":80,"size":16}}');
+var idTpl = JSON.parse(localStorage.getItem("idTpl")||'{"name":{"x":10,"y":26,"size":14},"group":{"x":10,"y":42,"size":11},"team":{"x":10,"y":56,"size":11},"events":{"x":10,"y":70,"size":10}}');
+function saveTpl(){localStorage.setItem("certTpl",JSON.stringify(certTpl));localStorage.setItem("idTpl",JSON.stringify(idTpl));}
+function updateTpl(type,key,prop,val){
+  var tpl=type==="cert"?certTpl:idTpl;
+  tpl[key][prop]=parseInt(val)||0; saveTpl();
+}
+</script>
+</body></html>
