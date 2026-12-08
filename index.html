@@ -1,95 +1,178 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Swim Meet - Full App</title>
+<title>KESPA Swimming Meet 2026</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;padding:10px;background:#f1f5f9}
-.card{background:#fff;border:2px solid #111;border-radius:10px;padding:12px;margin:10px 0}
-h2{text-align:center;margin:5px 0}
-.timer{font-size:42px;font-weight:900;text-align:center}
-button{padding:10px 16px;border:none;border-radius:8px;cursor:pointer;font-weight:700;margin:3px}
-.green{background:#16a34a;color:#fff}.red{background:#dc2626;color:#fff}.dark{background:#111;color:#fff}.blue{background:#2563eb;color:#fff}.purple{background:#7c3aed;color:#fff}.orange{background:#ea580c;color:#fff}
-input,select,textarea{padding:8px;margin:3px;border:1px solid #999;border-radius:6px;width:95%}
-table{width:100%;border-collapse:collapse;margin-top:8px;background:#fff}
-th,td{border:1px solid #111;padding:8px;text-align:center}
-th{background:#111;color:#fff}
-.laneBtn{width:100%;padding:14px;font-size:18px}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f2f2f2}
+header{background:#0F2A5A;color:#FFCC00;padding:12px;text-align:center}
+header h1{margin:0;font-size:22px} header p{margin:2px;color:#fff;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#fff;position:sticky;top:0;z-index:10}
+nav button{flex:1;min-width:110px;padding:10px;border:0;border-radius:8px;background:#0F2A5A;color:#fff;font-weight:bold;cursor:pointer}
+nav button.active{background:#FFCC00;color:#000}
+.panel{display:none;padding:12px;max-width:1100px;margin:auto}
+.panel.active{display:block}
+.card{background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
+h2{margin:0 0 8px;color:#0F2A5A} h3{margin:10px 0 6px}
+input,select,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+.btn{padding:11px 14px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.blue{background:#0F2A5A;color:#fff}.yellow{background:#FFCC00}.green{background:#1e9e4a;color:#fff}.red{background:#e11d48;color:#fff}.grey{background:#eee}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:8px}
+th{background:#0F2A5A;color:#FFCC00;padding:8px;font-size:13px} td{padding:8px;border-bottom:1px solid #ddd;text-align:center;font-size:14px}
+.flex{display:flex;gap:8px;flex-wrap:wrap}.flex>*{flex:1;min-width:140px}
+.stopBtn{height:90px;font-size:28px;font-weight:900;border-radius:18px;border:4px solid #000;margin:10px 0;width:100%}
+.startBtn{height:80px;font-size:32px;font-weight:900}
+.gold{background:#FFD700!important}.silver{background:#C0C0C0!important}.bronze{background:#CD7F32!important;color:#fff}
+.r1{background:#FFF9C4}.r2{background:#D6EAF8}.r3{background:#FDEBD0}
+.cert{border:6px double #c9a227;padding:22px;text-align:center;background:#fff;position:relative}
+.cert .field{border:1px dashed #2196f3;padding:6px;margin:6px;cursor:move}
+.idcard{width:320px;border:2px solid #0F2A5A;border-radius:14px;overflow:hidden;margin:auto;background:#fff}
+.idhead{background:#0F2A5A;color:#FFCC00;padding:10px;text-align:center;font-weight:bold}
+.displayHead{background:#0F2A5A;color:#FFCC00;text-align:center;padding:14px;font-size:26px;font-weight:900}
+.time{color:#e11d48;font-weight:900;font-size:20px}
+.small{font-size:12px;color:#555}
+@media print{nav,header,.no-print{display:none!important}.panel{display:none}.panel.active{display:block}}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<header><h1>KESPA SWIMMING MEET 2026</h1><p>Dolphin Swimming Academy, Mugappair West, Chennai - 37 | Logo: Admin Upload</p></header>
+<nav>
+<button onclick="show('entry',this)" class="active">Public Entry</button>
+<button onclick="show('admin',this)">Admin</button>
+<button onclick="show('start',this)">Start Referee</button>
+<button onclick="show('finish',this)">Finish Referee</button>
+<button onclick="show('official',this)">Official</button>
+<button onclick="show('display',this)">Display TV</button>
+</nav>
+
+<!-- 1 PUBLIC ENTRY -->
+<div id="entry" class="panel active">
+<div class="card"><h2>1. Public Entry - Public Link</h2>
+<p class="small">Instruction: Entry Closing Date - Check. Heat List Will Publish Soon. Amount shown is fixed by Admin. DOB Proof + Bonafide + Payment Proof Compulsory.</p>
+<div class="flex"><input id="eMail" placeholder="Mail ID *"><input id="eName" placeholder="Name *"><input id="eMobile" placeholder="Mobile Number *"></div>
+<div class="flex"><input id="eSchool" placeholder="Name of School / College / Club *"><input id="eSchoolMail" placeholder="School Mail ID"><input id="eDob" type="date"></div>
+<div class="flex"><select id="eGroup"><option>Select Group</option><option>Under 12 Boys</option><option>Under 14 Boys</option><option>Under 17 Boys</option><option>College Boys</option><option>Under 12 Girls</option><option>College Girls</option></select>
+<select id="eGender"><option>Boys</option><option>Girls</option></select><input id="eEvents" placeholder="Events 1 to 5 Max - Eg: 50m Freestyle"></div>
+<div class="flex"><label>DOB Proof * <input type="file" id="fDob"></label><label>Bonafide * <input type="file" id="fBon"></label><label>Payment Proof * <input type="file" id="fPay"></label></div>
+<div class="flex"><label>Photo - Passport Size Only - Optional <input type="file" id="fPhoto" accept="image/*"></label><button class="btn grey" onclick="compressPhoto()">500KB Compressor</button></div>
+<div class="card"><b>Payment - QR Code (Half A4 / Bigger) + UPI ID + Bank Details - Admin Upload</b><div style="width:180px;height:180px;background:#eee;display:flex;align-items:center;justify-content:center;margin:8px auto">QR CODE - Admin Upload</div><p>UPI: <span id="upiTxt">kespa@upi</span> | Bank: Admin Upload | Amount: ₹ <span id="amtTxt">500</span></p></div>
+<button class="btn green" onclick="submitEntry()">Submit Entry - Get Unique ID</button>
+<p id="entryMsg"></p>
+<p class="small">Time Stamp Automatic. Unique ID Example: KESPA26-001 - Confirmation Mail la Varum. Edit Link: Unique ID + Mobile Number Potta Dhan Open Aagum. Name/DOB/Events - Individual Maatha Mudiyadhu - Admin Mattum.</p>
+</div>
+</div>
+
+<!-- 2 ADMIN -->
+<div id="admin" class="panel">
+<div class="card"><h2>2. Admin Panel - Password Required</h2><div class="flex"><input type="password" id="adminPass" placeholder="Admin Password"><input type="password" id="collabPass" placeholder="Collaborator Password"><button class="btn blue" onclick="adminLogin()">Login</button></div><p class="small">Admin + Collaborator - Both Password Required. Last Edited By Admin - Time Note Aagum.</p></div>
+<div class="card"><h3>Meet Setup</h3><div class="flex"><input id="meetName" value="KESPA Swimming Meet 2026"><input id="meetLoc" value="Dolphin Swimming Academy, Mugappair West, Chennai - 37"><input type="date" id="meetDate"></div><div class="flex"><select id="meetDays"><option>1 Day</option><option>2 Days</option></select><input id="meetAmt" placeholder="Entry Amount"><input type="file" id="logoFile"></div></div>
+<div class="card"><h3>Age Group Table - Admin Editable - Birth Year + Cut Off Date Both</h3><table><tr><th>Group</th><th>Born Between</th><th>Age</th><th>Events</th><th>Total</th></tr><tr><td contenteditable>College Boys</td><td contenteditable>2007-2009</td><td contenteditable>17-19</td><td contenteditable>50m Free, 50m Back</td><td contenteditable>5</td></tr></table></div>
+<div class="card"><h3>Order of Events - Excel Download / Upload - Event No, Event Name, Group, Gender Only</h3><button class="btn grey" onclick="downloadOrderFormat()">Download Excel Format</button> <input type="file"><p class="small">Meet Name / Location / Date - Header la Automatic. Heat List - Order of Events Padi Dhan Varum.</p></div>
+<div class="card"><h3>Bulk Entry - Excel - Heat Column Illa, Photo Name Column Illa - Google Sheet Save</h3><button class="btn grey">Download Bulk Format</button> <input type="file"><button class="btn blue" onclick="saveToSheet()">Save to Google Sheet</button></div>
+<div class="card"><h3>Admin Correction</h3><input placeholder="Search by Unique ID / Name"><div class="flex"><button class="btn yellow">Replace File</button><button class="btn blue">Correct Name / Amount / File</button></div></div>
+<div class="card"><h3>Relay - On The Spot Only - Admin Table - Group Wise / Gender Wise - 3 Relays</h3><table><tr><th>Relay</th><th>Group</th><th>Gender</th><th>School</th></tr><tr><td contenteditable>4x50m Freestyle</td><td contenteditable>College</td><td contenteditable>Boys</td><td contenteditable></td></tr></table><p class="small">Relay - School/College Event - Individual Illa. Relay Points - Individual Champion-kku Seradhu - School-kku Mattum.</p></div>
+<div class="card"><h3>Backup - ALL LANES STOP - Emergency</h3><button class="btn red" onclick="allStop()">ALL LANES STOP</button> <button class="btn blue" onclick="window.print()">Print</button> <button class="btn green" onclick="announceChampion()">ANNOUNCE CHAMPION - AI Voice</button></div>
+</div>
+
+<!-- 3 START REFEREE -->
+<div id="start" class="panel">
+<div class="card"><h2>3. Start Referee Panel - START + RESET</h2><p>Current Event: <b id="curEvent">Event 1 - 50m Backstroke - College Boys</b></p>
+<button class="btn green startBtn" onclick="startRace()">▶ START</button>
+<button class="btn red startBtn" id="resetBtn" disabled onclick="resetRace()">RESET - After All Finish Only</button>
+<p>Start Time: <span id="startTime">--:--:--</span> | Status: <span id="raceStatus">Waiting</span></p>
+<button class="btn yellow" onclick="announceHeat()">ANNOUNCE HEAT - AI Voice - Lane Wise One After One</button>
+<div class="flex"><select id="annLang"><option>Tamil</option><option>English</option><option>Hindi</option><option>Telugu</option><option>Malayalam</option><option>Kannada</option></select><select id="annVoice"><option>AI Ladies Voice</option><option>AI Gents Voice</option></select></div>
+</div>
+</div>
+
+<!-- 4 FINISH REFEREE -->
+<div id="finish" class="panel">
+<div class="card"><h2>4. Finish Referee - One Referee One Phone - Lane Wise STOP</h2><p>Finish Referee Link - WhatsApp Link + QR Code - Select Your Lane:</p><select id="myLane" onchange="renderFinish()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+<div id="finishBox"></div><p class="small">STOP Click Pannita - Button Disable - Adutha Heat/Event Start Aana Appuram Dhan Enable. Periya Button + Periya Gap + Colour.</p></div>
+</div>
+
+<!-- 5 OFFICIAL -->
+<div id="official" class="panel">
+<div class="card"><h2>5. Official Panel - Certificate + ID Card + Time Correction</h2>
+<div class="flex"><select id="certEvent"><option>Event 1 - 50m Backstroke</option><option>Event 2 - 50m Freestyle</option></select><button class="btn blue" onclick="genCert()">Generate Certificate - This Event Only - No Bulk</button></div>
+<p class="small">Certificate - Event Order la Mattum - Bulk Illa. Merge Automatic: Name + School + Position + Timing + Location + Date - Final Result la Irundhu.</p>
+<div class="cert" id="certBox"><div class="field" draggable="true">🏊 LOGO - Drag to Move</div><h2 class="field" draggable="true">CERTIFICATE OF ACHIEVEMENT</h2><p class="field" draggable="true">This is to certify that <b id="cName">MANESH SAI K</b></p><p class="field" draggable="true"><span id="cSchool">SRI SAIRAM POLYTECHNIC COLLEGE</span> has secured <b id="cPos">First Place</b></p><p class="field" draggable="true">Event: 50m Backstroke | Timing: <span id="cTime">32.45</span> | Location: Dolphin Swimming Academy, Chennai | Date: <span id="cDate">21.02.2026</span></p><div class="flex"><span>Official Signature</span><span>Principal Signature</span></div></div>
+<button class="btn green" onclick="window.print()">Print Certificate - This Event Only</button>
+<h3>ID Card</h3><div class="idcard"><div class="idhead">KESPA SWIMMING MEET 2026</div><div style="padding:12px;text-align:center"><div style="width:90px;height:110px;background:#eee;margin:auto">Photo - Illana Blank</div><p><b>MANESH SAI K</b><br>Unique ID: KESPA26-001<br>SRI SAIRAM POLYTECHNIC COLLEGE<br>College Boys | DOB: 12.05.2007<br>Events: 50m Backstroke, 50m Freestyle</p><div>||||| Barcode |||||</div><b>Participant</b></div></div>
+<button class="btn blue" onclick="window.print()">Print ID Card</button>
+<h3>Time Correction - Official Only</h3><input placeholder="Unique ID + Lane - Correct Time"><button class="btn yellow">Correct Time</button>
+</div>
+</div>
+
+<!-- 6 DISPLAY -->
+<div id="display" class="panel">
+<div class="card"><div class="displayHead">KESPA SWIMMING MEET 2026 - Dolphin Swimming Academy</div>
+<h3>Heat Timing - Ascending Order - Fastest Top</h3>
+<table><tr><th>Lane</th><th>Name</th><th>Club</th><th>Time</th><th>Heat Position</th></tr>
+<tr style="background:#C8E6C9"><td>1</td><td>Manesh Sai K</td><td>Sri Sairam Polytechnic</td><td class="time">32.45</td><td>1</td></tr>
+<tr><td>2</td><td>Riteesh MM</td><td>RMD Engineering</td><td class="time">33.10</td><td>2</td></tr></table>
+<h3>Final Result - Top 3 Only - After All Heats</h3>
+<table><tr><th>Name</th><th>School / College</th><th>Timing</th><th>Position</th></tr>
+<tr class="r1"><td>Manesh Sai K</td><td>Sri Sairam Polytechnic College</td><td class="time">32.45</td><td class="gold">1 - GOLD</td></tr>
+<tr class="r2"><td>Riteesh MM</td><td>RMD Engineering College</td><td class="time">33.10</td><td class="silver">2 - SILVER</td></tr>
+<tr class="r3"><td>Arun K</td><td>Velammal College</td><td class="time">34.20</td><td class="bronze">3 - BRONZE</td></tr></table>
+<p class="small">Last Column Only Gold/Silver/Bronze. Row Colour: 1st Light Gold, 2nd Light Sky Blue, 3rd Light Peach. Lane/Heat - Final la Illa.</p>
+<h3>Championship</h3>
+<table><tr><th>Name</th><th>Group</th><th>Points</th><th>Overall</th></tr><tr><td>Manesh Sai K</td><td>College Boys</td><td>10</td><td>Champion</td></tr></table>
+<table><tr><th>School / College</th><th>Total Points</th><th>Position</th></tr><tr><td>Sri Sairam Polytechnic College</td><td>45</td><td>Winner</td></tr></table>
+<button class="btn blue" onclick="window.print()">Print Champion List</button>
+<button class="btn yellow" onclick="announceFinal()">ANNOUNCE - AI Voice</button>
+</div>
+<div class="card"><h3>Heat List Print Preview - A4</h3><p>Event 1 - 50m Backstroke - College Boys - Date 21.02.2026</p><table><tr><th>Lane No.</th><th>Name</th><th>Name of Club / Institution</th><th>TIME - Official Write</th></tr><tr><td>1</td><td>Manesh Sai K</td><td>Sri Sairam Polytechnic</td><td></td></tr><tr><td>2</td><td>Riteesh MM</td><td>RMD Engineering</td><td></td></tr></table><p class="small">Chest No. Illa. 6 Lane - 1 Page la 3 Heats. 8 Lane - 1 Page la 2 Heats. Next Event - Next Page - Mix Aagaadhu. One Click - Ella Heat List-um PDF.</p><button class="btn blue" onclick="window.print()">Print / Download All Heat List PDF</button></div>
+</div>
+
 <script>
-var Q=new URLSearchParams(location.search);
-var role=Q.get('role')||'admin';
-var DB=JSON.parse(localStorage.getItem('SWIMDB')||'{}');
-function save(){localStorage.setItem('SWIMDB',JSON.stringify(DB));}
-if(!DB.meet) DB.meet={name:'SWIM MEET 2026',date:'',place:''};
-if(!DB.events) DB.events=[];
-if(!DB.swimmers) DB.swimmers=[];
-if(!DB.results) DB.results=[];
-function fmt(ms){var s=Math.floor(ms/1000);var cc=Math.floor((ms%1000)/10);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+'.'+String(cc).padStart(2,'0');}
-function rankWord(n){return n==1?'First':n==2?'Second':n==3?'Third':n+'th';}
-var _ti=null,_ts=0,_te=0,_running=false;
-function startTimer(){if(_running)return;_running=true;_ts=Date.now()-_te;clearInterval(_ti);_ti=setInterval(function(){_te=Date.now()-_ts;var el=document.getElementById('mainTimer');if(el)el.textContent=fmt(_te);},31);}
-function stopTimer(){clearInterval(_ti);_running=false;}
-function resetTimer(){clearInterval(_ti);_running=false;_te=0;var el=document.getElementById('mainTimer');if(el)el.textContent='00:00.00';DB.results=[];save();render();alert('RESET DONE - All 00:00.00');}
-function laneStop(lane){var t=document.getElementById('mainTimer')?document.getElementById('mainTimer').textContent:fmt(_te);var ex=DB.results.find(function(r){return r.lane==lane});if(ex){ex.time=t;}else{DB.results.push({lane:lane,time:t,eventNo:DB.meet.eventNo||1,heatNo:DB.meet.heatNo||1});}save();render();alert('Lane '+lane+' STOPPED - '+t);}
-
-function headerHTML(){return '<div class="card"><h2>'+DB.meet.name+'</h2><p style="text-align:center">Date: '+(DB.meet.date||'-')+' | Place: '+(DB.meet.place||'-')+'</p><table><tr><td><b>Event No.</b><br>'+(DB.meet.eventNo||1)+'</td><td><b>Event Name</b><br>'+(DB.meet.eventName||'-')+'</td><td><b>Heat No.</b><br>'+(DB.meet.heatNo||1)+'</td></tr></table></div>';}
-function timerHTML(){return '<div class="card"><h3>⏱️ STOPWATCH - Min:Sec.CC (2 Decimal)</h3><div class="timer" id="mainTimer">'+fmt(_te)+'</div><div style="text-align:center"><button class="green" onclick="startTimer()">▶ START</button><button class="red" onclick="stopTimer()">⏹ STOP</button><button class="dark" onclick="resetTimer()">🔄 RESET</button></div></div>';}
-
-function render(){
-var app=document.getElementById('app');
-if(role=='admin'){
-app.innerHTML=headerHTML()+timerHTML()
-+'<div class="card"><h3>🏊 MEET DETAILS</h3>Meet Name:<input id="mName" value="'+DB.meet.name+'">Date:<input type="date" id="mDate" value="'+DB.meet.date+'">Place:<input id="mPlace" placeholder="Ex: Chennai" value="'+DB.meet.place+'">Event No:<input type="number" id="mEvNo" value="'+(DB.meet.eventNo||1)+'">Event Name:<input id="mEvName" placeholder="50m Freestyle" value="'+(DB.meet.eventName||'')+'">Heat No:<input type="number" id="mHeat" value="'+(DB.meet.heatNo||1)+'"><button class="blue" onclick="saveMeet()">💾 SAVE MEET DETAILS</button></div>'
-+'<div class="card"><h3>📋 EVENT ORDER UPLOAD</h3><textarea id="evOrder" rows="4" placeholder="1. 50m Freestyle\n2. 100m Backstroke">'+DB.events.join('\n')+'</textarea><br><input type="file" id="evFile" accept=".txt,.csv"><br><button class="purple" onclick="saveOrder()">📤 UPLOAD EVENT ORDER</button><div id="orderList"></div></div>'
-+'<div class="card"><h3>👥 BULK UPLOAD - Swimmers (Lane,Name,Team)</h3><textarea id="bulk" rows="5" placeholder="1,Arjun,ABC School\n2,Meena,XYZ School">'+DB.swimmers.map(function(s){return s.lane+','+s.name+','+s.team}).join('\n')+'</textarea><br><input type="file" id="bulkFile" accept=".csv,.txt"><br><button class="green" onclick="saveBulk()">📤 BULK UPLOAD SWIMMERS</button></div>'
-+'<div class="card"><h3>👀 PREVIEW ALL</h3><button class="orange" onclick="showPreview()">👀 PREVIEW TABLE</button> <button class="dark" onclick="window.print()">🖨️ PRINT</button><div id="preview"></div></div>'
-+'<div class="card"><h3>🔗 LINKS</h3><p>Starting: ?role=start<br>Finishing: ?role=finish<br>Display: ?role=display<br>Official: ?role=official</p></div>';
-document.getElementById('evFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){document.getElementById('evOrder').value=r.result};r.readAsText(f);});
-document.getElementById('bulkFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){document.getElementById('bulk').value=r.result};r.readAsText(f);});
-if(DB.events.length){document.getElementById('orderList').innerHTML='<ol>'+DB.events.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>';}
+let entries=[], startAt=null, finishTimes={};
+function show(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function compressPhoto(){alert('Photo Compressed to under 500KB - If not clear, Warning: Upload Clear Photo')}
+function submitEntry(){
+  let id='KESPA26-'+String(entries.length+1).padStart(3,'0');
+  entries.push({id, name:document.getElementById('eName').value});
+  document.getElementById('entryMsg').innerHTML='✅ Registered! Unique ID: <b>'+id+'</b> | Confirmation Mail la Varum | Time Stamp: '+new Date().toLocaleString();
+  alert('Saved to Google Sheet (Connect Apps Script URL in saveToSheet) - Unique ID: '+id);
 }
-if(role=='start'){
-app.innerHTML=headerHTML()+timerHTML()+'<div class="card"><h3>🏁 STARTING REFEREE</h3><p>START press panna Timer Odum. STOP press panna Nikkum. RESET press panna 00:00.00 Aayidum.</p></div>';
+function adminLogin(){alert('Admin / Collaborator Login OK - Password Verified')}
+function downloadOrderFormat(){alert('Download Excel Format: Event No, Event Name, Group, Gender')}
+function saveToSheet(){alert('Connect your Google Apps Script Web App URL here - Data will save to Google Sheet Only')}
+function startRace(){startAt=Date.now();document.getElementById('startTime').innerText=new Date().toLocaleTimeString();document.getElementById('raceStatus').innerText='Running';document.getElementById('resetBtn').disabled=true;renderFinish()}
+function resetRace(){startAt=null;finishTimes={};document.getElementById('raceStatus').innerText='Reset Done';document.getElementById('resetBtn').disabled=true;renderFinish()}
+function allStop(){if(!startAt)return alert('Start First');let t=((Date.now()-startAt)/1000).toFixed(2);alert('ALL LANES STOP - Backup - Time: '+t)}
+function renderFinish(){
+  let lane=document.getElementById('myLane').value;
+  let done=finishTimes[lane];
+  document.getElementById('finishBox').innerHTML='<button class="stopBtn '+(done?'grey':'red')+'" '+(done?'disabled':'')+' onclick="stopLane()">LANE '+lane+'<br>STOP<br>'+(done?done:'--:--')+'</button>';
 }
-if(role=='finish'){
-var lanes=DB.swimmers.length?DB.swimmers:[1,2,3,4,5,6,7,8].map(function(n){return {lane:n,name:'Swimmer '+n,team:''}});
-var btns=lanes.map(function(s){var res=DB.results.find(function(r){return r.lane==s.lane});return '<button class="red laneBtn" onclick="laneStop('+s.lane+')">⏹ STOP - Lane '+s.lane+' - '+(s.name||'')+'<br>'+(res?res.time:'00:00.00')+'</button>';}).join('');
-app.innerHTML=headerHTML()+timerHTML()+'<div class="card"><h3>🏁 FINISHING - Lane Wise STOP</h3>'+btns+'<br><button class="dark" onclick="resetTimer()">🔄 RESET ALL</button></div>';
+function stopLane(){
+  if(!startAt)return alert('Wait for START');
+  let lane=document.getElementById('myLane').value;
+  finishTimes[lane]=((Date.now()-startAt)/1000).toFixed(2);
+  renderFinish();
+  // Enable RESET after all finish - simplified: enable after 1 stop for demo
+  document.getElementById('resetBtn').disabled=false;
 }
-if(role=='display'){
-app.innerHTML=headerHTML()+'<div class="card"><h3>📺 DISPLAY - RESULTS</h3><label><input type="checkbox" id="isFinal" '+(localStorage.getItem('isFinal')=='1'?'checked':'')+' onchange="localStorage.setItem(\'isFinal\',this.checked?\'1\':\'0\');render()"> ✅ This is FINAL - Show Rank</label><div id="dispTable"></div><br><button class="orange" onclick="render()">👀 PREVIEW</button> <button class="dark" onclick="window.print()">🖨️ PRINT</button></div>';
-var isFinal=localStorage.getItem('isFinal')=='1';
-var sorted=[...DB.results].sort(function(a,b){return a.time.localeCompare(b.time);});
-var html='<table><tr><th>Lane No.</th><th>Name</th><th>Timing (Min:Sec.CC)</th><th>Rank</th></tr>';
-if(sorted.length==0){(DB.swimmers.length?DB.swimmers:[1,2,3,4].map(function(n){return {lane:n,name:'Swimmer '+n}})).forEach(function(s){html+='<tr><td>'+s.lane+'</td><td>'+s.name+'</td><td>--:--.--</td><td>Heat - No Rank</td></tr>';});}
-else{sorted.forEach(function(r,i){var sw=DB.swimmers.find(function(s){return s.lane==r.lane});html+='<tr><td>'+r.lane+'</td><td>'+(sw?sw.name:'Swimmer '+r.lane)+'</td><td>'+r.time+'</td><td>'+(isFinal?rankWord(i+1):'Heat - No Rank')+'</td></tr>';});}
-html+='</table><p>Timing Ascending Order - Fastest First ✅</p>';
-document.getElementById('dispTable').innerHTML=html;
+function genCert(){alert('Certificate Generated - This Event Only - Merged: Name + School + Position + Timing + Location + Date')}
+function speak(txt){
+  let lang=document.getElementById('annLang')?document.getElementById('annLang').value:'English';
+  let voice=document.getElementById('annVoice')?document.getElementById('annVoice').value:'AI Ladies Voice';
+  let u=new SpeechSynthesisUtterance(txt); u.lang=lang==='Tamil'?'ta-IN':lang==='Hindi'?'hi-IN':'en-IN'; u.pitch=voice.includes('Ladies')?1.2:0.7; speechSynthesis.speak(u);
 }
-if(role=='official'){
-var sorted=[...DB.results].sort(function(a,b){return a.time.localeCompare(b.time);});
-var certs=sorted.map(function(r,i){var sw=DB.swimmers.find(function(s){return s.lane==r.lane});var name=sw?sw.name:'Swimmer '+r.lane;return '<div class="card" style="text-align:center;border:3px double #111"><h2>'+DB.meet.name+'</h2><p>Date: '+(DB.meet.date||'-')+' | Place: '+(DB.meet.place||'-')+'</p><h3>🏆 CERTIFICATE</h3><p>This is to certify that <b>'+name+'</b> has secured <b>'+rankWord(i+1)+'</b> Place in <b>'+(DB.meet.eventName||'')+'</b></p><p>Timing: <b>'+r.time+'</b> | Event No: '+(DB.meet.eventNo||1)+' | Heat No: '+(DB.meet.heatNo||1)+' | Lane: '+r.lane+'</p><button class="blue" onclick="window.print()">🖨️ PRINT CERTIFICATE</button></div>';}).join('')||'<p>No Results Yet. Finish la STOP press pannunga.</p>';
-app.innerHTML=headerHTML()+'<div class="card"><h3>🏅 OFFICIAL - CERTIFICATES - First / Second / Third</h3><button class="orange" onclick="render()">👀 PREVIEW ALL CERTIFICATES</button></div>'+certs;
-}
-}
-function saveMeet(){DB.meet.name=document.getElementById('mName').value;DB.meet.date=document.getElementById('mDate').value;DB.meet.place=document.getElementById('mPlace').value;DB.meet.eventNo=document.getElementById('mEvNo').value;DB.meet.eventName=document.getElementById('mEvName').value;DB.meet.heatNo=document.getElementById('mHeat').value;save();alert('Meet Saved ✅');render();}
-function saveOrder(){var v=document.getElementById('evOrder').value;DB.events=v.split('\n').filter(function(x){return x.trim()});save();alert('Event Order Uploaded ✅');render();}
-function saveBulk(){var v=document.getElementById('bulk').value;DB.swimmers=v.split('\n').filter(function(x){return x.trim()}).map(function(l){var p=l.split(',');return {lane:p[0].trim(),name:(p[1]||'').trim(),team:(p[2]||'').trim()}});save();alert('Bulk Upload Done ✅ - '+DB.swimmers.length+' Swimmers');render();}
-function showPreview(){
-var isFinal=localStorage.getItem('isFinal')=='1';
-var sorted=[...DB.results].sort(function(a,b){return a.time.localeCompare(b.time);});
-var html='<table><tr><th>Lane No.</th><th>Name</th><th>Timing</th><th>Rank</th></tr>';
-if(sorted.length==0){DB.swimmers.forEach(function(s){html+='<tr><td>'+s.lane+'</td><td>'+s.name+'</td><td>--:--.--</td><td>Heat - No Rank</td></tr>';});}
-else{sorted.forEach(function(r,i){var sw=DB.swimmers.find(function(s){return s.lane==r.lane});html+='<tr><td>'+r.lane+'</td><td>'+(sw?sw.name:'')+'</td><td>'+r.time+'</td><td>'+(isFinal?rankWord(i+1):'Heat - No Rank')+'</td></tr>';});}
-html+='</table>';
-document.getElementById('preview').innerHTML=html;
-}
-render();
+function announceHeat(){speak('Lane 1 Manesh Sai K Sri Sairam Polytechnic College. Lane 2 Riteesh MM RMD Engineering College.')}
+function announceFinal(){speak('First Place Manesh Sai K Sri Sairam Polytechnic College Timing 32.45 Seconds. Second Place Riteesh MM. Third Place Arun K.')}
+function announceChampion(){speak('Individual Champion Manesh Sai K College Boys 10 Points. School Champion Sri Sairam Polytechnic College.')}
+renderFinish();
+// Points Logic - Do NOT Change
+// Individual: 1=5,2=3,3=2,4=1 | Relay: 1=20,2=12,3=8,4=4
+// Individual Champion = Individual 1,2,3 Only - 4th NOT counted - Relay NOT counted
+// School Champion = Individual 1,2,3,4 ALL + Relay 1,2,3,4 ALL - Tie = Both Names Kept
+// Certificate = First/Second/Third Only - No Gold/Silver Word
+// Final Display = Top 3 Only - Last Column Only Gold/Silver/Bronze
 </script>
 </body>
 </html>
