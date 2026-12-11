@@ -1,282 +1,97 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ROYAL SPORTS MEET 2026</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}body{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;min-height:100vh}
-header{background:linear-gradient(90deg,#1e3a8a,#6d28d9,#b45309);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:3px solid #facc15;box-shadow:0 4px 20px rgba(0,0,0,.4)}
-.logo{font-weight:900;font-size:22px;letter-spacing:.5px}.logo span{color:#facc15}.logo small{display:block;font-size:11px;font-weight:600;color:#e9d5ff}
-.c{max-width:1180px;margin:auto;padding:16px}
-.card{background:#fff;color:#111;border-radius:18px;padding:18px;margin-bottom:14px;border-top:6px solid #facc15;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBDIJOP0h7trk1IWOr6k1vfITqOfh3N2t8",
+  authDomain: "swimming-meet-d05ab.firebaseapp.com",
+  projectId: "swimming-meet-d05ab",
+  storageBucket: "swimming-meet-d05ab.firebasestorage.app",
+  messagingSenderId: "821693909562",
+  appId: "1:821693909562:web:607b7bf39b8915048a4303"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+</script>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}body{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;min-height:100vh}
+header{background:linear-gradient(90deg,#1e3a8a,#6d28d9,#b45309);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:3px solid #facc15}
+.logo{font-weight:900;font-size:22px}.logo span{color:#facc15}.logo small{display:block;font-size:11px;font-weight:600;color:#e9d5ff}
+.c{max-width:1180px;margin:auto;padding:16px}.card{background:#fff;color:#111;border-radius:18px;padding:18px;margin-bottom:14px;border-top:6px solid #facc15;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .card h2{color:#4c1d95;margin-bottom:6px}.card h3{color:#1e3a8a;margin:14px 0 6px}
-label{font-size:13px;font-weight:700;display:block;margin-top:9px}
-input,select,textarea{width:100%;padding:11px;border:1.5px solid #ddd;border-radius:11px;margin:4px 0;font-size:14px;background:#fff}
-.btn{background:#facc15;color:#111;border:none;padding:12px 18px;border-radius:25px;font-weight:900;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2)}
-.btn2{background:#6d28d9;color:#fff;border:none;padding:12px 18px;border-radius:25px;font-weight:900;cursor:pointer}
-.btn3{background:#1e3a8a;color:#fff;border:none;padding:9px 14px;border-radius:20px;font-weight:800;cursor:pointer}
-.btn:disabled,.btn2:disabled{background:#ccc!important;color:#666!important;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-table{width:100%;border-collapse:collapse;font-size:13px}th{background:#1e3a8a;color:#fff;padding:9px;text-align:left}td{padding:8px;border-bottom:1px solid #eee;vertical-align:top}
+label{font-size:13px;font-weight:700;display:block;margin-top:9px}input,select{width:100%;padding:11px;border:1.5px solid #ddd;border-radius:11px;margin:4px 0;font-size:14px}
+.btn{background:#facc15;color:#111;border:none;padding:12px 18px;border-radius:25px;font-weight:900;cursor:pointer}.btn2{background:#6d28d9;color:#fff;border:none;padding:12px 18px;border-radius:25px;font-weight:900;cursor:pointer}.btn3{background:#1e3a8a;color:#fff;border:none;padding:9px 14px;border-radius:20px;font-weight:800;cursor:pointer}.btn:disabled,.btn2:disabled{background:#ccc!important;color:#666!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}table{width:100%;border-collapse:collapse;font-size:13px}th{background:#1e3a8a;color:#fff;padding:9px;text-align:left}td{padding:8px;border-bottom:1px solid #eee}
 .flex{display:flex;gap:8px;flex-wrap:wrap}.flex>*{flex:1}.hidden{display:none!important}.small{font-size:12px;color:#666}.center{text-align:center}
 .instr{background:#eff6ff;border:2px solid #1e3a8a;border-radius:14px;padding:14px;color:#111}.instr ol{margin-left:18px;font-size:13px;line-height:1.7}
 .qrBox{background:linear-gradient(135deg,#fef9c3,#fde68a);border:2px dashed #b45309;border-radius:14px;padding:14px;text-align:center;color:#111}
-.uploadBox{background:#f8fafc;border:1.5px dashed #6d28d9;border-radius:12px;padding:10px}
-.trackBox{background:#f8fafc;border:2px solid #6d28d9;border-radius:14px;padding:12px;text-align:center;color:#111}
+.uploadBox{background:#f8fafc;border:1.5px dashed #6d28d9;border-radius:12px;padding:10px}.trackBox{background:#f8fafc;border:2px solid #6d28d9;border-radius:14px;padding:12px;text-align:center;color:#111}
 .bigTime{font-size:52px;font-weight:900;color:#1e3a8a;text-align:center}.emg{background:#dc2626!important;color:#fff!important}
-.headPrint{background:linear-gradient(90deg,#1e3a8a,#6d28d9);color:#fff;padding:14px;border-radius:12px;text-align:center;margin-bottom:10px}
-.headPrint h2{color:#fff}.headPrint p{color:#fef9c3;font-size:13px}
-.cert{width:100%;min-height:480px;background:#fff;border:4px double #b45309;border-radius:8px;padding:28px;text-align:center;color:#111}
-.idcard{width:320px;min-height:480px;background:linear-gradient(180deg,#fff,#fef9c3);border:3px solid #1e3a8a;border-radius:14px;padding:14px;text-align:center;color:#111;margin:auto}
-.photoBox{width:120px;height:145px;border:2px dashed #1e3a8a;margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:#eff6ff}
-.chip{display:inline-block;background:#ede9fe;color:#4c1d95;padding:7px 13px;border-radius:20px;font-weight:800;margin:3px;cursor:pointer}.chip.on{background:#6d28d9;color:#fff}
-.saved{color:green;font-weight:800;font-size:13px}
-@media(max-width:600px){header{flex-direction:column;gap:6px}.bigTime{font-size:36px}.idcard{width:100%}}
-@media print{header,.no-print{display:none!important}body{background:#fff;color:#000}.card{box-shadow:none;border:1px solid #ddd}}
-</style></head>
-<body>
-<header><div class="logo">🏆 ROYAL <span>SPORTS MEET 2026</span><small id="hdrMeet">St. Joseph Ground, Chennai | Date: 15-02-2026</small></div><div style="text-align:right"><div id="topNote" style="font-weight:800">Public Entry Only</div><div id="logoPreview" style="font-size:28px">🏆</div></div></header>
+.headPrint{background:linear-gradient(90deg,#1e3a8a,#6d28d9);color:#fff;padding:14px;border-radius:12px;text-align:center;margin-bottom:10px}.headPrint h2{color:#fff}.headPrint p{color:#fef9c3;font-size:13px}
+.chip{display:inline-block;background:#ede9fe;color:#4c1d95;padding:7px 13px;border-radius:20px;font-weight:800;margin:3px;cursor:pointer}.chip.on{background:#6d28d9;color:#fff}.saved{color:green;font-weight:800;font-size:13px}
+.dragVal{position:absolute;cursor:move;user-select:none;touch-action:none}
+@media(max-width:600px){header{flex-direction:column;gap:6px}.bigTime{font-size:36px}}
+@media print{header,.no-print{display:none!important}body{background:#fff;color:#000}}
+</style></head><body>
+<header><div class="logo">🏆 ROYAL <span>SPORTS MEET 2026</span><small id="hdrMeet">St. Joseph Ground, Chennai | Date: 15-02-2026</small></div><div style="text-align:right"><div id="topNote" style="font-weight:800">Public Entry Only</div><div id="logoPreview" style="font-size:28px">🏆</div><div id="syncStatus" style="font-size:11px;background:#22c55e;color:#fff;padding:3px 8px;border-radius:10px;display:inline-block">🟢 Firebase Linked</div></div></header>
 <div class="c">
-
-<!-- ============ PUBLIC ============ -->
-<div id="p-public">
-<div class="card"><h2>🏠 Public Panel - Entry Form</h2>
-<div class="instr"><b>📋 Instructions - Please Read:</b><ol><li>Fill all details correctly</li><li>Select Maximum 5 Individual Events Only</li><li>Upload Photo, Bonafide Certificate, Age Proof, Payment Proof - Each Below 500KB</li><li>Use Compress Button if file size is more than 500KB</li><li>Pay Total Fee via QR Code below</li><li>After Submit, Unique ID will be sent to your Mail</li><li>Use Unique ID + Mobile Number to Login and Edit</li></ol></div>
-<div class="grid">
-<div><label>Full Name *</label><input id="pName" placeholder="Full Name"></div>
-<div><label>Mobile Number *</label><input id="pMobile" placeholder="98765 43210"></div>
-<div><label>Mail ID</label><input id="pMail" placeholder="name@gmail.com"></div>
-<div><label>School / College / Club Type</label><select id="pType" onchange="autoGroup()"><option>School</option><option>College</option><option>Club</option></select></div>
-<div><label>School / College / Club Name</label><input id="pSchool" placeholder="Type School Name" value="St. Joseph School"></div>
-<div><label>Date of Birth *</label><input id="pDob" type="date" value="2010-05-10" onchange="autoGroup()"></div>
-<div><label>Gender</label><select id="pGender" onchange="autoGroup()"><option>Boys</option><option>Girls</option></select></div>
-<div><label>Group - Auto</label><input id="pGroup" readonly style="background:#fef9c3;font-weight:900" value="Group II"></div>
-</div>
-<div class="grid" style="margin-top:12px">
-<div class="qrBox"><div style="font-size:52px">⬛ QR CODE</div><b>Scan to Pay</b><br><span>UPI ID: <b id="qrUpi">royal@upi</b></span><br><span>Bank: <b id="qrBank">Indian Bank - A/c 1234567890 - IFSC IDIB0001234</b></span><br><h3>Total Fee: <span id="qrTotal">₹0</span></h3><p class="small">QR Scan - Total Fee Automatic</p></div>
-<div><h3>📤 Bulk Entry - Excel Format</h3><p class="small">Download Template - Fill - Upload - Fee Auto Calculate - Individual Per Event + Relay Per Relay</p><div class="flex"><button class="btn2" onclick="downloadBulkTemplate()">📥 Download Bulk Template</button><input type="file" accept=".csv,.xlsx"></div><button class="btn2" style="margin-top:8px" onclick="loadSampleBulk()">📄 Load Sample Bulk (Demo)</button>
-<div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Name</th><th>Group</th><th>Gender</th><th>Individual Events</th><th>Relay</th><th>Ind Fee</th><th>Relay Fee</th></tr></thead><tbody id="bulkBody"></tbody><tfoot><tr style="background:#fef9c3;font-weight:900"><td colspan="5" style="text-align:right">TOTAL:</td><td id="bulkIndTotal">₹0</td><td id="bulkRelayTotal">₹0</td></tr><tr style="background:#facc15;font-weight:900"><td colspan="5" style="text-align:right">GRAND TOTAL PAYABLE:</td><td colspan="2" id="bulkGrand">₹0</td></tr></tfoot></table></div><button class="btn" style="margin-top:8px" onclick="submitBulk()">✅ Submit Bulk Entry</button><p id="bulkMsg" class="saved"></p></div>
-</div>
+<div id="p-public"><div class="card"><h2>🏠 Public Panel - Entry Form</h2>
+<div class="instr"><b>📋 Instructions:</b><ol><li>Fill all details correctly</li><li>Select Maximum 5 Individual Events Only</li><li>Upload Photo, Bonafide, Age Proof, Payment Proof - Each Below 500KB</li><li>Use Compress Button if file size is more than 500KB</li><li>Pay Total Fee via QR Code below</li><li>After Submit, Unique ID will be sent to your Mail</li><li>Use Unique ID + Mobile Number to Login and Edit</li></ol></div>
+<div class="grid"><div><label>Full Name *</label><input id="pName" placeholder="Full Name"></div><div><label>Mobile Number *</label><input id="pMobile" placeholder="98765 43210"></div><div><label>Mail ID</label><input id="pMail" placeholder="name@gmail.com"></div><div><label>School / College / Club Type</label><select id="pType" onchange="autoGroup()"><option>School</option><option>College</option><option>Club</option></select></div><div><label>School / College / Club Name</label><input id="pSchool" placeholder="Type School Name" value="St. Joseph School"></div><div><label>Date of Birth *</label><input id="pDob" type="date" value="2010-05-10" onchange="autoGroup()"></div><div><label>Gender</label><select id="pGender" onchange="autoGroup()"><option>Boys</option><option>Girls</option></select></div><div><label>Group - Auto</label><input id="pGroup" readonly style="background:#fef9c3;font-weight:900" value="Group II"></div></div>
+<div class="grid" style="margin-top:12px"><div class="qrBox"><div style="font-size:52px">⬛ QR CODE</div><b>Scan to Pay</b><br><span>UPI ID: <b id="qrUpi">royal@upi</b></span><br><span>Bank: <b id="qrBank">Indian Bank - A/c 1234567890 - IFSC IDIB0001234</b></span><br><h3>Total Fee: <span id="qrTotal">₹0</span></h3></div>
+<div><h3>📤 Bulk Entry - Excel Format</h3><p class="small">Download Template - Fill - Upload - Fee Auto Calculate</p><div class="flex"><button class="btn2" onclick="downloadBulkTemplate()">📥 Download Bulk Template</button><input type="file" accept=".csv,.xlsx"></div><button class="btn2" style="margin-top:8px" onclick="loadSampleBulk()">📄 Load Sample Bulk (Demo)</button>
+<div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Name</th><th>Group</th><th>Gender</th><th>Individual Events</th><th>Relay</th><th>Ind Fee</th><th>Relay Fee</th></tr></thead><tbody id="bulkBody"></tbody><tfoot><tr style="background:#fef9c3;font-weight:900"><td colspan="5" style="text-align:right">TOTAL:</td><td id="bulkIndTotal">₹0</td><td id="bulkRelayTotal">₹0</td></tr><tr style="background:#facc15;font-weight:900"><td colspan="5" style="text-align:right">GRAND TOTAL PAYABLE:</td><td colspan="2" id="bulkGrand">₹0</td></tr></tfoot></table></div><button class="btn" style="margin-top:8px" onclick="submitBulk()">✅ Submit Bulk Entry</button><p id="bulkMsg" class="saved"></p></div></div>
 <h3>📝 Single Entry - Events - As Per Eligibility Fixed by Admin</h3><p class="small" id="eligNote">Group II Eligible: 100m, 200m, 400m, Long Jump, Shot Put</p><div id="eventChips"></div><p>Selected: <b id="selCount">0 / 5</b> • Total: <b id="pubTotal">₹0</b></p>
 <h3>🏃 Relays - Select Relay</h3><div id="relayChips"></div><p class="small">Freestyle, Medley, Mixed - 4x50m + 4x25m - Group 6,7,8 Eligible for 4x25m Only</p>
-<h3>📎 Uploads - Each Below 500KB - Compress Button for Each</h3><div class="grid">
-<div class="uploadBox"><label>Photo - Passport Size</label><input type="file" id="fPhoto"><button class="btn3" onclick="compressFile('fPhoto')">Compress to 500KB</button><span id="fPhotoMsg" class="small"></span></div>
-<div class="uploadBox"><label>Bonafide Certificate</label><input type="file" id="fBon"><button class="btn3" onclick="compressFile('fBon')">Compress to 500KB</button><span id="fBonMsg" class="small"></span></div>
-<div class="uploadBox"><label>Age Proof - DOB Certificate</label><input type="file" id="fAge"><button class="btn3" onclick="compressFile('fAge')">Compress to 500KB</button><span id="fAgeMsg" class="small"></span><p class="small">DOB will be verified by AI for Typed Certificate. Else Admin will Verify and Approve.</p></div>
-<div class="uploadBox"><label>Payment Proof</label><input type="file" id="fPay"><button class="btn3" onclick="compressFile('fPay')">Compress to 500KB</button><span id="fPayMsg" class="small"></span></div>
-</div>
+<h3>📎 Uploads - Each Below 500KB</h3><div class="grid"><div class="uploadBox"><label>Photo</label><input type="file" id="fPhoto"><button class="btn3" onclick="compressFile('fPhoto')">Compress to 500KB</button><span id="fPhotoMsg" class="small"></span></div><div class="uploadBox"><label>Bonafide Certificate</label><input type="file" id="fBon"><button class="btn3" onclick="compressFile('fBon')">Compress to 500KB</button><span id="fBonMsg" class="small"></span></div><div class="uploadBox"><label>Age Proof</label><input type="file" id="fAge"><button class="btn3" onclick="compressFile('fAge')">Compress to 500KB</button><span id="fAgeMsg" class="small"></span></div><div class="uploadBox"><label>Payment Proof</label><input type="file" id="fPay"><button class="btn3" onclick="compressFile('fPay')">Compress to 500KB</button><span id="fPayMsg" class="small"></span></div></div>
 <div class="flex" style="margin-top:12px"><button class="btn" onclick="submitSingle()">✅ Submit Single Entry - Get Unique ID</button><button class="btn2" onclick="showEditLogin()">✏️ Edit Entry - Login with Unique ID + Mobile</button></div><p id="singleMsg" class="saved"></p>
 <div id="editBox" class="hidden" style="margin-top:10px;background:#eff6ff;padding:12px;border-radius:12px"><b>Edit Entry Login</b><div class="grid"><div><label>Unique ID</label><input id="editId" placeholder="SM2026-001"></div><div><label>Mobile Number</label><input id="editMob" placeholder="98765 43210"></div></div><button class="btn2" onclick="doEditLogin()">Login & Edit</button><p id="editMsg" class="saved"></p></div>
 </div></div>
 
-<!-- ============ ADMIN ============ -->
 <div id="p-admin" class="hidden">
 <div class="card center"><h2>🔐 Admin Panel - Private Link Only</h2><input id="aUser" value="admin"><input id="aPass" type="password" value="admin123"><button class="btn" style="width:100%" onclick="adminLogin()">Admin Login</button><p id="aMsg" style="color:red"></p></div>
 <div id="adminMain" class="hidden">
 <div class="card"><h2>🏟️ Meet Details</h2><div class="grid"><div><label>Meet Name</label><input id="mName" value="ROYAL SPORTS MEET 2026"></div><div><label>Place</label><input id="mPlace" value="St. Joseph Ground"></div><div><label>Location</label><input id="mLoc" value="Chennai, Tamil Nadu"></div><div><label>Date From</label><input id="mFrom" type="date" value="2026-02-15"></div><div><label>Date To</label><input id="mTo" type="date" value="2026-02-16"></div><div><label>Organizer</label><input id="mOrg" value="Royal Sports Club"></div><div><label>Contact</label><input id="mContact" value="98765 43210"></div></div><button class="btn" onclick="saveMeet()">💾 Save Meet Details</button> <span id="meetSaved" class="saved"></span></div>
- <!-- 1. TRACK SELECTION - PASTE AFTER LINE 74 - MEET DETAILS-KKU KEELA -->
-<div class="card"><h2>🏁 Track Selection - Admin Only</h2>
-<p class="small">6 or 8 Select Pannunga - Admin + Finishing Panel Rendum Maarium</p>
-<div class="flex">
-<div><label>Total Tracks</label><select id="totalTracks" onchange="updateTracks()"><option value="6">6 Tracks</option><option value="8">8 Tracks</option></select></div>
-<div><label>Selected Tracks Preview</label><input id="trackPreview" readonly value="Track 1 to 6"></div>
-</div>
-<button class="btn" onclick="saveTracks()">💾 Save Track Selection</button> <span id="trackSaved" style="color:green;font-weight:800"></span>
-<p class="small" id="heatPageNote">Heat List Print: 6 Tracks - 1 A4 Page-la 3 Heats Varum</p>
-</div>
-<script>
-let totalTracks = parseInt(localStorage.getItem('totalTracks')||'6');
-function updateTracks(){
-totalTracks = parseInt(document.getElementById('totalTracks').value);
-document.getElementById('trackPreview').value = 'Track 1 to ' + totalTracks;
-document.getElementById('heatPageNote').innerText = totalTracks===6 ? 'Heat List Print: 6 Tracks - 1 A4 Page-la 3 Heats Varum' : 'Heat List Print: 8 Tracks - 1 A4 Page-la 2 Heats Varum';
-renderAdminTracksByCount(); renderQRByCount();
-}
-function saveTracks(){ localStorage.setItem('totalTracks', totalTracks); document.getElementById('trackSaved').innerText = '✅ Saved! '+totalTracks+' Tracks Updated!'; }
-function renderAdminTracksByCount(){
-let h=''; for(let i=1;i<=totalTracks;i++){ h+='<div class="trackBox"><b>Track '+i+'</b><div style="font-size:22px;font-weight:900" id="admT'+i+'">00:00.00</div><p class="small">Start: <span id="admS'+i+'">--:--:--</span><br>Running Live • No Edit</p></div>'; }
-let el=document.getElementById('adminTracks'); if(el) el.innerHTML=h;
-}
-function renderQRByCount(){
-let base=location.origin+location.pathname; let links=[['Starting Referee','?view=starting']];
-for(let i=1;i<=totalTracks;i++){ links.push(['Finishing Track '+i,'?view=finish&track='+i]); }
-links.push(['Display','?view=display'],['Official','?view=official']);
-let el=document.getElementById('qrGrid'); if(el) el.innerHTML=links.map(l=>'<div class="qrBox"><div style="font-size:36px">⬛ QR</div><b>'+l[0]+'</b><br><span class="small" style="word-break:break-all">'+base+l[1]+'</span><br><button class="btn3" onclick="navigator.clipboard.writeText(\''+base+l[1]+'\');alert(\'Link Copied!\')">Copy Link</button></div>').join('');
-}
-function getHeatsPerPage(){ return totalTracks===6 ? 3 : 2; }
-</script> 
-<div class="card"><h2>🖼️ Logo + Payment - Admin Only</h2><div class="grid"><div><label>Upload Logo</label><input type="file" onchange="previewLogo(this)"><button class="btn" onclick="saveLogo()">💾 Save Logo</button> <span id="logoSaved" class="saved"></span></div><div><label>Upload Big QR Code</label><input type="file"><label>UPI ID</label><input id="adminUpi" value="royal@upi"><label>Bank Details</label><input id="adminBank" value="Indian Bank - A/c 1234567890 - IFSC IDIB0001234"></div></div><button class="btn2" onclick="savePayment()">💾 Save Payment Details</button> <span id="paySaved" class="saved"></span></div>
-<div class="card"><h2>💰 Fee Fixing - Admin Only</h2><table><thead><tr><th>Type</th><th>Fee</th><th>Save</th></tr></thead><tbody><tr><td>Individual Event - Per Event</td><td><input id="feeInd" value="100"></td><td><button class="btn3" onclick="saveFee()">💾 Save Fee</button></td></tr><tr><td>Relay - Per Relay (4x50m)</td><td><input id="feeRelay" value="400"></td><td><button class="btn3" onclick="saveFee()">💾 Save Fee</button></td></tr><tr><td>Relay - Per Relay (4x25m)</td><td><input id="feeRelay25" value="300"></td><td><button class="btn3" onclick="saveFee()">💾 Save Fee</button></td></tr></tbody></table><span id="feeSaved" class="saved"></span></div>
-<div class="card"><h2>📋 Eligible Events - Group-wise - Admin Fix</h2><p class="small">Admin Fix Panna Eligibility Padi Thaan Public-la Events Varum</p><div style="overflow-x:auto"><table><thead><tr><th>Group</th><th>Eligible Events (Editable)</th><th>Save</th></tr></thead><tbody id="eligBody"></tbody></table></div><p class="small">All Tables Download / Upload - Excel Format</p><div class="flex"><button class="btn3" onclick="downloadCSV('Eligible Events')">📥 Download</button><button class="btn3" onclick="alert('Upload Excel - Eligible Events Updated')">📤 Upload</button></div></div>
-<div class="card"><h2>📋 Order of Events</h2><div class="flex"><button class="btn3" onclick="downloadCSV('Order of Events')">📥 Download Order of Events - Excel</button><button class="btn3" onclick="alert('Upload Excel - Order Updated')">📤 Upload Order of Events - Excel</button></div><div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th>Order No</th><th>Event No</th><th>Event Name</th><th>Group</th><th>Boys / Girls</th><th>Heat / Final</th><th>Start Time</th></tr></thead><tbody><tr><td><input value="1"></td><td><input value="1"></td><td><input value="100m"></td><td><input value="Group I"></td><td><input value="Boys"></td><td><input value="Heat 1"></td><td><input value="09:00 AM"></td></tr><tr><td><input value="2"></td><td><input value="2"></td><td><input value="100m"></td><td><input value="Group I"></td><td><input value="Girls"></td><td><input value="Heat 1"></td><td><input value="09:15 AM"></td></tr></tbody></table></div><button class="btn" onclick="saveOrder()">💾 Save Order of Events</button> <span id="orderSaved" class="saved"></span></div>
-<div class="card"><h2>🔐 Admin - Entry Control + Bulk to Main Sheet + Delete Dummy</h2><div class="flex"><select id="entryStatus"><option>Entry Open</option><option>Entry Closed</option></select><button class="btn" onclick="closeEntry()">🔒 Close Entry</button><button class="btn2" onclick="generateHeat()">📋 Generate Heat List (After Close Only)</button></div><p id="entryMsg" class="small"></p><button class="btn2" onclick="addToMainSheet()">➕ Add Bulk Individual Entry to Main Google Sheet</button> <span id="sheetMsg" class="saved"></span><div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th>Unique ID</th><th>Name</th><th>School</th><th>Group</th><th>Events</th><th>Fee</th><th>Action</th></tr></thead><tbody id="mainSheetBody"></tbody></table></div></div>
+<div class="card" style="border:3px solid #6d28d9"><h2>🏁 Track Selection - Admin Only - 6 or 8 Tracks</h2><p class="small">6 or 8 Select Pannunga - Admin Panel + Finishing Referee Panel Rendum Maarium - Heat List Print: 6 Tracks = 3 Heats / Page, 8 Tracks = 2 Heats / Page</p><div class="flex"><div><label>Total Tracks</label><select id="totalTracks" onchange="updateTracks()"><option value="6">6 Tracks</option><option value="8">8 Tracks</option></select></div><div><label>Selected Tracks Preview</label><input id="trackPreview" readonly value="Track 1 to 6"></div></div><button class="btn" onclick="saveTracks()">💾 Save Track Selection</button> <span id="trackSaved" class="saved"></span><p class="small" id="heatPageNote">Heat List Print: 6 Tracks - 1 A4 Page-la 3 Heats Varum</p></div>
+<div class="card"><h2>🖼️ Logo + Payment</h2><div class="grid"><div><label>Upload Logo</label><input type="file" onchange="previewLogo(this)"><button class="btn" onclick="saveLogo()">💾 Save Logo</button> <span id="logoSaved" class="saved"></span></div><div><label>Upload Big QR Code</label><input type="file"><label>UPI ID</label><input id="adminUpi" value="royal@upi"><label>Bank Details</label><input id="adminBank" value="Indian Bank - A/c 1234567890 - IFSC IDIB0001234"></div></div><button class="btn2" onclick="savePayment()">💾 Save Payment Details</button> <span id="paySaved" class="saved"></span></div>
+<div class="card"><h2>💰 Fee Fixing</h2><table><thead><tr><th>Type</th><th>Fee</th><th>Save</th></tr></thead><tbody><tr><td>Individual Event - Per Event</td><td><input id="feeInd" value="100"></td><td><button class="btn3" onclick="saveFee()">💾 Save Fee</button></td></tr><tr><td>Relay - Per Relay (4x50m)</td><td><input id="feeRelay" value="400"></td><td><button class="btn3" onclick="saveFee()">💾 Save Fee</button></td></tr><tr><td>Relay - Per Relay (4x25m)</td><td><input id="feeRelay25" value="300"></td><td><button class="btn3" onclick="saveFee()">💾 Save Fee</button></td></tr></tbody></table><span id="feeSaved" class="saved"></span></div>
+<div class="card"><h2>📋 Eligible Events - Group-wise</h2><div style="overflow-x:auto"><table><thead><tr><th>Group</th><th>Eligible Events (Editable)</th><th>Save</th></tr></thead><tbody id="eligBody"></tbody></table></div></div>
+<div class="card"><h2>📋 Order of Events</h2><div class="flex"><button class="btn3" onclick="downloadCSV('Order of Events')">📥 Download - Excel</button><button class="btn3" onclick="alert('Upload Excel - Order Updated')">📤 Upload - Excel</button></div><div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th>Order No</th><th>Event No</th><th>Event Name</th><th>Group</th><th>Boys / Girls</th><th>Heat / Final</th><th>Start Time</th></tr></thead><tbody><tr><td><input value="1"></td><td><input value="1"></td><td><input value="100m"></td><td><input value="Group I"></td><td><input value="Boys"></td><td><input value="Heat 1"></td><td><input value="09:00 AM"></td></tr></tbody></table></div><button class="btn" onclick="saveOrder()">💾 Save Order of Events</button> <span id="orderSaved" class="saved"></span></div>
+<div class="card"><h2>🔐 Entry Control + Bulk to Main Sheet + Delete Dummy</h2><div class="flex"><select id="entryStatus"><option>Entry Open</option><option>Entry Closed</option></select><button class="btn" onclick="closeEntry()">🔒 Close Entry</button><button class="btn2" onclick="generateHeat()">📋 Generate Heat List (After Close Only)</button></div><p id="entryMsg" class="small"></p><button class="btn2" onclick="addToMainSheet()">➕ Add Bulk to Main Google Sheet</button> <span id="sheetMsg" class="saved"></span><div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th>Unique ID</th><th>Name</th><th>School</th><th>Group</th><th>Events</th><th>Fee</th><th>Action</th></tr></thead><tbody id="mainSheetBody"></tbody></table></div></div>
 <div class="card"><h2>✅ DOB Verify & Approve</h2><table><thead><tr><th>Name</th><th>DOB in Form</th><th>DOB in Certificate - AI Verified</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td>Priya S</td><td>10-05-2010</td><td>10-05-2010 - ✅ Matched by AI</td><td>Approved</td><td><button class="btn3">Approve</button></td></tr><tr><td>Ramesh K</td><td>10-05-2010</td><td>12-05-2010 - ⚠️ Mismatch</td><td>Pending</td><td><button class="btn3" onclick="alert('Admin Verified & Approved')">Admin Verify & Approve</button></td></tr></tbody></table></div>
-<div class="card"><h2>🏆 Relay Points Table - Group 1 to 8 + College - Both Gender</h2><div style="overflow-x:auto"><table><thead><tr><th>Group</th><th>Gender</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>Save</th></tr></thead><tbody id="relayPointsBody"></tbody></table></div><button class="btn" onclick="saveRelayPoints()">💾 Save Points</button> <span id="pointsSaved" class="saved"></span><div class="flex"><button class="btn3" onclick="downloadCSV('Relay Points')">📥 Download</button><button class="btn3" onclick="alert('Upload Excel - Points Updated')">📤 Upload</button></div></div>
-<div class="card"><h2>🏃 Relay Result Entry - Editable Table - All Groups - Boys & Girls - 4 Positions</h2><p class="small">School / College Dropdown - Main Google Sheet-la Irundhu Unique Values - Search Option</p><div style="overflow-x:auto"><table><thead><tr><th>Group</th><th>Relay Type</th><th>Gender</th><th>1st Place</th><th>2nd Place</th><th>3rd Place</th><th>4th Place</th></tr></thead><tbody id="relayResultBody"></tbody></table></div><button class="btn" onclick="saveRelayResults()">💾 Save Relay Results</button> <span id="relayResSaved" class="saved"></span><div class="flex"><button class="btn3" onclick="downloadCSV('Relay Results')">📥 Download</button><button class="btn3" onclick="alert('Upload Excel - Relay Results Updated')">📤 Upload</button></div></div>
-<div class="card"><h2>⏱️ Admin - All Tracks - Live - View Only - No Edit</h2><div class="grid" id="adminTracks"></div></div>
+<div class="card"><h2>🏆 Relay Points Table</h2><div style="overflow-x:auto"><table><thead><tr><th>Group</th><th>Gender</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>Save</th></tr></thead><tbody id="relayPointsBody"></tbody></table></div><button class="btn" onclick="saveRelayPoints()">💾 Save Points</button> <span id="pointsSaved" class="saved"></span></div>
+<div class="card"><h2>🏃 Relay Result Entry - Editable - All Groups - 4 Positions</h2><div style="overflow-x:auto"><table><thead><tr><th>Group</th><th>Relay Type</th><th>Gender</th><th>1st Place</th><th>2nd Place</th><th>3rd Place</th><th>4th Place</th></tr></thead><tbody id="relayResultBody"></tbody></table></div><button class="btn" onclick="saveRelayResults()">💾 Save Relay Results</button> <span id="relayResSaved" class="saved"></span></div>
+<div class="card"><h2>⏱️ Admin - All Tracks - Live - Firebase Linked - No Edit</h2><p class="small" id="adminLiveStatus">Waiting for START from Starting Referee...</p><div class="grid" id="adminTracks"></div></div>
 <div class="card"><h2>🔗 QR / Links - Admin Only</h2><div class="grid" id="qrGrid"></div></div>
 <div class="card"><h2>🔊 Announcement - Admin</h2><div class="flex"><select id="annLangA"><option>English</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option><option>Kannada</option><option>Hindi</option></select><select id="annVoiceA"><option>Male</option><option>Female</option></select><button class="btn3" onclick="announce()">🔊 AI Announce</button><button class="btn3" onclick="saveAnn()">💾 Save Announcement</button></div><p id="annMsg" class="small"></p><span id="annSaved" class="saved"></span></div>
-<!-- 2. CERTIFICATE - DYNAMIC VALUES ONLY - DRAG TO ALIGN - PASTE BEFORE LINE 87 -->
-<div class="card"><h2>✏️ Certificate - Dynamic Values Only - Drag to Align</h2>
-<p class="small">Pre-Printed Certificate Mela Vaichu - Values-a Drag Panni Align Pannunga - Header / Logo Illa</p>
-<div class="grid">
-<div><label>Name</label><input id="cName" value="Priya S" oninput="updCertDrag()"></div>
-<div><label>School</label><input id="cSchool" value="St. Joseph School" oninput="updCertDrag()"></div>
-<div><label>Event</label><input id="cEvent" value="100m" oninput="updCertDrag()"></div>
-<div><label>Position</label><select id="cPos" onchange="updCertDrag()"><option>1st Place</option><option>2nd Place</option><option>3rd Place</option></select></div>
-<div><label>Group</label><input id="cGroup" value="Group II - Girls" oninput="updCertDrag()"></div>
-<div><label>Timing</label><input id="cTime" value="12.45s" oninput="updCertDrag()"></div>
-<div><label>Date</label><input id="cDate" value="15-02-2026" oninput="updCertDrag()"></div>
-<div><label>Upload Pre-Printed Certificate Background</label><input type="file" onchange="certBg(this)"></div>
-</div>
+<div class="card"><h2>🏆 Championship - Updated Points</h2><p class="small">Individual: 1st=5, 2nd=3, 3rd=2, 4th=0 • School Overall: 1st=5, 2nd=3, 3rd=2, 4th=1 • Relay: 1st=20, 2nd=12, 3rd=8, 4th=4</p><div class="flex"><button class="btn2" onclick="genChamp()">🏆 Auto Generate</button><button class="btn" onclick="nextPrize()">Next → Prize</button></div><div style="background:#fefce8;padding:12px;border-radius:12px;text-align:center;margin-top:10px"><h3 id="champTitle">Click Auto Generate!</h3></div><div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Category</th><th>Name / School</th><th>Group</th><th>Points</th><th>Rank</th></tr></thead><tbody id="champTable"></tbody></table></div></div>
+<div class="card" style="border:3px solid #b45309"><h2>✏️ Certificate - Dynamic Values Only - Drag to Align - No Header / No Logo</h2><p class="small">Values-a Drag Panni Pre-Printed Certificate Mela Align Pannunga Sir</p>
+<div class="grid"><div><label>Name</label><input id="cName" value="Priya S" oninput="updCertDrag()"></div><div><label>School</label><input id="cSchool" value="St. Joseph School" oninput="updCertDrag()"></div><div><label>Event</label><input id="cEvent" value="100m" oninput="updCertDrag()"></div><div><label>Position</label><select id="cPos" onchange="updCertDrag()"><option>1st Place</option><option>2nd Place</option><option>3rd Place</option></select></div><div><label>Group</label><input id="cGroup" value="Group II - Girls" oninput="updCertDrag()"></div><div><label>Timing</label><input id="cTime" value="12.45s" oninput="updCertDrag()"></div><div><label>Date</label><input id="cDate" value="15-02-2026" oninput="updCertDrag()"></div><div><label>Upload Pre-Printed Certificate Background</label><input type="file" onchange="certBg(this)"></div></div>
 <div id="certDragArea" style="position:relative;width:100%;aspect-ratio:297/210;background:#fff;border:2px solid #333;border-radius:4px;overflow:hidden;margin-top:12px;min-height:380px">
-<div class="dragVal" id="dName" style="position:absolute;left:30%;top:32%;font-size:22px;font-weight:900;color:#111;cursor:move">Priya S</div>
-<div class="dragVal" id="dSchool" style="position:absolute;left:30%;top:42%;font-size:16px;color:#111;cursor:move">St. Joseph School</div>
-<div class="dragVal" id="dEvent" style="position:absolute;left:30%;top:50%;font-size:16px;color:#111;cursor:move">100m</div>
-<div class="dragVal" id="dPos" style="position:absolute;left:30%;top:58%;font-size:16px;color:#111;cursor:move">1st Place</div>
-<div class="dragVal" id="dGroup" style="position:absolute;left:30%;top:66%;font-size:14px;color:#111;cursor:move">Group II - Girls</div>
-<div class="dragVal" id="dTime" style="position:absolute;left:30%;top:73%;font-size:14px;color:#111;cursor:move">12.45s</div>
-<div class="dragVal" id="dDate" style="position:absolute;left:30%;top:80%;font-size:14px;color:#111;cursor:move">15-02-2026</div>
+<div class="dragVal" id="dName" style="left:30%;top:32%;font-size:22px;font-weight:900;color:#111">Priya S</div>
+<div class="dragVal" id="dSchool" style="left:30%;top:42%;font-size:16px;color:#111">St. Joseph School</div>
+<div class="dragVal" id="dEvent" style="left:30%;top:50%;font-size:16px;color:#111">100m</div>
+<div class="dragVal" id="dPos" style="left:30%;top:58%;font-size:16px;color:#111">1st Place</div>
+<div class="dragVal" id="dGroup" style="left:30%;top:66%;font-size:14px;color:#111">Group II - Girls</div>
+<div class="dragVal" id="dTime" style="left:30%;top:73%;font-size:14px;color:#111">12.45s</div>
+<div class="dragVal" id="dDate" style="left:30%;top:80%;font-size:14px;color:#111">15-02-2026</div>
 </div>
-<div class="flex" style="margin-top:10px"><button class="btn" onclick="window.print()">🖨️ Print - Dynamic Values Only</button><button class="btn2" onclick="saveCertDrag()">💾 Save Positions</button></div>
-<p id="certDragSaved" style="color:green;font-weight:800"></p>
-</div>
-<script>
-function updCertDrag(){
-document.getElementById('dName').innerText=document.getElementById('cName').value;
-document.getElementById('dSchool').innerText=document.getElementById('cSchool').value;
-document.getElementById('dEvent').innerText=document.getElementById('cEvent').value;
-document.getElementById('dPos').innerText=document.getElementById('cPos').value;
-document.getElementById('dGroup').innerText=document.getElementById('cGroup').value;
-document.getElementById('dTime').innerText=document.getElementById('cTime').value;
-document.getElementById('dDate').innerText=document.getElementById('cDate').value;
-}
-function certBg(inp){if(inp.files&&inp.files[0]){let r=new FileReader();r.onload=e=>{let a=document.getElementById('certDragArea');a.style.backgroundImage='url('+e.target.result+')';a.style.backgroundSize='100% 100%';};r.readAsDataURL(inp.files[0]);}}
-function saveCertDrag(){let pos={};document.querySelectorAll('.dragVal').forEach(el=>{pos[el.id]={left:el.style.left,top:el.style.top};});localStorage.setItem('certPos',JSON.stringify(pos));document.getElementById('certDragSaved').innerText='✅ Positions Saved!';}
-let dragEl=null,dx=0,dy=0;
-document.querySelectorAll('.dragVal').forEach(el=>{
-el.addEventListener('mousedown',e=>{dragEl=el;dx=e.clientX-el.offsetLeft;dy=e.clientY-el.offsetTop;});
-el.addEventListener('touchstart',e=>{dragEl=el;let t=e.touches[0];dx=t.clientX-el.offsetLeft;dy=t.clientY-el.offsetTop;},{passive:true});
-});
-document.addEventListener('mousemove',e=>{if(!dragEl)return;let p=dragEl.parentElement.getBoundingClientRect();dragEl.style.left=((e.clientX-p.left-dx)/p.width*100)+'%';dragEl.style.top=((e.clientY-p.top-dy)/p.height*100)+'%';});
-document.addEventListener('touchmove',e=>{if(!dragEl)return;let p=dragEl.parentElement.getBoundingClientRect();let t=e.touches[0];dragEl.style.left=((t.clientX-p.left-dx)/p.width*100)+'%';dragEl.style.top=((t.clientY-p.top-dy)/p.height*100)+'%';},{passive:true});
-document.addEventListener('mouseup',()=>{dragEl=null;});
-document.addEventListener('touchend',()=>{dragEl=null;});
-try{let s=JSON.parse(localStorage.getItem('certPos')||'{}');Object.keys(s).forEach(k=>{let el=document.getElementById(k);if(el){el.style.left=s[k].left;el.style.top=s[k].top;}});}catch(e){}
-</script>
-  <div class="card"><h2>🏆 Championship - Updated Points</h2><p class="small"><b>Individual Champion:</b> 1st=5, 2nd=3, 3rd=2, 4th=0 • <b>School Overall:</b> 1st=5, 2nd=3, 3rd=2, 4th=1 • <b>Relay:</b> 1st=20, 2nd=12, 3rd=8, 4th=4</p><div class="flex"><button class="btn2" onclick="genChamp()">🏆 Auto Generate</button><button class="btn" onclick="nextPrize()">Next → Prize</button></div><div style="background:#fefce8;padding:12px;border-radius:12px;text-align:center;margin-top:10px"><h3 id="champTitle">Click Auto Generate!</h3></div><div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Category</th><th>Name / School</th><th>Group</th><th>Points</th><th>Rank</th></tr></thead><tbody id="champTable"></tbody></table></div></div>
-<div class="card"><h2>
-  <!-- CERTIFICATE + ID CARD EDITOR - ADMIN ONLY - ADD THIS IN ADMIN PANEL -->
-<div class="card"><h2>✏️ Certificate + ID Card Editor - Editable Mode</h2>
-<p class="small">Type Panna Live Preview-la Maarium Sir - Slider Move Panna Position Maarium Sir</p>
-
-<h3>📜 Certificate - A4 Size - Editable</h3>
-<div class="grid">
-<div><label>Student Name</label><input id="eCertName" value="Priya S" oninput="updateCert()"></div>
-<div><label>School Name</label><input id="eCertSchool" value="St. Joseph School" oninput="updateCert()"></div>
-<div><label>Event Name</label><input id="eCertEvent" value="100m" oninput="updateCert()"></div>
-<div><label>Position</label><select id="eCertPos" onchange="updateCert()"><option>1st Place</option><option>2nd Place</option><option>3rd Place</option></select></div>
-<div><label>Timing</label><input id="eCertTime" value="12.45s" oninput="updateCert()"></div>
-<div><label>Group</label><input id="eCertGroup" value="Group II - Girls" oninput="updateCert()"></div>
-</div>
-<div class="grid">
-<div><label>Name Position - Top to Bottom</label><input type="range" id="eCertNameY" min="0" max="200" value="80" oninput="updateCert()"></div>
-<div><label>Name Size</label><input type="range" id="eCertNameSize" min="14" max="36" value="22" oninput="updateCert()"></div>
-<div><label>Text Position - Left to Right</label><input type="range" id="eCertX" min="0" max="100" value="50" oninput="updateCert()"></div>
-<div><label>Certificate Background / Pre-Printed Upload</label><input type="file" onchange="previewCertBg(this)"></div>
-</div>
-<div id="certLivePreview" style="border:4px double #b45309;border-radius:8px;padding:28px;text-align:center;background:#fff;color:#111;margin-top:10px">
-<div style="background:linear-gradient(90deg,#1e3a8a,#6d28d9);color:#fff;padding:12px;border-radius:10px"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p></div>
-<h2 style="margin:14px 0">Certificate of Achievement</h2>
-<p id="certLiveText">This is to certify that <b id="certLiveName">Priya S</b> of <b id="certLiveSchool">St. Joseph School</b> has secured <b id="certLivePos">1st Place</b> in <b id="certLiveEvent">100m - Group II - Girls</b> with Timing <b id="certLiveTime">12.45s</b></p>
-<p style="margin-top:30px">Date | Signature | Seal</p>
-</div>
-<button class="btn" onclick="window.print()">🖨️ Print Certificate - A4</button> <button class="btn2" onclick="saveCertEdit()">💾 Save Certificate Template</button> <span id="certSaved" style="color:green;font-weight:800"></span>
-
-<h3 style="margin-top:18px">🪪 ID Card - 4" x 6" - Editable</h3>
-<div class="grid">
-<div><label>ID Card Name</label><input id="eIdName" value="Priya S" oninput="updateId()"></div>
-<div><label>Unique ID</label><input id="eIdUid" value="SM2026-001" oninput="updateId()"></div>
-<div><label>School</label><input id="eIdSchool" value="St. Joseph School" oninput="updateId()"></div>
-<div><label>Group</label><input id="eIdGroup" value="Group II - Girls" oninput="updateId()"></div>
-<div><label>Events</label><input id="eIdEvents" value="100m, 200m" oninput="updateId()"></div>
-<div><label>Photo Upload - Passport Size</label><input type="file" onchange="previewIdPhoto(this)"></div>
-</div>
-<div class="grid">
-<div><label>Photo Position - Top to Bottom</label><input type="range" id="eIdPhotoY" min="0" max="100" value="10" oninput="updateId()"></div>
-<div><label>Name Size</label><input type="range" id="eIdNameSize" min="14" max="28" value="18" oninput="updateId()"></div>
-<div><label>Photo Size</label><input type="range" id="eIdPhotoSize" min="80" max="160" value="120" oninput="updateId()"></div>
-</div>
-<div id="idLivePreview" style="width:320px;min-height:480px;background:linear-gradient(180deg,#fff,#fef9c3);border:3px solid #1e3a8a;border-radius:14px;padding:14px;text-align:center;color:#111;margin:12px auto">
-<div style="background:linear-gradient(90deg,#1e3a8a,#6d28d9);color:#fff;padding:10px;border-radius:10px"><b>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</b><br><span style="font-size:11px">St. Joseph Ground, Chennai | 15-02-2026</span></div>
-<h3 style="margin:8px 0">ID CARD - 4" x 6"</h3>
-<div id="idLivePhoto" style="width:120px;height:145px;border:2px dashed #1e3a8a;margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:#eff6ff">PHOTO<br>Passport Size<br>35mm x 45mm</div>
-<b id="idLiveName" style="font-size:18px">Priya S</b><br>
-<span id="idLiveUid">Unique ID: SM2026-001</span><br>
-<span id="idLiveSchool">School: St. Joseph School</span><br>
-<span id="idLiveGroup">Group: Group II - Girls</span><br>
-<span id="idLiveEvents">Events: 100m, 200m</span><br>
-<div style="font-size:28px;margin-top:8px">⬛ QR CODE</div>
-</div>
-<button class="btn" onclick="window.print()">🖨️ Print ID Card - 4" x 6"</button> <button class="btn2" onclick="saveIdEdit()">💾 Save ID Card Template</button> <span id="idSaved" style="color:green;font-weight:800"></span>
-</div>
-
-<script>
-function updateCert(){
-document.getElementById('certLiveName').innerText=document.getElementById('eCertName').value;
-document.getElementById('certLiveSchool').innerText=document.getElementById('eCertSchool').value;
-document.getElementById('certLivePos').innerText=document.getElementById('eCertPos').value;
-document.getElementById('certLiveEvent').innerText=document.getElementById('eCertEvent').value+' - '+document.getElementById('eCertGroup').value;
-document.getElementById('certLiveTime').innerText=document.getElementById('eCertTime').value;
-document.getElementById('certLiveName').style.fontSize=document.getElementById('eCertNameSize').value+'px';
-document.getElementById('certLivePreview').style.paddingTop=document.getElementById('eCertNameY').value+'px';
-}
-function previewCertBg(inp){if(inp.files&&inp.files[0]){let r=new FileReader();r.onload=e=>{document.getElementById('certLivePreview').style.backgroundImage='url('+e.target.result+')';document.getElementById('certLivePreview').style.backgroundSize='cover';};r.readAsDataURL(inp.files[0]);}}
-function saveCertEdit(){document.getElementById('certSaved').innerText='✅ Certificate Template Saved!';}
-function updateId(){
-document.getElementById('idLiveName').innerText=document.getElementById('eIdName').value;
-document.getElementById('idLiveUid').innerText='Unique ID: '+document.getElementById('eIdUid').value;
-document.getElementById('idLiveSchool').innerText='School: '+document.getElementById('eIdSchool').value;
-document.getElementById('idLiveGroup').innerText='Group: '+document.getElementById('eIdGroup').value;
-document.getElementById('idLiveEvents').innerText='Events: '+document.getElementById('eIdEvents').value;
-document.getElementById('idLiveName').style.fontSize=document.getElementById('eIdNameSize').value+'px';
-let s=document.getElementById('eIdPhotoSize').value;document.getElementById('idLivePhoto').style.width=s+'px';document.getElementById('idLivePhoto').style.height=(parseInt(s)*1.2)+'px';
-}
-function previewIdPhoto(inp){if(inp.files&&inp.files[0]){let r=new FileReader();r.onload=e=>{document.getElementById('idLivePhoto').innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">';};r.readAsDataURL(inp.files[0]);}}
-function saveIdEdit(){document.getElementById('idSaved').innerText='✅ ID Card Template Saved!';}
-</script>
-... Admin Panel ...
-
-[ Naan Kodutha Certificate Drag Code - INGA PASTE PANNUNGA SIR ]
-
-<div class="card"><h2>🖨️ Previews - All with Logo + Header</h2>
-...
-  🖨️ Previews - All with Logo + Header</h2><div class="flex"><button class="btn3" onclick="showPreview('heat')">Heat List Preview</button><button class="btn3" onclick="showPreview('heatres')">Heat Result Preview</button><button class="btn3" onclick="showPreview('final')">Event Final Preview</button><button class="btn3" onclick="showPreview('cert')">Certificate A4 Preview</button><button class="btn3" onclick="showPreview('id')">ID Card 4x6 Preview</button></div><div id="previewArea" style="margin-top:12px"></div></div>
+<div class="flex" style="margin-top:10px"><button class="btn" onclick="window.print()">🖨️ Print - Dynamic Values Only</button><button class="btn2" onclick="saveCertDrag()">💾 Save Positions</button><button class="btn3" onclick="resetCertDrag()">🔄 Reset Positions</button></div><p id="certDragSaved" class="saved"></p></div>
+<div class="card"><h2>🖨️ Previews - All with Logo + Header</h2><div class="flex"><button class="btn3" onclick="showPreview('heat')">Heat List Preview</button><button class="btn3" onclick="showPreview('heatres')">Heat Result Preview</button><button class="btn3" onclick="showPreview('final')">Event Final Preview</button><button class="btn3" onclick="showPreview('cert')">Certificate A4 Preview</button><button class="btn3" onclick="showPreview('id')">ID Card 4x6 Preview</button></div><div id="previewArea" style="margin-top:12px"></div></div>
 </div></div>
-
-<!-- ============ STARTING ============ -->
-<div id="p-starting" class="hidden"><div class="card center"><div class="headPrint"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p><p>Event No: 12 | Event Name: 100m | Group: Group II | Boys/Girls: Boys | Heat No: 1</p></div><h2>🏁 Starting Referee Panel</h2><p class="small">QR Scan Only • Only 2 Buttons • No Editable Time</p><div class="bigTime" id="startTime">00:00.00</div><p class="small">Starting Time: <b id="startStartTime">--:--:--</b></p><div class="flex"><button class="btn2" onclick="doStart()" style="font-size:18px;padding:16px">▶️ START</button><button class="btn" onclick="doReset()" style="font-size:18px;padding:16px">🔄 RESET</button></div><button class="btn emg" style="width:100%;margin-top:10px" onclick="emgStop()">🚨 ALL LANES STOP</button><p id="startMsg" class="saved"></p></div></div>
-
-<!-- ============ FINISHING ============ -->
-<div id="p-finish" class="hidden"><div class="card center"><div class="headPrint"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p><p>Event No: 12 | Event Name: 100m | Group: Group II | Boys/Girls: Boys | Heat No: 1</p></div><h2>🏁 Finishing Referee Panel</h2><p class="small">Each Track Separate QR • Only 1 Stop Button • No Editable Time</p><div style="background:#eff6ff;padding:16px;border-radius:14px"><h1 style="font-size:42px">Track <span id="finTrackNo">1</span></h1><p>Athlete: <b id="finAth">Lane 1 - Ramesh - St. Joseph</b></p></div><div class="bigTime" id="finTime">00:00.00</div><button class="btn2" id="finStopBtn" onclick="doFinStop()" style="width:100%;font-size:20px;padding:16px" disabled>⏹️ STOP - Track <span id="finStopNo">1</span></button><p id="finMsg" class="saved">Waiting for START... (Disabled)</p></div></div>
-
-<!-- ============ DISPLAY ============ -->
-<div id="p-display" class="hidden">
-<div class="card"><div class="headPrint"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p><p>Event No: 12 | Event Name: 100m | Group: Group II | Boys/Girls: Boys | Heat No: 1</p></div><h2>📺 Display - Heats + Final</h2><div class="flex"><button class="btn" onclick="showHeatDisplay()">🔄 Show Heat Timing - Auto</button><button class="btn2" onclick="showFinalDisplay()">🏆 Display Button - Top 3</button></div><div id="displayArea" style="background:#0f0c29;color:#fff;padding:16px;border-radius:12px;margin-top:12px;text-align:center"><h2 id="dispTitle">Waiting for Heat...</h2><div id="dispBody"></div></div></div>
-<div class="card"><h2>🎉 Prize Distribution</h2><div class="center" style="font-size:22px;font-weight:900;color:#4c1d95" id="prizeDisplay">4th → 3rd → 2nd → 1st - Admin Next Click Only</div><button class="btn" onclick="nextPrize()" style="width:100%;margin-top:10px">Next → Prize Display</button></div>
-<div class="card"><h2>🔊 Announcement - AI Only</h2><div class="flex"><select id="annLang"><option>English</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option><option>Kannada</option><option>Hindi</option></select><select id="annVoice"><option>Male</option><option>Female</option></select><button class="btn3" onclick="announce()">🔊 AI Announce</button></div><p id="annMsg2" class="small"></p></div>
-</div>
-
-<!-- ============ OFFICIAL ============ -->
-<div id="p-official" class="hidden"><div class="card center"><div class="headPrint"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p></div><h2>🏅 Official Panel - Print Only</h2><p class="small">No Timing Entry • No Editable Time • Print Only</p><div class="flex"><button class="btn3" onclick="window.print()">Heat List Print</button><button class="btn3" onclick="window.print()">Certificate Print</button><button class="btn3" onclick="window.print()">ID Card Print</button><button class="btn3" onclick="window.print()">Total Result Print</button></div><button class="btn2" style="margin-top:12px;width:100%" onclick="goDisplay()">🏆 Display Button - Top 3</button></div>
-<div class="card"><h2>🔊 Announcement - Official</h2><div class="flex"><select><option>English</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option><option>Kannada</option><option>Hindi</option></select><select><option>Male</option><option>Female</option></select><button class="btn3" onclick="announce()">🔊 AI Announce</button></div></div></div>
-
+<div id="p-starting" class="hidden"><div class="card center"><div class="headPrint"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p><p>Event No: 12 | Event Name: 100m | Group: Group II | Boys/Girls: Boys | Heat No: 1</p></div><h2>🏁 Starting Referee Panel</h2><p class="small" id="startSync">🟢 Firebase Linked - START Panna Ellam Phone-lum Odum</p><div class="bigTime" id="startTime">00:00.00</div><p class="small">Starting Time: <b id="startStartTime">--:--:--</b></p><div class="flex"><button class="btn2" onclick="doStart()" style="font-size:18px;padding:16px">▶️ START</button><button class="btn" onclick="doReset()" style="font-size:18px;padding:16px">🔄 RESET</button></div><button class="btn emg" style="width:100%;margin-top:10px" onclick="emgStop()">🚨 ALL LANES STOP</button><p id="startMsg" class="saved"></p></div></div>
+<div id="p-finish" class="hidden"><div class="card center"><div class="headPrint"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p><p>Event No: 12 | Event Name: 100m | Group: Group II | Boys/Girls: Boys | Heat No: 1</p></div><h2>🏁 Finishing Referee Panel</h2><p class="small" id="finSync">🟢 Firebase Linked - Waiting for START...</p><div style="background:#eff6ff;padding:16px;border-radius:14px"><h1 style="font-size:42px">Track <span id="finTrackNo">1</span></h1><p>Athlete: <b id="finAth">Lane 1 - Ramesh - St. Joseph</b></p></div><div class="bigTime" id="finTime">00:00.00</div><button class="btn2" id="finStopBtn" onclick="doFinStop()" style="width:100%;font-size:20px;padding:16px" disabled>⏹️ STOP - Track <span id="finStopNo">1</span></button><p id="finMsg" class="saved">Waiting for START... (Disabled)</p></div></div>
+<div id="p-display" class="hidden"><div class="card"><div class="headPrint"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p><p>Event No: 12 | Event Name: 100m | Group: Group II | Boys/Girls: Boys | Heat No: 1</p></div><h2>📺 Display - Heats + Final</h2><div class="flex"><button class="btn" onclick="showHeatDisplay()">🔄 Show Heat Timing - Auto</button><button class="btn2" onclick="showFinalDisplay()">🏆 Display Button - Top 3</button></div><div id="displayArea" style="background:#0f0c29;color:#fff;padding:16px;border-radius:12px;margin-top:12px;text-align:center"><h2 id="dispTitle">Waiting for Heat...</h2><div id="dispBody"></div></div></div><div class="card"><h2>🎉 Prize Distribution</h2><div class="center" style="font-size:22px;font-weight:900;color:#4c1d95" id="prizeDisplay">4th → 3rd → 2nd → 1st - Admin Next Click Only</div><button class="btn" onclick="nextPrize()" style="width:100%;margin-top:10px">Next → Prize Display</button></div><div class="card"><h2>🔊 Announcement - AI Only</h2><div class="flex"><select id="annLang"><option>English</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option><option>Kannada</option><option>Hindi</option></select><select id="annVoice"><option>Male</option><option>Female</option></select><button class="btn3" onclick="announce()">🔊 AI Announce</button></div><p id="annMsg2" class="small"></p></div></div>
+<div id="p-official" class="hidden"><div class="card center"><div class="headPrint"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p></div><h2>🏅 Official Panel - Print Only</h2><div class="flex"><button class="btn3" onclick="window.print()">Heat List Print</button><button class="btn3" onclick="window.print()">Certificate Print</button><button class="btn3" onclick="window.print()">ID Card Print</button><button class="btn3" onclick="window.print()">Total Result Print</button></div><button class="btn2" style="margin-top:12px;width:100%" onclick="goDisplay()">🏆 Display Button - Top 3</button></div></div>
 </div>
 <script>
-let bulkData=[],mainSheet=[{id:'SM2026-001',name:'Priya S',school:'St. Joseph School',group:'Group II',ev:'100m, 200m',fee:200},{id:'SM2026-999',name:'Test User',school:'Test School',group:'Group II',ev:'100m',fee:100}],heatResults=[{name:'Arun V',school:'DAV School',track:'Track 2',time:12.45},{name:'Ramesh K',school:'St. Joseph School',track:'Track 1',time:12.98},{name:'Vignesh M',school:'St. Mary School',track:'Track 4',time:13.20},{name:'Karthik S',school:'Velammal School',track:'Track 3',time:13.55}],selected=new Set(),selectedRelay=new Set(),elapsed=0,globalInt=null,finStopped=false,prizeStep=0;
+let bulkData=[],mainSheet=[{id:'SM2026-001',name:'Priya S',school:'St. Joseph School',group:'Group II',ev:'100m, 200m',fee:200},{id:'SM2026-999',name:'Test User',school:'Test School',group:'Group II',ev:'100m',fee:100}],heatResults=[{name:'Arun V',school:'DAV School',track:'Track 2',time:12.45},{name:'Ramesh K',school:'St. Joseph School',track:'Track 1',time:12.98},{name:'Vignesh M',school:'St. Mary School',track:'Track 4',time:13.20},{name:'Karthik S',school:'Velammal School',track:'Track 3',time:13.55}],selected=new Set(),selectedRelay=new Set(),elapsed=0,prizeStep=0,totalTracks=parseInt(localStorage.getItem('totalTracks')||'6');
 let schools=['St. Joseph School','DAV School','Velammal School','St. Mary School','SRM College','Loyola College'];
 let elig={'Group I':['100m','200m','400m','800m','Long Jump','High Jump','Shot Put'],'Group II':['100m','200m','400m','Long Jump','Shot Put'],'Group III':['100m','200m','400m','Long Jump','Shot Put'],'Group IV':['100m','200m','Long Jump'],'Group V':['100m','200m','Long Jump'],'Group VI':['100m','200m'],'Group VII':['100m','200m'],'Group VIII':['100m','200m'],'College':['100m','200m','400m','800m','Long Jump','High Jump','Shot Put']};
 let relayElig={'Group I':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group II':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group III':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group IV':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group V':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group VI':['4x25m Freestyle','4x25m Medley','4x25m Mixed'],'Group VII':['4x25m Freestyle','4x25m Medley','4x25m Mixed'],'Group VIII':['4x25m Freestyle','4x25m Medley','4x25m Mixed'],'College':['4x50m Freestyle','4x50m Medley','4x50m Mixed']};
 function getParam(n){return new URLSearchParams(location.search).get(n);}
-function showPanel(){let v=getParam('view')||'public';let map={public:'p-public',admin:'p-admin',starting:'p-starting',finish:'p-finish',display:'p-display',official:'p-official'};let id=map[v]||'p-public';['p-public','p-admin','p-starting','p-finish','p-display','p-official'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.getElementById('topNote').innerText=v==='public'?'Public Entry Only':'Private Panel - '+v+' - QR / Link Only';if(v==='finish'){let t=getParam('track')||'1';document.getElementById('finTrackNo').innerText=t;document.getElementById('finStopNo').innerText=t;document.getElementById('finAth').innerText='Lane '+t+' - Athlete '+t+' - St. Joseph School';}if(v==='admin'){renderQR();renderAdminTracks();}}
+function showPanel(){let v=getParam('view')||'public';let map={public:'p-public',admin:'p-admin',starting:'p-starting',finish:'p-finish',display:'p-display',official:'p-official'};let id=map[v]||'p-public';['p-public','p-admin','p-starting','p-finish','p-display','p-official'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.getElementById('topNote').innerText=v==='public'?'Public Entry Only':'Private Panel - '+v+' - QR / Link Only';if(v==='finish'){let t=getParam('track')||'1';document.getElementById('finTrackNo').innerText=t;document.getElementById('finStopNo').innerText=t;document.getElementById('finAth').innerText='Lane '+t+' - Athlete '+t+' - St. Joseph School';}if(v==='admin'){renderQRByCount();renderAdminTracksByCount();}}
 function goDisplay(){location.href=location.pathname+'?view=display';}
 function autoGroup(){let dob=document.getElementById('pDob').value;if(!dob)return;if(document.getElementById('pType').value==='College'){document.getElementById('pGroup').value='College';renderEvents();return;}let y=parseInt(dob.split('-')[0]);let g='Group VIII';if(y>=2006&&y<=2008)g='Group I';else if(y>=2009&&y<=2011)g='Group II';else if(y>=2012&&y<=2013)g='Group III';else if(y===2014)g='Group IV';else if(y===2015)g='Group V';else if(y===2016)g='Group VI';else if(y===2017)g='Group VII';document.getElementById('pGroup').value=g;renderEvents();}
 function getFeeInd(){return parseInt(document.getElementById('feeInd')?.value||100);}function getFeeRelay(){return parseInt(document.getElementById('feeRelay')?.value||400);}
@@ -284,46 +99,102 @@ function renderEvents(){let g=document.getElementById('pGroup').value||'Group II
 function toggleEv(e){if(selected.has(e))selected.delete(e);else{if(selected.size>=5){alert('Maximum 5 Individual Events Only!');return;}selected.add(e);}renderEvents();}
 function toggleRelay(e){if(selectedRelay.has(e))selectedRelay.delete(e);else selectedRelay.add(e);renderEvents();}
 function updatePubTotal(){let t=selected.size*getFeeInd()+selectedRelay.size*getFeeRelay();document.getElementById('selCount').innerText=selected.size+' / 5';document.getElementById('pubTotal').innerText='₹'+t;document.getElementById('qrTotal').innerText='₹'+t;}
-function loadSampleBulk(){bulkData=[{name:'Ramesh K',group:'Group II',gender:'Boys',ev:'100m, 200m',relay:'4x50m Freestyle',indFee:200,relayFee:400},{name:'Priya S',group:'Group II',gender:'Girls',ev:'100m',relay:'4x50m Freestyle',indFee:100,relayFee:400},{name:'Arun V',group:'Group I',gender:'Boys',ev:'100m, 200m, 400m',relay:'-',indFee:300,relayFee:0}];renderBulk();}
+function loadSampleBulk(){bulkData=[{name:'Ramesh K',group:'Group II',gender:'Boys',ev:'100m, 200m',relay:'4x50m Freestyle',indFee:200,relayFee:400},{name:'Priya S',group:'Group II',gender:'Girls',ev:'100m',relay:'4x50m Freestyle',indFee:100,relayFee:400}];renderBulk();}
 function renderBulk(){document.getElementById('bulkBody').innerHTML=bulkData.map(b=>`<tr><td><b>${b.name}</b></td><td>${b.group}</td><td>${b.gender}</td><td>${b.ev}</td><td>${b.relay}</td><td>₹${b.indFee}</td><td>₹${b.relayFee}</td></tr>`).join('')||'<tr><td colspan=7 style="text-align:center">Bulk File Upload / Sample Load</td></tr>';let it=bulkData.reduce((s,b)=>s+b.indFee,0),rt=bulkData.reduce((s,b)=>s+b.relayFee,0);document.getElementById('bulkIndTotal').innerText='₹'+it;document.getElementById('bulkRelayTotal').innerText='₹'+rt;document.getElementById('bulkGrand').innerText='₹'+(it+rt);renderMain();}
 function submitBulk(){if(!bulkData.length){alert('Bulk Data Empty!');return;}document.getElementById('bulkMsg').innerText='✅ Bulk Submitted! Admin will Check and Add to Main Sheet. Total: '+document.getElementById('bulkGrand').innerText;}
-function submitSingle(){if(!selected.size&&!selectedRelay.size){alert('Select Event!');return;}let uid='SM2026-'+Math.floor(100+Math.random()*900);document.getElementById('singleMsg').innerText='✅ Success! Unique ID: '+uid+' | Confirmation Mail + ID Card Sent to '+ (document.getElementById('pMail').value||'your mail') +' | Total: ₹'+(selected.size*getFeeInd()+selectedRelay.size*getFeeRelay());}
+function submitSingle(){if(!selected.size&&!selectedRelay.size){alert('Select Event!');return;}let uid='SM2026-'+Math.floor(100+Math.random()*900);document.getElementById('singleMsg').innerText='✅ Success! Unique ID: '+uid+' | Confirmation Mail + ID Card Sent!';}
 function showEditLogin(){document.getElementById('editBox').classList.remove('hidden');}
 function doEditLogin(){if(!document.getElementById('editId').value||!document.getElementById('editMob').value){alert('Enter Unique ID + Mobile');return;}document.getElementById('editMsg').innerText='✅ Login Success! You can Edit Your Entry Now.';}
 function compressFile(id){let el=document.getElementById(id+'Msg');if(el)el.innerText='✅ Compressed to Below 500KB - Ready to Upload';}
-function adminLogin(){if(document.getElementById('aUser').value==='admin'&&document.getElementById('aPass').value==='admin123'){document.getElementById('adminMain').classList.remove('hidden');renderQR();renderAdminTracks();renderMain();renderElig();renderRelayPoints();renderRelayResults();}else document.getElementById('aMsg').innerText='Wrong Password!';}
-function saveMeet(){let n=document.getElementById('mName').value,p=document.getElementById('mPlace').value,l=document.getElementById('mLoc').value,f=document.getElementById('mFrom').value;document.getElementById('hdrMeet').innerText=p+', '+l+' | Date: '+f;document.getElementById('meetSaved').innerText='✅ Saved Successfully!';}
+function adminLogin(){if(document.getElementById('aUser').value==='admin'&&document.getElementById('aPass').value==='admin123'){document.getElementById('adminMain').classList.remove('hidden');renderQRByCount();renderAdminTracksByCount();renderMain();renderElig();renderRelayPoints();renderRelayResults();initCertDrag();}else document.getElementById('aMsg').innerText='Wrong Password!';}
+function saveMeet(){let p=document.getElementById('mPlace').value,l=document.getElementById('mLoc').value,f=document.getElementById('mFrom').value;document.getElementById('hdrMeet').innerText=p+', '+l+' | Date: '+f;document.getElementById('meetSaved').innerText='✅ Saved Successfully!';}
 function previewLogo(inp){if(inp.files&&inp.files[0]){let r=new FileReader();r.onload=e=>{document.getElementById('logoPreview').innerHTML='<img src="'+e.target.result+'" style="width:36px;height:36px;border-radius:50%">';};r.readAsDataURL(inp.files[0]);}}
-function saveLogo(){document.getElementById('logoSaved').innerText='✅ Logo Saved! All Prints + Displays will show this Logo.';}
+function saveLogo(){document.getElementById('logoSaved').innerText='✅ Logo Saved!';}
 function savePayment(){document.getElementById('qrUpi').innerText=document.getElementById('adminUpi').value;document.getElementById('qrBank').innerText=document.getElementById('adminBank').value;document.getElementById('paySaved').innerText='✅ Payment Details Saved!';}
-function saveFee(){updatePubTotal();renderEvents();document.getElementById('feeSaved').innerText='✅ Fee Saved! Public Panel Updated.';}
+function saveFee(){updatePubTotal();renderEvents();document.getElementById('feeSaved').innerText='✅ Fee Saved!';}
 function renderElig(){document.getElementById('eligBody').innerHTML=Object.keys(elig).map(g=>`<tr><td><b>${g}</b></td><td><input value="${elig[g].join(', ')}"></td><td><button class="btn3" onclick="saveElig('${g}')">💾 Save ${g}</button></td></tr>`).join('');}
 function saveElig(g){alert('✅ Eligible Events Saved for '+g);renderEvents();}
 function saveOrder(){document.getElementById('orderSaved').innerText='✅ Order of Events Saved!';}
 function closeEntry(){document.getElementById('entryStatus').value='Entry Closed';document.getElementById('entryMsg').innerText='✅ Entry Closed! Now Generate Heat List!';}
-function generateHeat(){if(document.getElementById('entryStatus').value!=='Entry Closed'){alert('First Close Entry!');return;}alert('✅ Heat List Generated!');}
-function addToMainSheet(){if(!bulkData.length){alert('Bulk Data Empty!');return;}bulkData.forEach(b=>{mainSheet.push({id:'SM2026-'+(100+mainSheet.length),name:b.name,school:document.getElementById('pSchool').value,group:b.group,ev:b.ev,fee:b.indFee+b.relayFee});});document.getElementById('sheetMsg').innerText='✅ Added to Main Google Sheet! '+bulkData.length+' Entries!';renderMain();}
+function generateHeat(){if(document.getElementById('entryStatus').value!=='Entry Closed'){alert('First Close Entry!');return;}let per=totalTracks===6?3:2;alert('✅ Heat List Generated! '+totalTracks+' Tracks - 1 A4 Page-la '+per+' Heats Varum!');}
+function addToMainSheet(){if(!bulkData.length){alert('Bulk Data Empty!');return;}bulkData.forEach(b=>{mainSheet.push({id:'SM2026-'+(100+mainSheet.length),name:b.name,school:document.getElementById('pSchool').value,group:b.group,ev:b.ev,fee:b.indFee+b.relayFee});});document.getElementById('sheetMsg').innerText='✅ Added to Main Google Sheet!';renderMain();}
 function deleteEntry(id){mainSheet=mainSheet.filter(m=>m.id!==id);renderMain();alert('✅ Dummy Entry Deleted!');}
 function renderMain(){document.getElementById('mainSheetBody').innerHTML=mainSheet.map(m=>`<tr><td><b>${m.id}</b></td><td>${m.name}</td><td>${m.school}</td><td>${m.group}</td><td>${m.ev}</td><td>₹${m.fee}</td><td><button class="btn3" onclick="deleteEntry('${m.id}')">🗑️ Delete</button></td></tr>`).join('');}
 function renderRelayPoints(){let groups=['Group I','Group II','Group III','Group IV','Group V','Group VI','Group VII','Group VIII','College'];document.getElementById('relayPointsBody').innerHTML=groups.map(g=>`<tr><td><b>${g}</b></td><td><select><option>Boys</option><option>Girls</option></select></td><td><input value="20"></td><td><input value="12"></td><td><input value="8"></td><td><input value="4"></td><td><button class="btn3" onclick="saveRelayPoints()">💾 Save</button></td></tr>`).join('');}
 function saveRelayPoints(){document.getElementById('pointsSaved').innerText='✅ Relay Points Saved!';}
-function renderRelayResults(){let rows=[];let combos=[['Group I','4x50m Freestyle','Boys'],['Group I','4x50m Freestyle','Girls'],['Group I','4x50m Medley','Boys'],['Group I','4x50m Medley','Girls'],['Group I','4x50m Mixed','Boys + Girls'],['Group II','4x50m Freestyle','Boys'],['Group II','4x50m Freestyle','Girls'],['Group II','4x50m Medley','Boys'],['Group II','4x50m Medley','Girls'],['Group VI','4x25m Freestyle','Boys'],['Group VI','4x25m Freestyle','Girls'],['Group VII','4x25m Freestyle','Boys'],['Group VII','4x25m Freestyle','Girls'],['Group VIII','4x25m Freestyle','Boys'],['Group VIII','4x25m Freestyle','Girls'],['College','4x50m Freestyle','Boys'],['College','4x50m Freestyle','Girls'],['College','4x50m Medley','Boys'],['College','4x50m Medley','Girls']];let opts=schools.map(s=>`<option>${s}</option>`).join('');document.getElementById('relayResultBody').innerHTML=combos.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td><select><option value="">🔍 Search School...</option>${opts}</select></td><td><select><option value="">🔍 Search School...</option>${opts}</select></td><td><select><option value="">🔍 Search School...</option>${opts}</select></td><td><select><option value="">🔍 Search School...</option>${opts}</select></td></tr>`).join('');}
-function saveRelayResults(){document.getElementById('relayResSaved').innerText='✅ Relay Results Saved! Points Auto Calculated: 1st=20, 2nd=12, 3rd=8, 4th=4';}
-function renderQR(){let base=location.origin+location.pathname;let links=[['Starting Referee','?view=starting'],['Finishing Track 1','?view=finish&track=1'],['Finishing Track 2','?view=finish&track=2'],['Finishing Track 3','?view=finish&track=3'],['Display','?view=display'],['Official','?view=official']];document.getElementById('qrGrid').innerHTML=links.map(l=>`<div class="qrBox"><div style="font-size:36px">⬛ QR</div><b>${l[0]}</b><br><span class="small" style="word-break:break-all">${base}${l[1]}</span><br><button class="btn3" onclick="navigator.clipboard.writeText('${base}${l[1]}');alert('Link Copied!')">Copy Link</button></div>`).join('');}
-function renderAdminTracks(){let h='';for(let i=1;i<=6;i++){h+=`<div class="trackBox"><b>Track ${i}</b><div style="font-size:22px;font-weight:900" id="admT${i}">00:00.00</div><p class="small">Start: <span id="admS${i}">--:--:--</span><br>Running Live • No Edit</p></div>`;}document.getElementById('adminTracks').innerHTML=h;}
+function renderRelayResults(){let combos=[['Group I','4x50m Freestyle','Boys'],['Group I','4x50m Freestyle','Girls'],['Group I','4x50m Medley','Boys'],['Group I','4x50m Medley','Girls'],['Group II','4x50m Freestyle','Boys'],['Group II','4x50m Freestyle','Girls'],['Group VI','4x25m Freestyle','Boys'],['Group VI','4x25m Freestyle','Girls'],['College','4x50m Freestyle','Boys'],['College','4x50m Freestyle','Girls']];let opts=schools.map(s=>`<option>${s}</option>`).join('');document.getElementById('relayResultBody').innerHTML=combos.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td><select><option value="">🔍 Search School...</option>${opts}</select></td><td><select><option value="">🔍 Search School...</option>${opts}</select></td><td><select><option value="">🔍 Search School...</option>${opts}</select></td><td><select><option value="">🔍 Search School...</option>${opts}</select></td></tr>`).join('');}
+function saveRelayResults(){document.getElementById('relayResSaved').innerText='✅ Relay Results Saved! Points: 1st=20, 2nd=12, 3rd=8, 4th=4';}
+function updateTracks(){totalTracks=parseInt(document.getElementById('totalTracks').value);document.getElementById('trackPreview').value='Track 1 to '+totalTracks;document.getElementById('heatPageNote').innerText=totalTracks===6?'Heat List Print: 6 Tracks - 1 A4 Page-la 3 Heats Varum':'Heat List Print: 8 Tracks - 1 A4 Page-la 2 Heats Varum';renderAdminTracksByCount();renderQRByCount();}
+function saveTracks(){localStorage.setItem('totalTracks',totalTracks);document.getElementById('trackSaved').innerText='✅ Saved! '+totalTracks+' Tracks - Admin + Finishing Panel Updated! Heat List: '+(totalTracks===6?'3 Heats / Page':'2 Heats / Page');}
+function renderAdminTracksByCount(){let h='';for(let i=1;i<=totalTracks;i++){h+='<div class="trackBox"><b>Track '+i+'</b><div style="font-size:22px;font-weight:900" id="admT'+i+'">00:00.00</div><p class="small">Start: <span id="admS'+i+'">--:--:--</span><br>Running Live • No Edit</p></div>';}let el=document.getElementById('adminTracks');if(el)el.innerHTML=h;}
+function renderQRByCount(){let base=location.origin+location.pathname;let links=[['Starting Referee','?view=starting']];for(let i=1;i<=totalTracks;i++){links.push(['Finishing Track '+i,'?view=finish&track='+i]);}links.push(['Display','?view=display'],['Official','?view=official']);let el=document.getElementById('qrGrid');if(el)el.innerHTML=links.map(l=>'<div class="qrBox"><div style="font-size:36px">⬛ QR</div><b>'+l[0]+'</b><br><span class="small" style="word-break:break-all">'+base+l[1]+'</span><br><button class="btn3" onclick="navigator.clipboard.writeText(\''+base+l[1]+'\');alert(\'Link Copied!\')">Copy Link</button></div>').join('');}
+function updCertDrag(){document.getElementById('dName').innerText=document.getElementById('cName').value;document.getElementById('dSchool').innerText=document.getElementById('cSchool').value;document.getElementById('dEvent').innerText=document.getElementById('cEvent').value;document.getElementById('dPos').innerText=document.getElementById('cPos').value;document.getElementById('dGroup').innerText=document.getElementById('cGroup').value;document.getElementById('dTime').innerText=document.getElementById('cTime').value;document.getElementById('dDate').innerText=document.getElementById('cDate').value;}
+function certBg(inp){if(inp.files&&inp.files[0]){let r=new FileReader();r.onload=e=>{let a=document.getElementById('certDragArea');a.style.backgroundImage='url('+e.target.result+')';a.style.backgroundSize='100% 100%';};r.readAsDataURL(inp.files[0]);}}
+function saveCertDrag(){let pos={};document.querySelectorAll('.dragVal').forEach(el=>{pos[el.id]={left:el.style.left,top:el.style.top};});localStorage.setItem('certPos',JSON.stringify(pos));document.getElementById('certDragSaved').innerText='✅ Positions Saved! All Certificates-ku Same Alignment!';}
+function resetCertDrag(){localStorage.removeItem('certPos');location.reload();}
+let dragEl=null,dx=0,dy=0;
+function initCertDrag(){document.querySelectorAll('.dragVal').forEach(el=>{el.addEventListener('mousedown',e=>{dragEl=el;dx=e.clientX-el.offsetLeft;dy=e.clientY-el.offsetTop;});el.addEventListener('touchstart',e=>{dragEl=el;let t=e.touches[0];dx=t.clientX-el.offsetLeft;dy=t.clientY-el.offsetTop;},{passive:true});});try{let s=JSON.parse(localStorage.getItem('certPos')||'{}');Object.keys(s).forEach(k=>{let el=document.getElementById(k);if(el){el.style.left=s[k].left;el.style.top=s[k].top;}});}catch(e){}}
+document.addEventListener('mousemove',e=>{if(!dragEl)return;let p=dragEl.parentElement.getBoundingClientRect();dragEl.style.left=((e.clientX-p.left-dx)/p.width*100)+'%';dragEl.style.top=((e.clientY-p.top-dy)/p.height*100)+'%';});
+document.addEventListener('touchmove',e=>{if(!dragEl)return;let p=dragEl.parentElement.getBoundingClientRect();let t=e.touches[0];dragEl.style.left=((t.clientX-p.left-dx)/p.width*100)+'%';dragEl.style.top=((t.clientY-p.top-dy)/p.height*100)+'%';},{passive:true});
+document.addEventListener('mouseup',()=>{dragEl=null;});document.addEventListener('touchend',()=>{dragEl=null;});
 function fmt(ms){let s=Math.floor(ms/1000),m=Math.floor(s/60),cs=Math.floor((ms%1000)/10);return String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+'.'+String(cs).padStart(2,'0');}
-function doStart(){if(globalInt)return;let st=Date.now()-elapsed;document.getElementById('startStartTime').innerText=new Date().toLocaleTimeString();for(let i=1;i<=6;i++){let e=document.getElementById('admS'+i);if(e)e.innerText=new Date().toLocaleTimeString();}globalInt=setInterval(()=>{elapsed=Date.now()-st;document.getElementById('startTime').innerText=fmt(elapsed);document.getElementById('finTime').innerText=fmt(elapsed);for(let i=1;i<=6;i++){let e=document.getElementById('admT'+i);if(e)e.innerText=fmt(elapsed);}},10);document.getElementById('finStopBtn').disabled=false;document.getElementById('finMsg').innerText='🟢 Running... Stop Enabled!';document.getElementById('startMsg').innerText='✅ Started!';finStopped=false;}
-function doReset(){clearInterval(globalInt);globalInt=null;elapsed=0;document.getElementById('startTime').innerText='00:00.00';document.getElementById('finTime').innerText='00:00.00';for(let i=1;i<=6;i++){let e=document.getElementById('admT'+i);if(e)e.innerText='00:00.00';}document.getElementById('finStopBtn').disabled=true;document.getElementById('finMsg').innerText='Waiting for START... (Disabled)';document.getElementById('startMsg').innerText='🔄 Reset Done! Next Heat Fresh!';}
-function emgStop(){clearInterval(globalInt);globalInt=null;document.getElementById('finStopBtn').disabled=true;alert('🚨 ALL LANES STOP!');}
-function doFinStop(){if(finStopped)return;finStopped=true;document.getElementById('finStopBtn').disabled=true;let f=fmt(elapsed);document.getElementById('finMsg').innerText='✅ STOPPED - Track '+document.getElementById('finTrackNo').innerText+' - Time: '+f+' - Disabled Till Next Heat!';document.getElementById('finTime').innerText=f;}
-function showHeatDisplay(){let sorted=[...heatResults].sort((a,b)=>a.time-b.time);document.getElementById('dispTitle').innerText='🏁 Heat 1 Result - Time Ascending Order - Auto';document.getElementById('dispBody').innerHTML='<table style="background:#fff;color:#111;border-radius:10px;overflow:hidden"><tr><th>Track No</th><th>Name</th><th>School</th><th>Time</th></tr>'+sorted.map(r=>`<tr><td><b>${r.track}</b></td><td>${r.name}</td><td>${r.school}</td><td><b>${r.time.toFixed(2)}s</b></td></tr>`).join('')+'</table><p style="font-size:12px;margin-top:8px">Heat Timing - Next Heat Till Screen-la Irukkum</p>';}
-function showFinalDisplay(){let top3=[...heatResults].sort((a,b)=>a.time-b.time).slice(0,3);document.getElementById('dispTitle').innerText='🏆 Final Result - Top 3 - Admin Display Button';document.getElementById('dispBody').innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"><div style="background:#fef9c3;color:#111;padding:14px;border-radius:12px">🥈 2nd<br><b>'+top3[1].name+'</b><br>'+top3[1].time.toFixed(2)+'s</div><div style="background:#facc15;color:#111;padding:18px;border-radius:12px">🥇 1st<br><b>'+top3[0].name+'</b><br>'+top3[0].time.toFixed(2)+'s</div><div style="background:#fed7aa;color:#111;padding:14px;border-radius:12px">🥉 3rd<br><b>'+top3[2].name+'</b><br>'+top3[2].time.toFixed(2)+'s</div></div>';}
-function genChamp(){document.getElementById('champTable').innerHTML=`<tr><td>Individual Champion</td><td><b>Priya S</b> - St. Joseph School</td><td>Group II Girls</td><td>10</td><td>1st</td></tr><tr><td>Overall School</td><td><b>St. Joseph School</b></td><td>-</td><td>121</td><td>Winner - Trophy</td></tr><tr><td>Overall School</td><td><b>DAV School</b></td><td>-</td><td>98</td><td>Runner-up - Trophy</td></tr><tr><td>Overall College</td><td><b>SRM College</b></td><td>-</td><td>110</td><td>Winner - Trophy</td></tr><tr><td>Overall College</td><td><b>Loyola College</b></td><td>-</td><td>Runner-up - Trophy</td></tr>`;document.getElementById('champTitle').innerText='🏆 Championship Generated! Individual 18 Champions + Overall 4 Trophy';}
-let prizeOrder=['4th Place - Velammal - 75','3rd Place - St. Mary - 80','2nd Place - Runner-up - DAV - 98 - 🏆 Trophy','1st Place - Winner - St. Joseph - 121 - 🏆 Trophy','Individual Champions - 18 Champions - Group 1-8 + College - Boys + Girls'];
+function updateAllTimers(ms){let f=fmt(ms);let e1=document.getElementById('startTime');if(e1)e1.innerText=f;let e2=document.getElementById('finTime');if(e2)e2.innerText=f;for(let i=1;i<=8;i++){let e=document.getElementById('admT'+i);if(e)e.innerText=f;}}
+// *** FIREBASE FIRESTORE TIMER SYNC - LINKED ***
+let timerInterval=null, myTrackFinTime=null;
+function doStart(){
+  let startAt = Date.now();
+  db.collection('timer').doc('current').set({ startAt: startAt, status: 'running', updatedAt: Date.now() }).then(()=>{ document.getElementById('startMsg').innerText='✅ Started! All Phones-la Odum!'; document.getElementById('startStartTime').innerText=new Date().toLocaleTimeString(); }).catch(e=>{ alert('Firebase Error: '+e.message); });
+}
+function doReset(){
+  db.collection('timer').doc('current').set({ startAt: 0, status: 'reset', updatedAt: Date.now() });
+  db.collection('finish').doc('all').set({ times: {} });
+  document.getElementById('startMsg').innerText='🔄 Reset Done! Ellam Phone-lum 00:00.00!';
+}
+function emgStop(){
+  db.collection('timer').doc('current').set({ startAt: 0, status: 'stopped', updatedAt: Date.now() });
+  alert('🚨 ALL LANES STOP!');
+}
+function doFinStop(){
+  let t = getParam('track')||'1';
+  let f = fmt(elapsed);
+  db.collection('finish').doc('all').set({ ['track_'+t]: f }, {merge:true});
+  document.getElementById('finMsg').innerText='✅ STOPPED - Track '+t+' - Time: '+f;
+  document.getElementById('finStopBtn').disabled=true;
+}
+// Listen Timer - All Panels
+db.collection('timer').doc('current').onSnapshot((doc)=>{
+  let d = doc.data(); if(!d) return;
+  let stEl=document.getElementById('adminLiveStatus'); if(stEl) stEl.innerText = d.status==='running' ? '🟢 LIVE - Running...' : 'Waiting for START...';
+  let fs=document.getElementById('finSync'); if(fs) fs.innerText = d.status==='running' ? '🟢 LIVE - Timer Running!' : 'Waiting for START...';
+  if(d.status==='reset'){ clearInterval(timerInterval); timerInterval=null; elapsed=0; updateAllTimers(0); let b=document.getElementById('finStopBtn'); if(b) b.disabled=true; let m=document.getElementById('finMsg'); if(m) m.innerText='Waiting for START... (Disabled)'; return; }
+  if(d.status==='stopped'){ clearInterval(timerInterval); timerInterval=null; return; }
+  if(d.status==='running'){
+    clearInterval(timerInterval);
+    timerInterval=setInterval(()=>{
+      if(myTrackFinTime) return;
+      elapsed = Date.now() - d.startAt;
+      updateAllTimers(elapsed);
+      let b=document.getElementById('finStopBtn'); if(b) b.disabled=false;
+    }, 50);
+  }
+});
+// Listen Finish Times - Each Track Stops Only Itself
+db.collection('finish').doc('all').onSnapshot((doc)=>{
+  let d = doc.data()||{}; let t=getParam('track')||'1';
+  if(d['track_'+t]){ myTrackFinTime=d['track_'+t]; let ft=document.getElementById('finTime'); if(ft) ft.innerText=myTrackFinTime; let b=document.getElementById('finStopBtn'); if(b) b.disabled=true; }
+  // Admin Tracks Show Individual Finish Times
+  for(let i=1;i<=8;i++){ if(d['track_'+i]){ let e=document.getElementById('admT'+i); if(e) e.innerText=d['track_'+i]; } }
+});
+function showHeatDisplay(){let sorted=[...heatResults].sort((a,b)=>a.time-b.time);document.getElementById('dispTitle').innerText='🏁 Heat 1 Result - Time Ascending Order - Auto';document.getElementById('dispBody').innerHTML='<table style="background:#fff;color:#111;border-radius:10px;overflow:hidden"><tr><th>Track No</th><th>Name</th><th>School</th><th>Time</th></tr>'+sorted.map(r=>`<tr><td><b>${r.track}</b></td><td>${r.name}</td><td>${r.school}</td><td><b>${r.time.toFixed(2)}s</b></td></tr>`).join('')+'</table>';}
+function showFinalDisplay(){let top3=[...heatResults].sort((a,b)=>a.time-b.time).slice(0,3);document.getElementById('dispTitle').innerText='🏆 Final Result - Top 3';document.getElementById('dispBody').innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"><div style="background:#fef9c3;color:#111;padding:14px;border-radius:12px">🥈 2nd<br><b>'+top3[1].name+'</b><br>'+top3[1].time.toFixed(2)+'s</div><div style="background:#facc15;color:#111;padding:18px;border-radius:12px">🥇 1st<br><b>'+top3[0].name+'</b><br>'+top3[0].time.toFixed(2)+'s</div><div style="background:#fed7aa;color:#111;padding:14px;border-radius:12px">🥉 3rd<br><b>'+top3[2].name+'</b><br>'+top3[2].time.toFixed(2)+'s</div></div>';}
+function genChamp(){document.getElementById('champTable').innerHTML=`<tr><td>Individual Champion</td><td><b>Priya S</b> - St. Joseph School</td><td>Group II Girls</td><td>10</td><td>1st</td></tr><tr><td>Overall School</td><td><b>St. Joseph School</b></td><td>-</td><td>121</td><td>Winner - Trophy</td></tr><tr><td>Overall School</td><td><b>DAV School</b></td><td>-</td><td>98</td><td>Runner-up - Trophy</td></tr>`;document.getElementById('champTitle').innerText='🏆 Championship Generated!';}
+let prizeOrder=['4th Place - Velammal - 75','3rd Place - St. Mary - 80','2nd Place - Runner-up - DAV - 98 - 🏆 Trophy','1st Place - Winner - St. Joseph - 121 - 🏆 Trophy','Individual Champions - 18 Champions'];
 function nextPrize(){if(prizeStep>=prizeOrder.length)prizeStep=0;document.getElementById('prizeDisplay').innerText=prizeOrder[prizeStep];document.getElementById('champTitle').innerText='🎉 '+prizeOrder[prizeStep];prizeStep++;}
-function announce(){let msg='AI Announcement - '+ (document.getElementById('annLang')?.value||'English') +' - Winner St Joseph!';let e=document.getElementById('annMsg');if(e)e.innerText=msg;let e2=document.getElementById('annMsg2');if(e2)e2.innerText=msg;try{speechSynthesis.speak(new SpeechSynthesisUtterance('Congratulations Winner St Joseph School'));}catch(e){}alert(msg);}
+function announce(){let msg='AI Announcement - Winner St Joseph!';let e=document.getElementById('annMsg');if(e)e.innerText=msg;let e2=document.getElementById('annMsg2');if(e2)e2.innerText=msg;try{speechSynthesis.speak(new SpeechSynthesisUtterance('Congratulations Winner St Joseph School'));}catch(e){}alert(msg);}
 function saveAnn(){document.getElementById('annSaved').innerText='✅ Announcement Settings Saved!';}
 function downloadCSV(name){alert('✅ Download Started: '+name+' - Excel Format');}
-function showPreview(type){let a=document.getElementById('previewArea');let head='<div class="headPrint"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p><p>Event No: 12 | Event Name: 100m | Group: Group II | Boys/Girls: Boys | Heat No: 1</p></div>';if(type==='heat'){a.innerHTML=head+'<table><tr><th>Lane / Track</th><th>Name</th><th>School / College</th><th>Timing</th></tr><tr><td>Track 1</td><td>Ramesh K</td><td>St. Joseph School</td><td>__:__</td></tr></table>';}if(type==='heatres'){a.innerHTML=head+'<table><tr><th>Track No</th><th>Name</th><th>School</th><th>Time</th></tr><tr><td>Track 2</td><td>Arun V</td><td>DAV School</td><td>12.45s</td></tr></table>';}if(type==='final'){a.innerHTML=head+'<table><tr><th>Name</th><th>School</th><th>Time</th><th>Position</th></tr><tr><td>Arun V</td><td>DAV School</td><td>12.45s</td><td>🥇 1st</td></tr></table>';}if(type==='cert'){a.innerHTML='<div class="cert">'+head+'<h2 style="margin:16px 0">Certificate of Achievement</h2><p>This is to certify that <b>Priya S</b> of <b>St. Joseph School</b> has secured <b>1st Place</b> in <b>100m - Group II Girls</b> with Timing <b>12.45s</b></p><p style="margin-top:30px">Date | Signature - Organizer | Seal</p><p class="small">Editable - Drag to Align on Pre-Printed Certificate</p></div>';}if(type==='id'){a.innerHTML='<div class="idcard">'+head+'<h3>ID CARD - 4" x 6"</h3><div class="photoBox">PHOTO<br>Passport Size<br>35mm x 45mm</div><b>Priya S</b><br>Unique ID: SM2026-001<br>School: St. Joseph School<br>Group: Group II - Girls<br>Events: 100m, 200m<br><div style="font-size:28px;margin-top:8px">⬛ QR CODE</div></div>';}}
-showPanel();autoGroup();renderEvents();renderBulk();renderMain();renderAdminTracks();renderElig();renderRelayPoints();renderRelayResults();
+function downloadBulkTemplate(){alert('✅ Bulk Template Download Started - Excel Format');}
+function showPreview(type){let a=document.getElementById('previewArea');let head='<div class="headPrint"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p><p>Event No: 12 | Event Name: 100m | Group: Group II | Boys/Girls: Boys | Heat No: 1</p></div>';if(type==='heat'){a.innerHTML=head+'<table><tr><th>Lane / Track</th><th>Name</th><th>School</th><th>Timing</th></tr><tr><td>Track 1</td><td>Ramesh K</td><td>St. Joseph School</td><td>__:__</td></tr></table><p class="small">Heat List: '+(totalTracks===6?'3 Heats / A4 Page':'2 Heats / A4 Page')+'</p>';}if(type==='heatres'){a.innerHTML=head+'<table><tr><th>Track No</th><th>Name</th><th>School</th><th>Time</th></tr><tr><td>Track 2</td><td>Arun V</td><td>DAV School</td><td>12.45s</td></tr></table>';}if(type==='final'){a.innerHTML=head+'<table><tr><th>Name</th><th>School</th><th>Time</th><th>Position</th></tr><tr><td>Arun V</td><td>DAV School</td><td>12.45s</td><td>🥇 1st</td></tr></table>';}if(type==='cert'){a.innerHTML='<div style="background:#fff;color:#111;padding:20px;border:2px dashed #333;text-align:center"><b>Certificate - Dynamic Values Only - No Header</b><br>Priya S - St. Joseph School - 100m - 1st Place - Drag to Align</div>';}if(type==='id'){a.innerHTML='<div style="background:#fff;color:#111;padding:16px;border:2px solid #1e3a8a;border-radius:12px;text-align:center;width:320px;margin:auto"><b>ID CARD - 4" x 6"</b><br><div style="width:120px;height:145px;border:2px dashed #1e3a8a;margin:10px auto">PHOTO 35mm x 45mm</div>Priya S - SM2026-001 - St. Joseph School</div>';}}
+showPanel();autoGroup();renderEvents();renderBulk();renderMain();renderAdminTracksByCount();renderQRByCount();renderElig();renderRelayPoints();renderRelayResults();initCertDrag();
+if(document.getElementById('totalTracks')){document.getElementById('totalTracks').value=String(totalTracks);document.getElementById('trackPreview').value='Track 1 to '+totalTracks;document.getElementById('heatPageNote').innerText=totalTracks===6?'Heat List Print: 6 Tracks - 1 A4 Page-la 3 Heats Varum':'Heat List Print: 8 Tracks - 1 A4 Page-la 2 Heats Varum';}
 </script></body></html>
