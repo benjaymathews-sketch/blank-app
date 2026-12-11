@@ -72,6 +72,37 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#1e3a8a;c
 <div class="card center"><h2>🔐 Admin Panel - Private Link Only</h2><input id="aUser" value="admin"><input id="aPass" type="password" value="admin123"><button class="btn" style="width:100%" onclick="adminLogin()">Admin Login</button><p id="aMsg" style="color:red"></p></div>
 <div id="adminMain" class="hidden">
 <div class="card"><h2>🏟️ Meet Details</h2><div class="grid"><div><label>Meet Name</label><input id="mName" value="ROYAL SPORTS MEET 2026"></div><div><label>Place</label><input id="mPlace" value="St. Joseph Ground"></div><div><label>Location</label><input id="mLoc" value="Chennai, Tamil Nadu"></div><div><label>Date From</label><input id="mFrom" type="date" value="2026-02-15"></div><div><label>Date To</label><input id="mTo" type="date" value="2026-02-16"></div><div><label>Organizer</label><input id="mOrg" value="Royal Sports Club"></div><div><label>Contact</label><input id="mContact" value="98765 43210"></div></div><button class="btn" onclick="saveMeet()">💾 Save Meet Details</button> <span id="meetSaved" class="saved"></span></div>
+ <!-- 1. TRACK SELECTION - PASTE AFTER LINE 74 - MEET DETAILS-KKU KEELA -->
+<div class="card"><h2>🏁 Track Selection - Admin Only</h2>
+<p class="small">6 or 8 Select Pannunga - Admin + Finishing Panel Rendum Maarium</p>
+<div class="flex">
+<div><label>Total Tracks</label><select id="totalTracks" onchange="updateTracks()"><option value="6">6 Tracks</option><option value="8">8 Tracks</option></select></div>
+<div><label>Selected Tracks Preview</label><input id="trackPreview" readonly value="Track 1 to 6"></div>
+</div>
+<button class="btn" onclick="saveTracks()">💾 Save Track Selection</button> <span id="trackSaved" style="color:green;font-weight:800"></span>
+<p class="small" id="heatPageNote">Heat List Print: 6 Tracks - 1 A4 Page-la 3 Heats Varum</p>
+</div>
+<script>
+let totalTracks = parseInt(localStorage.getItem('totalTracks')||'6');
+function updateTracks(){
+totalTracks = parseInt(document.getElementById('totalTracks').value);
+document.getElementById('trackPreview').value = 'Track 1 to ' + totalTracks;
+document.getElementById('heatPageNote').innerText = totalTracks===6 ? 'Heat List Print: 6 Tracks - 1 A4 Page-la 3 Heats Varum' : 'Heat List Print: 8 Tracks - 1 A4 Page-la 2 Heats Varum';
+renderAdminTracksByCount(); renderQRByCount();
+}
+function saveTracks(){ localStorage.setItem('totalTracks', totalTracks); document.getElementById('trackSaved').innerText = '✅ Saved! '+totalTracks+' Tracks Updated!'; }
+function renderAdminTracksByCount(){
+let h=''; for(let i=1;i<=totalTracks;i++){ h+='<div class="trackBox"><b>Track '+i+'</b><div style="font-size:22px;font-weight:900" id="admT'+i+'">00:00.00</div><p class="small">Start: <span id="admS'+i+'">--:--:--</span><br>Running Live • No Edit</p></div>'; }
+let el=document.getElementById('adminTracks'); if(el) el.innerHTML=h;
+}
+function renderQRByCount(){
+let base=location.origin+location.pathname; let links=[['Starting Referee','?view=starting']];
+for(let i=1;i<=totalTracks;i++){ links.push(['Finishing Track '+i,'?view=finish&track='+i]); }
+links.push(['Display','?view=display'],['Official','?view=official']);
+let el=document.getElementById('qrGrid'); if(el) el.innerHTML=links.map(l=>'<div class="qrBox"><div style="font-size:36px">⬛ QR</div><b>'+l[0]+'</b><br><span class="small" style="word-break:break-all">'+base+l[1]+'</span><br><button class="btn3" onclick="navigator.clipboard.writeText(\''+base+l[1]+'\');alert(\'Link Copied!\')">Copy Link</button></div>').join('');
+}
+function getHeatsPerPage(){ return totalTracks===6 ? 3 : 2; }
+</script> 
 <div class="card"><h2>🖼️ Logo + Payment - Admin Only</h2><div class="grid"><div><label>Upload Logo</label><input type="file" onchange="previewLogo(this)"><button class="btn" onclick="saveLogo()">💾 Save Logo</button> <span id="logoSaved" class="saved"></span></div><div><label>Upload Big QR Code</label><input type="file"><label>UPI ID</label><input id="adminUpi" value="royal@upi"><label>Bank Details</label><input id="adminBank" value="Indian Bank - A/c 1234567890 - IFSC IDIB0001234"></div></div><button class="btn2" onclick="savePayment()">💾 Save Payment Details</button> <span id="paySaved" class="saved"></span></div>
 <div class="card"><h2>💰 Fee Fixing - Admin Only</h2><table><thead><tr><th>Type</th><th>Fee</th><th>Save</th></tr></thead><tbody><tr><td>Individual Event - Per Event</td><td><input id="feeInd" value="100"></td><td><button class="btn3" onclick="saveFee()">💾 Save Fee</button></td></tr><tr><td>Relay - Per Relay (4x50m)</td><td><input id="feeRelay" value="400"></td><td><button class="btn3" onclick="saveFee()">💾 Save Fee</button></td></tr><tr><td>Relay - Per Relay (4x25m)</td><td><input id="feeRelay25" value="300"></td><td><button class="btn3" onclick="saveFee()">💾 Save Fee</button></td></tr></tbody></table><span id="feeSaved" class="saved"></span></div>
 <div class="card"><h2>📋 Eligible Events - Group-wise - Admin Fix</h2><p class="small">Admin Fix Panna Eligibility Padi Thaan Public-la Events Varum</p><div style="overflow-x:auto"><table><thead><tr><th>Group</th><th>Eligible Events (Editable)</th><th>Save</th></tr></thead><tbody id="eligBody"></tbody></table></div><p class="small">All Tables Download / Upload - Excel Format</p><div class="flex"><button class="btn3" onclick="downloadCSV('Eligible Events')">📥 Download</button><button class="btn3" onclick="alert('Upload Excel - Eligible Events Updated')">📤 Upload</button></div></div>
@@ -83,7 +114,55 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#1e3a8a;c
 <div class="card"><h2>⏱️ Admin - All Tracks - Live - View Only - No Edit</h2><div class="grid" id="adminTracks"></div></div>
 <div class="card"><h2>🔗 QR / Links - Admin Only</h2><div class="grid" id="qrGrid"></div></div>
 <div class="card"><h2>🔊 Announcement - Admin</h2><div class="flex"><select id="annLangA"><option>English</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option><option>Kannada</option><option>Hindi</option></select><select id="annVoiceA"><option>Male</option><option>Female</option></select><button class="btn3" onclick="announce()">🔊 AI Announce</button><button class="btn3" onclick="saveAnn()">💾 Save Announcement</button></div><p id="annMsg" class="small"></p><span id="annSaved" class="saved"></span></div>
-<div class="card"><h2>🏆 Championship - Updated Points</h2><p class="small"><b>Individual Champion:</b> 1st=5, 2nd=3, 3rd=2, 4th=0 • <b>School Overall:</b> 1st=5, 2nd=3, 3rd=2, 4th=1 • <b>Relay:</b> 1st=20, 2nd=12, 3rd=8, 4th=4</p><div class="flex"><button class="btn2" onclick="genChamp()">🏆 Auto Generate</button><button class="btn" onclick="nextPrize()">Next → Prize</button></div><div style="background:#fefce8;padding:12px;border-radius:12px;text-align:center;margin-top:10px"><h3 id="champTitle">Click Auto Generate!</h3></div><div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Category</th><th>Name / School</th><th>Group</th><th>Points</th><th>Rank</th></tr></thead><tbody id="champTable"></tbody></table></div></div>
+<!-- 2. CERTIFICATE - DYNAMIC VALUES ONLY - DRAG TO ALIGN - PASTE BEFORE LINE 87 -->
+<div class="card"><h2>✏️ Certificate - Dynamic Values Only - Drag to Align</h2>
+<p class="small">Pre-Printed Certificate Mela Vaichu - Values-a Drag Panni Align Pannunga - Header / Logo Illa</p>
+<div class="grid">
+<div><label>Name</label><input id="cName" value="Priya S" oninput="updCertDrag()"></div>
+<div><label>School</label><input id="cSchool" value="St. Joseph School" oninput="updCertDrag()"></div>
+<div><label>Event</label><input id="cEvent" value="100m" oninput="updCertDrag()"></div>
+<div><label>Position</label><select id="cPos" onchange="updCertDrag()"><option>1st Place</option><option>2nd Place</option><option>3rd Place</option></select></div>
+<div><label>Group</label><input id="cGroup" value="Group II - Girls" oninput="updCertDrag()"></div>
+<div><label>Timing</label><input id="cTime" value="12.45s" oninput="updCertDrag()"></div>
+<div><label>Date</label><input id="cDate" value="15-02-2026" oninput="updCertDrag()"></div>
+<div><label>Upload Pre-Printed Certificate Background</label><input type="file" onchange="certBg(this)"></div>
+</div>
+<div id="certDragArea" style="position:relative;width:100%;aspect-ratio:297/210;background:#fff;border:2px solid #333;border-radius:4px;overflow:hidden;margin-top:12px;min-height:380px">
+<div class="dragVal" id="dName" style="position:absolute;left:30%;top:32%;font-size:22px;font-weight:900;color:#111;cursor:move">Priya S</div>
+<div class="dragVal" id="dSchool" style="position:absolute;left:30%;top:42%;font-size:16px;color:#111;cursor:move">St. Joseph School</div>
+<div class="dragVal" id="dEvent" style="position:absolute;left:30%;top:50%;font-size:16px;color:#111;cursor:move">100m</div>
+<div class="dragVal" id="dPos" style="position:absolute;left:30%;top:58%;font-size:16px;color:#111;cursor:move">1st Place</div>
+<div class="dragVal" id="dGroup" style="position:absolute;left:30%;top:66%;font-size:14px;color:#111;cursor:move">Group II - Girls</div>
+<div class="dragVal" id="dTime" style="position:absolute;left:30%;top:73%;font-size:14px;color:#111;cursor:move">12.45s</div>
+<div class="dragVal" id="dDate" style="position:absolute;left:30%;top:80%;font-size:14px;color:#111;cursor:move">15-02-2026</div>
+</div>
+<div class="flex" style="margin-top:10px"><button class="btn" onclick="window.print()">🖨️ Print - Dynamic Values Only</button><button class="btn2" onclick="saveCertDrag()">💾 Save Positions</button></div>
+<p id="certDragSaved" style="color:green;font-weight:800"></p>
+</div>
+<script>
+function updCertDrag(){
+document.getElementById('dName').innerText=document.getElementById('cName').value;
+document.getElementById('dSchool').innerText=document.getElementById('cSchool').value;
+document.getElementById('dEvent').innerText=document.getElementById('cEvent').value;
+document.getElementById('dPos').innerText=document.getElementById('cPos').value;
+document.getElementById('dGroup').innerText=document.getElementById('cGroup').value;
+document.getElementById('dTime').innerText=document.getElementById('cTime').value;
+document.getElementById('dDate').innerText=document.getElementById('cDate').value;
+}
+function certBg(inp){if(inp.files&&inp.files[0]){let r=new FileReader();r.onload=e=>{let a=document.getElementById('certDragArea');a.style.backgroundImage='url('+e.target.result+')';a.style.backgroundSize='100% 100%';};r.readAsDataURL(inp.files[0]);}}
+function saveCertDrag(){let pos={};document.querySelectorAll('.dragVal').forEach(el=>{pos[el.id]={left:el.style.left,top:el.style.top};});localStorage.setItem('certPos',JSON.stringify(pos));document.getElementById('certDragSaved').innerText='✅ Positions Saved!';}
+let dragEl=null,dx=0,dy=0;
+document.querySelectorAll('.dragVal').forEach(el=>{
+el.addEventListener('mousedown',e=>{dragEl=el;dx=e.clientX-el.offsetLeft;dy=e.clientY-el.offsetTop;});
+el.addEventListener('touchstart',e=>{dragEl=el;let t=e.touches[0];dx=t.clientX-el.offsetLeft;dy=t.clientY-el.offsetTop;},{passive:true});
+});
+document.addEventListener('mousemove',e=>{if(!dragEl)return;let p=dragEl.parentElement.getBoundingClientRect();dragEl.style.left=((e.clientX-p.left-dx)/p.width*100)+'%';dragEl.style.top=((e.clientY-p.top-dy)/p.height*100)+'%';});
+document.addEventListener('touchmove',e=>{if(!dragEl)return;let p=dragEl.parentElement.getBoundingClientRect();let t=e.touches[0];dragEl.style.left=((t.clientX-p.left-dx)/p.width*100)+'%';dragEl.style.top=((t.clientY-p.top-dy)/p.height*100)+'%';},{passive:true});
+document.addEventListener('mouseup',()=>{dragEl=null;});
+document.addEventListener('touchend',()=>{dragEl=null;});
+try{let s=JSON.parse(localStorage.getItem('certPos')||'{}');Object.keys(s).forEach(k=>{let el=document.getElementById(k);if(el){el.style.left=s[k].left;el.style.top=s[k].top;}});}catch(e){}
+</script>
+  <div class="card"><h2>🏆 Championship - Updated Points</h2><p class="small"><b>Individual Champion:</b> 1st=5, 2nd=3, 3rd=2, 4th=0 • <b>School Overall:</b> 1st=5, 2nd=3, 3rd=2, 4th=1 • <b>Relay:</b> 1st=20, 2nd=12, 3rd=8, 4th=4</p><div class="flex"><button class="btn2" onclick="genChamp()">🏆 Auto Generate</button><button class="btn" onclick="nextPrize()">Next → Prize</button></div><div style="background:#fefce8;padding:12px;border-radius:12px;text-align:center;margin-top:10px"><h3 id="champTitle">Click Auto Generate!</h3></div><div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Category</th><th>Name / School</th><th>Group</th><th>Points</th><th>Rank</th></tr></thead><tbody id="champTable"></tbody></table></div></div>
 <div class="card"><h2>
   <!-- CERTIFICATE + ID CARD EDITOR - ADMIN ONLY - ADD THIS IN ADMIN PANEL -->
 <div class="card"><h2>✏️ Certificate + ID Card Editor - Editable Mode</h2>
