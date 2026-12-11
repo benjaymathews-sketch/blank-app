@@ -139,13 +139,60 @@ document.addEventListener('touchmove',e=>{if(!dragEl)return;let p=dragEl.parentE
 document.addEventListener('mouseup',()=>{dragEl=null;});document.addEventListener('touchend',()=>{dragEl=null;});
 function fmt(ms){let s=Math.floor(ms/1000),m=Math.floor(s/60),cs=Math.floor((ms%1000)/10);return String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+'.'+String(cs).padStart(2,'0');}
 function updateAllTimers(ms){let f=fmt(ms);let e1=document.getElementById('startTime');if(e1)e1.innerText=f;let e2=document.getElementById('finTime');if(e2)e2.innerText=f;for(let i=1;i<=8;i++){let e=document.getElementById('admT'+i);if(e)e.innerText=f;}}
-// *** FIREBASE FIRESTORE TIMER SYNC - LINKED ***
-let timerInterval=null, myTrackFinTime=null;
+// *** FIREBASE TIMER SYNC - POLLING + LISTENER - NO REFRESH NEEDED ***
+let timerInterval = null, myTrackFinTime = null, lastStartAt = 0, lastStatus = '';
+
+function updateAllTimers(ms){
+  let f = fmt(ms);
+  let e1 = document.getElementById('startTime'); if(e1) e1.innerText = f;
+  let e2 = document.getElementById('finTime'); if(e2 && !myTrackFinTime) e2.innerText = f;
+  for(let i=1;i<=8;i++){ let e=document.getElementById('admT'+i); if(e) e.innerText = f; }
+}
+
+function handleTimerData(d){
+  if(!d) return;
+  // Status Display
+  let stEl = document.getElementById('adminLiveStatus'); if(stEl) stEl.innerText = d.status==='running' ? '🟢 LIVE - Running... '+new Date().toLocaleTimeString() : 'Waiting for START... Status: '+d.status;
+  let fs = document.getElementById('finSync'); if(fs) fs.innerText = d.status==='running' ? '🟢 LIVE - Timer Running!' : 'Waiting for START... Status: '+d.status;
+  let ss = document.getElementById('syncStatus'); if(ss) ss.innerText = '🟢 Linked - '+d.status+' - '+new Date().toLocaleTimeString();
+
+  if(d.status==='reset'){
+    myTrackFinTime = null;
+    clearInterval(timerInterval); timerInterval=null;
+    elapsed=0; updateAllTimers(0);
+    let b=document.getElementById('finStopBtn'); if(b) b.disabled=true;
+    let m=document.getElementById('finMsg'); if(m) m.innerText='Waiting for START... (Disabled)';
+    return;
+  }
+  if(d.status==='stopped'){
+    clearInterval(timerInterval); timerInterval=null; return;
+  }
+  if(d.status==='running'){
+    // Pudhu START Vandha Mattum Timer-a Restart Pannu
+    if(d.startAt !== lastStartAt){
+      lastStartAt = d.startAt; lastStatus = d.status;
+      myTrackFinTime = null; // Pudhu Heat-ku Clear
+      clearInterval(timerInterval);
+      timerInterval = setInterval(()=>{
+        elapsed = Date.now() - d.startAt;
+        updateAllTimers(elapsed);
+        let b=document.getElementById('finStopBtn'); if(b) b.disabled=false;
+        let m=document.getElementById('finMsg'); if(m && m.innerText.includes('Waiting')) m.innerText='🟢 Running... Stop Enabled!';
+      }, 50);
+    }
+  }
+}
+
 function doStart(){
   let startAt = Date.now();
-  db.collection('timer').doc('current').set({ startAt: startAt, status: 'running', updatedAt: Date.now() }).then(()=>{ document.getElementById('startMsg').innerText='✅ Started! All Phones-la Odum!'; document.getElementById('startStartTime').innerText=new Date().toLocaleTimeString(); }).catch(e=>{ alert('Firebase Error: '+e.message); });
+  myTrackFinTime = null;
+  db.collection('timer').doc('current').set({ startAt: startAt, status: 'running', updatedAt: Date.now() }).then(()=>{
+    document.getElementById('startMsg').innerText='✅ Started! All Phones-la Odum!';
+    document.getElementById('startStartTime').innerText=new Date().toLocaleTimeString();
+  }).catch(e=>{ alert('Firebase Error: '+e.message); });
 }
 function doReset(){
+  myTrackFinTime = null;
   db.collection('timer').doc('current').set({ startAt: 0, status: 'reset', updatedAt: Date.now() });
   db.collection('finish').doc('all').set({ times: {} });
   document.getElementById('startMsg').innerText='🔄 Reset Done! Ellam Phone-lum 00:00.00!';
@@ -157,28 +204,37 @@ function emgStop(){
 function doFinStop(){
   let t = getParam('track')||'1';
   let f = fmt(elapsed);
+  myTrackFinTime = f;
   db.collection('finish').doc('all').set({ ['track_'+t]: f }, {merge:true});
   document.getElementById('finMsg').innerText='✅ STOPPED - Track '+t+' - Time: '+f;
   document.getElementById('finStopBtn').disabled=true;
 }
-// Listen Timer - All Panels
-db.collection('timer').doc('current').onSnapshot((doc)=>{
-  let d = doc.data(); if(!d) return;
-  let stEl=document.getElementById('adminLiveStatus'); if(stEl) stEl.innerText = d.status==='running' ? '🟢 LIVE - Running...' : 'Waiting for START...';
-  let fs=document.getElementById('finSync'); if(fs) fs.innerText = d.status==='running' ? '🟢 LIVE - Timer Running!' : 'Waiting for START...';
-  if(d.status==='reset'){ clearInterval(timerInterval); timerInterval=null; elapsed=0; updateAllTimers(0); let b=document.getElementById('finStopBtn'); if(b) b.disabled=true; let m=document.getElementById('finMsg'); if(m) m.innerText='Waiting for START... (Disabled)'; return; }
-  if(d.status==='stopped'){ clearInterval(timerInterval); timerInterval=null; return; }
-  if(d.status==='running'){
-    clearInterval(timerInterval);
-    timerInterval=setInterval(()=>{
-      if(myTrackFinTime) return;
-      elapsed = Date.now() - d.startAt;
-      updateAllTimers(elapsed);
-      let b=document.getElementById('finStopBtn'); if(b) b.disabled=false;
-    }, 50);
-  }
+
+// 1. Listener - Real-time
+try{
+  db.collection('timer').doc('current').onSnapshot((doc)=>{ if(doc.exists) handleTimerData(doc.data()); });
+}catch(e){ console.log('Listener Error', e); }
+
+// 2. POLLING BACKUP - 500ms-ku Oru Thadava Firebase-a Kekkum - Idhu Thaan Main Fix Sir!
+setInterval(()=>{
+  db.collection('timer').doc('current').get().then(doc=>{ if(doc.exists) handleTimerData(doc.data()); }).catch(e=>{});
+  // Finish Times-um Poll Pannu
+  db.collection('finish').doc('all').get().then(doc=>{
+    let d = doc.exists ? doc.data() : {};
+    let t = getParam('track')||'1';
+    if(d['track_'+t] && !myTrackFinTime){
+      myTrackFinTime = d['track_'+t];
+      let ft=document.getElementById('finTime'); if(ft) ft.innerText=myTrackFinTime;
+      let b=document.getElementById('finStopBtn'); if(b) b.disabled=true;
+    }
+  }).catch(e=>{});
+}, 500);
+
+// Finish Listener-um Veikkalaam
+db.collection('finish').doc('all').onSnapshot((doc)=>{
+  let d = doc.exists ? doc.data() : {};
+  for(let i=1;i<=8;i++){ if(d['track_'+i]){ let e=document.getElementById('admT'+i); if(e) e.innerText=d['track_'+i]; } }
 });
-// Listen Finish Times - Each Track Stops Only Itself
 db.collection('finish').doc('all').onSnapshot((doc)=>{
   let d = doc.data()||{}; let t=getParam('track')||'1';
   if(d['track_'+t]){ myTrackFinTime=d['track_'+t]; let ft=document.getElementById('finTime'); if(ft) ft.innerText=myTrackFinTime; let b=document.getElementById('finStopBtn'); if(b) b.disabled=true; }
