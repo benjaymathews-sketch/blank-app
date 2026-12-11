@@ -84,7 +84,87 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{background:#1e3a8a;c
 <div class="card"><h2>🔗 QR / Links - Admin Only</h2><div class="grid" id="qrGrid"></div></div>
 <div class="card"><h2>🔊 Announcement - Admin</h2><div class="flex"><select id="annLangA"><option>English</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option><option>Kannada</option><option>Hindi</option></select><select id="annVoiceA"><option>Male</option><option>Female</option></select><button class="btn3" onclick="announce()">🔊 AI Announce</button><button class="btn3" onclick="saveAnn()">💾 Save Announcement</button></div><p id="annMsg" class="small"></p><span id="annSaved" class="saved"></span></div>
 <div class="card"><h2>🏆 Championship - Updated Points</h2><p class="small"><b>Individual Champion:</b> 1st=5, 2nd=3, 3rd=2, 4th=0 • <b>School Overall:</b> 1st=5, 2nd=3, 3rd=2, 4th=1 • <b>Relay:</b> 1st=20, 2nd=12, 3rd=8, 4th=4</p><div class="flex"><button class="btn2" onclick="genChamp()">🏆 Auto Generate</button><button class="btn" onclick="nextPrize()">Next → Prize</button></div><div style="background:#fefce8;padding:12px;border-radius:12px;text-align:center;margin-top:10px"><h3 id="champTitle">Click Auto Generate!</h3></div><div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Category</th><th>Name / School</th><th>Group</th><th>Points</th><th>Rank</th></tr></thead><tbody id="champTable"></tbody></table></div></div>
-<div class="card"><h2>🖨️ Previews - All with Logo + Header</h2><div class="flex"><button class="btn3" onclick="showPreview('heat')">Heat List Preview</button><button class="btn3" onclick="showPreview('heatres')">Heat Result Preview</button><button class="btn3" onclick="showPreview('final')">Event Final Preview</button><button class="btn3" onclick="showPreview('cert')">Certificate A4 Preview</button><button class="btn3" onclick="showPreview('id')">ID Card 4x6 Preview</button></div><div id="previewArea" style="margin-top:12px"></div></div>
+<div class="card"><h2>
+  <!-- CERTIFICATE + ID CARD EDITOR - ADMIN ONLY - ADD THIS IN ADMIN PANEL -->
+<div class="card"><h2>✏️ Certificate + ID Card Editor - Editable Mode</h2>
+<p class="small">Type Panna Live Preview-la Maarium Sir - Slider Move Panna Position Maarium Sir</p>
+
+<h3>📜 Certificate - A4 Size - Editable</h3>
+<div class="grid">
+<div><label>Student Name</label><input id="eCertName" value="Priya S" oninput="updateCert()"></div>
+<div><label>School Name</label><input id="eCertSchool" value="St. Joseph School" oninput="updateCert()"></div>
+<div><label>Event Name</label><input id="eCertEvent" value="100m" oninput="updateCert()"></div>
+<div><label>Position</label><select id="eCertPos" onchange="updateCert()"><option>1st Place</option><option>2nd Place</option><option>3rd Place</option></select></div>
+<div><label>Timing</label><input id="eCertTime" value="12.45s" oninput="updateCert()"></div>
+<div><label>Group</label><input id="eCertGroup" value="Group II - Girls" oninput="updateCert()"></div>
+</div>
+<div class="grid">
+<div><label>Name Position - Top to Bottom</label><input type="range" id="eCertNameY" min="0" max="200" value="80" oninput="updateCert()"></div>
+<div><label>Name Size</label><input type="range" id="eCertNameSize" min="14" max="36" value="22" oninput="updateCert()"></div>
+<div><label>Text Position - Left to Right</label><input type="range" id="eCertX" min="0" max="100" value="50" oninput="updateCert()"></div>
+<div><label>Certificate Background / Pre-Printed Upload</label><input type="file" onchange="previewCertBg(this)"></div>
+</div>
+<div id="certLivePreview" style="border:4px double #b45309;border-radius:8px;padding:28px;text-align:center;background:#fff;color:#111;margin-top:10px">
+<div style="background:linear-gradient(90deg,#1e3a8a,#6d28d9);color:#fff;padding:12px;border-radius:10px"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p></div>
+<h2 style="margin:14px 0">Certificate of Achievement</h2>
+<p id="certLiveText">This is to certify that <b id="certLiveName">Priya S</b> of <b id="certLiveSchool">St. Joseph School</b> has secured <b id="certLivePos">1st Place</b> in <b id="certLiveEvent">100m - Group II - Girls</b> with Timing <b id="certLiveTime">12.45s</b></p>
+<p style="margin-top:30px">Date | Signature | Seal</p>
+</div>
+<button class="btn" onclick="window.print()">🖨️ Print Certificate - A4</button> <button class="btn2" onclick="saveCertEdit()">💾 Save Certificate Template</button> <span id="certSaved" style="color:green;font-weight:800"></span>
+
+<h3 style="margin-top:18px">🪪 ID Card - 4" x 6" - Editable</h3>
+<div class="grid">
+<div><label>ID Card Name</label><input id="eIdName" value="Priya S" oninput="updateId()"></div>
+<div><label>Unique ID</label><input id="eIdUid" value="SM2026-001" oninput="updateId()"></div>
+<div><label>School</label><input id="eIdSchool" value="St. Joseph School" oninput="updateId()"></div>
+<div><label>Group</label><input id="eIdGroup" value="Group II - Girls" oninput="updateId()"></div>
+<div><label>Events</label><input id="eIdEvents" value="100m, 200m" oninput="updateId()"></div>
+<div><label>Photo Upload - Passport Size</label><input type="file" onchange="previewIdPhoto(this)"></div>
+</div>
+<div class="grid">
+<div><label>Photo Position - Top to Bottom</label><input type="range" id="eIdPhotoY" min="0" max="100" value="10" oninput="updateId()"></div>
+<div><label>Name Size</label><input type="range" id="eIdNameSize" min="14" max="28" value="18" oninput="updateId()"></div>
+<div><label>Photo Size</label><input type="range" id="eIdPhotoSize" min="80" max="160" value="120" oninput="updateId()"></div>
+</div>
+<div id="idLivePreview" style="width:320px;min-height:480px;background:linear-gradient(180deg,#fff,#fef9c3);border:3px solid #1e3a8a;border-radius:14px;padding:14px;text-align:center;color:#111;margin:12px auto">
+<div style="background:linear-gradient(90deg,#1e3a8a,#6d28d9);color:#fff;padding:10px;border-radius:10px"><b>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</b><br><span style="font-size:11px">St. Joseph Ground, Chennai | 15-02-2026</span></div>
+<h3 style="margin:8px 0">ID CARD - 4" x 6"</h3>
+<div id="idLivePhoto" style="width:120px;height:145px;border:2px dashed #1e3a8a;margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:#eff6ff">PHOTO<br>Passport Size<br>35mm x 45mm</div>
+<b id="idLiveName" style="font-size:18px">Priya S</b><br>
+<span id="idLiveUid">Unique ID: SM2026-001</span><br>
+<span id="idLiveSchool">School: St. Joseph School</span><br>
+<span id="idLiveGroup">Group: Group II - Girls</span><br>
+<span id="idLiveEvents">Events: 100m, 200m</span><br>
+<div style="font-size:28px;margin-top:8px">⬛ QR CODE</div>
+</div>
+<button class="btn" onclick="window.print()">🖨️ Print ID Card - 4" x 6"</button> <button class="btn2" onclick="saveIdEdit()">💾 Save ID Card Template</button> <span id="idSaved" style="color:green;font-weight:800"></span>
+</div>
+
+<script>
+function updateCert(){
+document.getElementById('certLiveName').innerText=document.getElementById('eCertName').value;
+document.getElementById('certLiveSchool').innerText=document.getElementById('eCertSchool').value;
+document.getElementById('certLivePos').innerText=document.getElementById('eCertPos').value;
+document.getElementById('certLiveEvent').innerText=document.getElementById('eCertEvent').value+' - '+document.getElementById('eCertGroup').value;
+document.getElementById('certLiveTime').innerText=document.getElementById('eCertTime').value;
+document.getElementById('certLiveName').style.fontSize=document.getElementById('eCertNameSize').value+'px';
+document.getElementById('certLivePreview').style.paddingTop=document.getElementById('eCertNameY').value+'px';
+}
+function previewCertBg(inp){if(inp.files&&inp.files[0]){let r=new FileReader();r.onload=e=>{document.getElementById('certLivePreview').style.backgroundImage='url('+e.target.result+')';document.getElementById('certLivePreview').style.backgroundSize='cover';};r.readAsDataURL(inp.files[0]);}}
+function saveCertEdit(){document.getElementById('certSaved').innerText='✅ Certificate Template Saved!';}
+function updateId(){
+document.getElementById('idLiveName').innerText=document.getElementById('eIdName').value;
+document.getElementById('idLiveUid').innerText='Unique ID: '+document.getElementById('eIdUid').value;
+document.getElementById('idLiveSchool').innerText='School: '+document.getElementById('eIdSchool').value;
+document.getElementById('idLiveGroup').innerText='Group: '+document.getElementById('eIdGroup').value;
+document.getElementById('idLiveEvents').innerText='Events: '+document.getElementById('eIdEvents').value;
+document.getElementById('idLiveName').style.fontSize=document.getElementById('eIdNameSize').value+'px';
+let s=document.getElementById('eIdPhotoSize').value;document.getElementById('idLivePhoto').style.width=s+'px';document.getElementById('idLivePhoto').style.height=(parseInt(s)*1.2)+'px';
+}
+function previewIdPhoto(inp){if(inp.files&&inp.files[0]){let r=new FileReader();r.onload=e=>{document.getElementById('idLivePhoto').innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">';};r.readAsDataURL(inp.files[0]);}}
+function saveIdEdit(){document.getElementById('idSaved').innerText='✅ ID Card Template Saved!';}
+</script>
+  🖨️ Previews - All with Logo + Header</h2><div class="flex"><button class="btn3" onclick="showPreview('heat')">Heat List Preview</button><button class="btn3" onclick="showPreview('heatres')">Heat Result Preview</button><button class="btn3" onclick="showPreview('final')">Event Final Preview</button><button class="btn3" onclick="showPreview('cert')">Certificate A4 Preview</button><button class="btn3" onclick="showPreview('id')">ID Card 4x6 Preview</button></div><div id="previewArea" style="margin-top:12px"></div></div>
 </div></div>
 
 <!-- ============ STARTING ============ -->
