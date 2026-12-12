@@ -88,8 +88,18 @@ label{font-size:13px;font-weight:700;display:block;margin-top:9px}input,select{w
 <script>
 let bulkData=[],mainSheet=[{id:'SM2026-001',name:'Priya S',school:'St. Joseph School',group:'Group II',ev:'100m, 200m',fee:200},{id:'SM2026-999',name:'Test User',school:'Test School',group:'Group II',ev:'100m',fee:100}],heatResults=[{name:'Arun V',school:'DAV School',track:'Track 2',time:12.45},{name:'Ramesh K',school:'St. Joseph School',track:'Track 1',time:12.98},{name:'Vignesh M',school:'St. Mary School',track:'Track 4',time:13.20},{name:'Karthik S',school:'Velammal School',track:'Track 3',time:13.55}],selected=new Set(),selectedRelay=new Set(),elapsed=0,prizeStep=0,totalTracks=parseInt(localStorage.getItem('totalTracks')||'6');
 let schools=['St. Joseph School','DAV School','Velammal School','St. Mary School','SRM College','Loyola College'];
-let elig={'Group I':['100m','200m','400m','800m','Long Jump','High Jump','Shot Put'],'Group II':['100m','200m','400m','Long Jump','Shot Put'],'Group III':['100m','200m','400m','Long Jump','Shot Put'],'Group IV':['100m','200m','Long Jump'],'Group V':['100m','200m','Long Jump'],'Group VI':['100m','200m'],'Group VII':['100m','200m'],'Group VIII':['100m','200m'],'College':['100m','200m','400m','800m','Long Jump','High Jump','Shot Put']};
-let relayElig={'Group I':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group II':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group III':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group IV':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group V':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group VI':['4x25m Freestyle','4x25m Medley','4x25m Mixed'],'Group VII':['4x25m Freestyle','4x25m Medley','4x25m Mixed'],'Group VIII':['4x25m Freestyle','4x25m Medley','4x25m Mixed'],'College':['4x50m Freestyle','4x50m Medley','4x50m Mixed']};
+let elig={
+'Group I':['25m Freestyle','50m Freestyle','100m Freestyle','200m Freestyle','400m Freestyle','25m Backstroke','50m Backstroke','100m Backstroke','25m Breaststroke','50m Breaststroke','100m Breaststroke','50m Butterfly','100m Butterfly','200m Individual Medley'],
+'Group II':['25m Freestyle','50m Freestyle','100m Freestyle','200m Freestyle','400m Freestyle','25m Backstroke','50m Backstroke','100m Backstroke','25m Breaststroke','50m Breaststroke','100m Breaststroke','50m Butterfly','100m Butterfly','100m Individual Medley'],
+'Group III':['25m Freestyle','50m Freestyle','100m Freestyle','200m Freestyle','25m Backstroke','50m Backstroke','25m Breaststroke','50m Breaststroke','50m Butterfly','100m Individual Medley'],
+'Group IV':['25m Freestyle','50m Freestyle','100m Freestyle','25m Backstroke','50m Backstroke','25m Breaststroke','50m Breaststroke','50m Butterfly'],
+'Group V':['25m Freestyle','50m Freestyle','100m Freestyle','25m Backstroke','50m Backstroke','25m Breaststroke','50m Breaststroke'],
+'Group VI':['25m Freestyle','50m Freestyle','25m Backstroke','50m Backstroke','25m Breaststroke','50m Breaststroke'],
+'Group VII':['25m Freestyle','50m Freestyle','25m Backstroke','50m Backstroke','25m Breaststroke'],
+'Group VIII':['25m Freestyle','50m Freestyle','25m Backstroke','25m Breaststroke'],
+'College':['25m Freestyle','50m Freestyle','100m Freestyle','200m Freestyle','400m Freestyle','25m Backstroke','50m Backstroke','100m Backstroke','25m Breaststroke','50m Breaststroke','100m Breaststroke','50m Butterfly','100m Butterfly','200m Individual Medley']
+};
+  let relayElig={'Group I':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group II':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group III':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group IV':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group V':['4x50m Freestyle','4x50m Medley','4x50m Mixed'],'Group VI':['4x25m Freestyle','4x25m Medley','4x25m Mixed'],'Group VII':['4x25m Freestyle','4x25m Medley','4x25m Mixed'],'Group VIII':['4x25m Freestyle','4x25m Medley','4x25m Mixed'],'College':['4x50m Freestyle','4x50m Medley','4x50m Mixed']};
 function getParam(n){return new URLSearchParams(location.search).get(n);}
 function showPanel(){let v=getParam('view')||'public';let map={public:'p-public',admin:'p-admin',starting:'p-starting',finish:'p-finish',display:'p-display',official:'p-official'};let id=map[v]||'p-public';['p-public','p-admin','p-starting','p-finish','p-display','p-official'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.getElementById('topNote').innerText=v==='public'?'Public Entry Only':'Private Panel - '+v+' - QR / Link Only';if(v==='finish'){let t=getParam('track')||'1';document.getElementById('finTrackNo').innerText=t;document.getElementById('finStopNo').innerText=t;document.getElementById('finAth').innerText='Lane '+t+' - Athlete '+t+' - St. Joseph School';}if(v==='admin'){renderQRByCount();renderAdminTracksByCount();}}
 function goDisplay(){location.href=location.pathname+'?view=display';}
@@ -292,7 +302,10 @@ function downloadCSV(name){
   } else if(name.includes('Eligible') || name.includes('Elig')){
     filename = 'Eligible_Events_List_ROYAL_2026.csv';
     csv = "Group,Eligible Individual Events,Eligible Relay Events,Age / DOB Range\n";
-    csv += "Group I,\"100m, 200m, 400m, 800m, Long Jump, High Jump, Shot Put\",\"4x50m Freestyle, 4x50m Medley, 4x50m Mixed\",2006-2008\n";
+      csv += "Group I,\"25m Freestyle, 50m Freestyle, 100m Freestyle, 200m Freestyle, 400m Freestyle, 25m Backstroke, 50m Backstroke, 100m Backstroke, 25m Breaststroke, 50m Breaststroke, 100m Breaststroke, 50m Butterfly, 100m Butterfly, 200m Individual Medley\"\n";
+  csv += "Group VI,\"25m Freestyle, 50m Freestyle, 25m Backstroke, 50m Backstroke, 25m Breaststroke, 50m Breaststroke\"\n";
+  csv += "Group VII,\"25m Freestyle, 50m Freestyle, 25m Backstroke, 50m Backstroke, 25m Breaststroke\"\n";
+  csv += "Group VIII,\"25m Freestyle, 50m Freestyle, 25m Backstroke, 25m Breaststroke\"\n";
     csv += "Group II,\"100m, 200m, 400m, Long Jump, Shot Put\",\"4x50m Freestyle, 4x50m Medley, 4x50m Mixed\",2009-2011\n";
     csv += "Group III,\"100m, 200m, 400m, Long Jump, Shot Put\",\"4x50m Freestyle, 4x50m Medley, 4x50m Mixed\",2012-2013\n";
     csv += "Group IV,\"100m, 200m, Long Jump\",\"4x50m Freestyle, 4x50m Medley, 4x50m Mixed\",2014\n";
