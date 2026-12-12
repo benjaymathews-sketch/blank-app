@@ -248,8 +248,75 @@ let prizeOrder=['4th Place - Velammal - 75','3rd Place - St. Mary - 80','2nd Pla
 function nextPrize(){if(prizeStep>=prizeOrder.length)prizeStep=0;document.getElementById('prizeDisplay').innerText=prizeOrder[prizeStep];document.getElementById('champTitle').innerText='🎉 '+prizeOrder[prizeStep];prizeStep++;}
 function announce(){let msg='AI Announcement - Winner St Joseph!';let e=document.getElementById('annMsg');if(e)e.innerText=msg;let e2=document.getElementById('annMsg2');if(e2)e2.innerText=msg;try{speechSynthesis.speak(new SpeechSynthesisUtterance('Congratulations Winner St Joseph School'));}catch(e){}alert(msg);}
 function saveAnn(){document.getElementById('annSaved').innerText='✅ Announcement Settings Saved!';}
-function downloadCSV(name){alert('✅ Download Started: '+name+' - Excel Format');}
-function downloadBulkTemplate(){alert('✅ Bulk Template Download Started - Excel Format');}
+// *** REAL EXCEL / CSV DOWNLOAD - FIXED ***
+function downloadFile(filename, csvContent){
+  let blob = new Blob(["\uFEFF" + csvContent], {type: 'text/csv;charset=utf-8;'});
+  let link = document.createElement('a');
+  let url = URL.createObjectURL(blob);
+  link.setAttribute('href', url);
+  link.setAttribute('download', filename);
+  link.style.visibility = 'hidden';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+function downloadBulkTemplate(){
+  let csv = "Name,Mobile,Mail ID,School / College / Club,Date of Birth,Gender,Group,Individual Events (Max 5 - Comma Separated),Relay (4x50m Freestyle / 4x50m Medley / 4x25m Freestyle),Individual Fee,Relay Fee,Total Fee\n";
+  csv += "Ramesh K,9876543210,ramesh@gmail.com,St. Joseph School,2010-05-10,Boys,Group II,\"100m, 200m\",4x50m Freestyle,200,400,600\n";
+  csv += "Priya S,9876543211,priya@gmail.com,St. Joseph School,2010-06-12,Girls,Group II,100m,4x50m Freestyle,100,400,500\n";
+  csv += ",,,,,,,,,,,\n";
+  csv += "INSTRUCTIONS,,,,,,,,,,,\n";
+  csv += "1. Fill all details correctly,,,,,,,,,,,\n";
+  csv += "2. Individual Events - Maximum 5 Only,,,,,,,,,,,\n";
+  csv += "3. Group will be Auto Calculated from DOB,,,,,,,,,,,\n";
+  csv += "4. Do NOT change Header Row,,,,,,,,,,,\n";
+  downloadFile('Bulk_Entry_Template_ROYAL_2026.csv', csv);
+  alert('✅ Bulk Entry Template Downloaded! Excel-la Open Panni Fill Pannunga Sir!');
+}
+
+function downloadCSV(name){
+  let csv = "";
+  let filename = "ROYAL_2026.csv";
+  if(name.includes('Order')){
+    filename = 'Order_of_Events_ROYAL_2026.csv';
+    csv = "Order No,Event No,Event Name,Group,Boys / Girls,Heat / Final,Start Time\n";
+    csv += "1,1,100m,Group I,Boys,Heat 1,09:00 AM\n";
+    csv += "2,2,100m,Group I,Girls,Heat 1,09:10 AM\n";
+    csv += "3,3,200m,Group I,Boys,Heat 1,09:20 AM\n";
+    csv += "4,4,200m,Group II,Boys,Heat 1,09:30 AM\n";
+    csv += "5,5,400m,Group II,Boys,Final,09:40 AM\n";
+    csv += "6,6,Long Jump,Group II,Girls,Final,10:00 AM\n";
+    csv += "7,7,Shot Put,Group II,Boys,Final,10:20 AM\n";
+    csv += "8,8,4x50m Freestyle Relay,Group I,Boys,Final,11:00 AM\n";
+  } else if(name.includes('Eligible') || name.includes('Elig')){
+    filename = 'Eligible_Events_List_ROYAL_2026.csv';
+    csv = "Group,Eligible Individual Events,Eligible Relay Events,Age / DOB Range\n";
+    csv += "Group I,\"100m, 200m, 400m, 800m, Long Jump, High Jump, Shot Put\",\"4x50m Freestyle, 4x50m Medley, 4x50m Mixed\",2006-2008\n";
+    csv += "Group II,\"100m, 200m, 400m, Long Jump, Shot Put\",\"4x50m Freestyle, 4x50m Medley, 4x50m Mixed\",2009-2011\n";
+    csv += "Group III,\"100m, 200m, 400m, Long Jump, Shot Put\",\"4x50m Freestyle, 4x50m Medley, 4x50m Mixed\",2012-2013\n";
+    csv += "Group IV,\"100m, 200m, Long Jump\",\"4x50m Freestyle, 4x50m Medley, 4x50m Mixed\",2014\n";
+    csv += "Group V,\"100m, 200m, Long Jump\",\"4x50m Freestyle, 4x50m Medley, 4x50m Mixed\",2015\n";
+    csv += "Group VI,\"100m, 200m\",\"4x25m Freestyle, 4x25m Medley, 4x25m Mixed\",2016\n";
+    csv += "Group VII,\"100m, 200m\",\"4x25m Freestyle, 4x25m Medley, 4x25m Mixed\",2017\n";
+    csv += "Group VIII,\"100m, 200m\",\"4x25m Freestyle, 4x25m Medley, 4x25m Mixed\",2018\n";
+    csv += "College,\"100m, 200m, 400m, 800m, Long Jump, High Jump, Shot Put\",\"4x50m Freestyle, 4x50m Medley, 4x50m Mixed\",College\n";
+  } else {
+    filename = 'ROYAL_2026_' + name.replace(/[^a-z0-9]/gi,'_') + '.csv';
+    csv = "Unique ID,Name,School,Group,Events,Fee\n";
+    csv += "SM2026-001,Priya S,St. Joseph School,Group II,\"100m, 200m\",200\n";
+  }
+  downloadFile(filename, csv);
+  alert('✅ Downloaded: ' + filename);
+}
+
+// Eligible Events Table Download Button-ku - Admin Panel-la Add Pannunga Sir
+function downloadEligibleEvents(){
+  downloadCSV('Eligible Events');
+}
+function downloadOrderEvents(){
+  downloadCSV('Order of Events');
+}
 function showPreview(type){let a=document.getElementById('previewArea');let head='<div class="headPrint"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p><p>Event No: 12 | Event Name: 100m | Group: Group II | Boys/Girls: Boys | Heat No: 1</p></div>';if(type==='heat'){a.innerHTML=head+'<table><tr><th>Lane / Track</th><th>Name</th><th>School</th><th>Timing</th></tr><tr><td>Track 1</td><td>Ramesh K</td><td>St. Joseph School</td><td>__:__</td></tr></table><p class="small">Heat List: '+(totalTracks===6?'3 Heats / A4 Page':'2 Heats / A4 Page')+'</p>';}if(type==='heatres'){a.innerHTML=head+'<table><tr><th>Track No</th><th>Name</th><th>School</th><th>Time</th></tr><tr><td>Track 2</td><td>Arun V</td><td>DAV School</td><td>12.45s</td></tr></table>';}if(type==='final'){a.innerHTML=head+'<table><tr><th>Name</th><th>School</th><th>Time</th><th>Position</th></tr><tr><td>Arun V</td><td>DAV School</td><td>12.45s</td><td>🥇 1st</td></tr></table>';}if(type==='cert'){a.innerHTML='<div style="background:#fff;color:#111;padding:20px;border:2px dashed #333;text-align:center"><b>Certificate - Dynamic Values Only - No Header</b><br>Priya S - St. Joseph School - 100m - 1st Place - Drag to Align</div>';}if(type==='id'){a.innerHTML='<div style="background:#fff;color:#111;padding:16px;border:2px solid #1e3a8a;border-radius:12px;text-align:center;width:320px;margin:auto"><b>ID CARD - 4" x 6"</b><br><div style="width:120px;height:145px;border:2px dashed #1e3a8a;margin:10px auto">PHOTO 35mm x 45mm</div>Priya S - SM2026-001 - St. Joseph School</div>';}}
 showPanel();autoGroup();renderEvents();renderBulk();renderMain();renderAdminTracksByCount();renderQRByCount();renderElig();renderRelayPoints();renderRelayResults();initCertDrag();
 if(document.getElementById('totalTracks')){document.getElementById('totalTracks').value=String(totalTracks);document.getElementById('trackPreview').value='Track 1 to '+totalTracks;document.getElementById('heatPageNote').innerText=totalTracks===6?'Heat List Print: 6 Tracks - 1 A4 Page-la 3 Heats Varum':'Heat List Print: 8 Tracks - 1 A4 Page-la 2 Heats Varum';}
