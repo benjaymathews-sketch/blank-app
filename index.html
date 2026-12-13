@@ -117,7 +117,65 @@ function showEditLogin(){document.getElementById('editBox').classList.remove('hi
 function doEditLogin(){if(!document.getElementById('editId').value||!document.getElementById('editMob').value){alert('Enter Unique ID + Mobile');return;}document.getElementById('editMsg').innerText='✅ Login Success! You can Edit Your Entry Now.';}
 function compressFile(id){let el=document.getElementById(id+'Msg');if(el)el.innerText='✅ Compressed to Below 500KB - Ready to Upload';}
 function adminLogin(){if(document.getElementById('aUser').value==='admin'&&document.getElementById('aPass').value==='admin123'){document.getElementById('adminMain').classList.remove('hidden');renderQRByCount();renderAdminTracksByCount();renderMain();renderElig();renderRelayPoints();renderRelayResults();initCertDrag();}else document.getElementById('aMsg').innerText='Wrong Password!';}
-function saveMeet(){let p=document.getElementById('mPlace').value,l=document.getElementById('mLoc').value,f=document.getElementById('mFrom').value;document.getElementById('hdrMeet').innerText=p+', '+l+' | Date: '+f;document.getElementById('meetSaved').innerText='✅ Saved Successfully!';}
+function saveMeet(){
+  let meetName=document.getElementById('mName').value;
+  let place=document.getElementById('mPlace').value;
+  let loc=document.getElementById('mLoc').value;
+  let from=document.getElementById('mFrom').value;
+  let to=document.getElementById('mTo').value;
+  let org=document.getElementById('mOrg').value;
+
+  localStorage.setItem('meetName',meetName);
+  localStorage.setItem('meetPlace',place);
+  localStorage.setItem('meetLoc',loc);
+  localStorage.setItem('meetFrom',from);
+  localStorage.setItem('meetTo',to);
+  localStorage.setItem('meetOrg',org);
+
+  updateMeetEverywhere();
+  document.getElementById('meetSaved').innerText='✅ Saved! All Panels-la Meet Name Updated!';
+  alert('✅ Meet Name Updated Everywhere: '+meetName);
+}
+function updateMeetEverywhere(){
+  let meetName=localStorage.getItem('meetName')||document.getElementById('mName')?.value||'ROYAL SPORTS MEET 2026';
+  let place=localStorage.getItem('meetPlace')||document.getElementById('mPlace')?.value||'St. Joseph Ground';
+  let loc=localStorage.getItem('meetLoc')||document.getElementById('mLoc')?.value||'Chennai, Tamil Nadu';
+  let from=localStorage.getItem('meetFrom')||document.getElementById('mFrom')?.value||'2026-02-15';
+
+  let hdr=document.getElementById('hdrMeet');
+  if(hdr)hdr.innerText=place+', '+loc+' | Date: '+from;
+
+  let logo=document.querySelector('.logo');
+  if(logo){
+    logo.textContent='🏆 '+meetName;
+    let small=document.createElement('small');
+    small.id='hdrMeet';
+    small.textContent=place+', '+loc+' | Date: '+from;
+    logo.appendChild(small);
+  }
+
+  document.querySelectorAll('.headPrint h2').forEach(h=>{
+    h.innerText='🏆 [ LOGO ] '+meetName;
+  });
+  document.querySelectorAll('.headPrint p').forEach(p=>{
+    if(p.innerText.includes('St. Joseph')||p.innerText.includes('Chennai')||p.innerText.includes('Date:')){
+      p.innerText=place+', '+loc+' | Date: '+from;
+    }
+  });
+
+  document.title=meetName;
+  [
+    ['mName',meetName],
+    ['mPlace',place],
+    ['mLoc',loc],
+    ['mFrom',from],
+    ['mTo',localStorage.getItem('meetTo')],
+    ['mOrg',localStorage.getItem('meetOrg')]
+  ].forEach(([id,value])=>{
+    let input=document.getElementById(id);
+    if(input&&value)input.value=value;
+  });
+}
 function previewLogo(inp){if(inp.files&&inp.files[0]){let r=new FileReader();r.onload=e=>{document.getElementById('logoPreview').innerHTML='<img src="'+e.target.result+'" style="width:36px;height:36px;border-radius:50%">';};r.readAsDataURL(inp.files[0]);}}
 function saveLogo(){document.getElementById('logoSaved').innerText='✅ Logo Saved!';}
 function savePayment(){document.getElementById('qrUpi').innerText=document.getElementById('adminUpi').value;document.getElementById('qrBank').innerText=document.getElementById('adminBank').value;document.getElementById('paySaved').innerText='✅ Payment Details Saved!';}
@@ -330,7 +388,16 @@ function downloadEligibleEvents(){
 function downloadOrderEvents(){
   downloadCSV('Order of Events');
 }
-function showPreview(type){let a=document.getElementById('previewArea');let head='<div class="headPrint"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p><p>Event No: 12 | Event Name: 100m | Group: Group II | Boys/Girls: Boys | Heat No: 1</p></div>';if(type==='heat'){a.innerHTML=head+'<table><tr><th>Lane / Track</th><th>Name</th><th>School</th><th>Timing</th></tr><tr><td>Track 1</td><td>Ramesh K</td><td>St. Joseph School</td><td>__:__</td></tr></table><p class="small">Heat List: '+(totalTracks===6?'3 Heats / A4 Page':'2 Heats / A4 Page')+'</p>';}if(type==='heatres'){a.innerHTML=head+'<table><tr><th>Track No</th><th>Name</th><th>School</th><th>Time</th></tr><tr><td>Track 2</td><td>Arun V</td><td>DAV School</td><td>12.45s</td></tr></table>';}if(type==='final'){a.innerHTML=head+'<table><tr><th>Name</th><th>School</th><th>Time</th><th>Position</th></tr><tr><td>Arun V</td><td>DAV School</td><td>12.45s</td><td>🥇 1st</td></tr></table>';}if(type==='cert'){a.innerHTML='<div style="background:#fff;color:#111;padding:20px;border:2px dashed #333;text-align:center"><b>Certificate - Dynamic Values Only - No Header</b><br>Priya S - St. Joseph School - 100m - 1st Place - Drag to Align</div>';}if(type==='id'){a.innerHTML='<div style="background:#fff;color:#111;padding:16px;border:2px solid #1e3a8a;border-radius:12px;text-align:center;width:320px;margin:auto"><b>ID CARD - 4" x 6"</b><br><div style="width:120px;height:145px;border:2px dashed #1e3a8a;margin:10px auto">PHOTO 35mm x 45mm</div>Priya S - SM2026-001 - St. Joseph School</div>';}}
+function showPreview(type){let a=document.getElementById('previewArea');let head='<div class="headPrint"><h2>🏆 [ LOGO ] ROYAL SPORTS MEET 2026</h2><p>St. Joseph Ground, Chennai | Date: 15-02-2026</p><p>Event No: 12 | Event Name: 100m | Group: Group II | Boys/Girls: Boys | Heat No: 1</p></div>';if(type==='heat'){a.innerHTML=head+'<table><tr><th>Lane / Track</th><th>Name</th><th>School</th><th>Timing</th></tr><tr><td>Track 1</td><td>Ramesh K</td><td>St. Joseph School</td><td>__:__</td></tr></table><p class="small">Heat List: '+(totalTracks===6?'3 Heats / A4 Page':'2 Heats / A4 Page')+'</p>';}if(type==='heatres'){a.innerHTML=head+'<table><tr><th>Track No</th><th>Name</th><th>School</th><th>Time</th></tr><tr><td>Track 2</td><td>Arun V</td><td>DAV School</td><td>12.45s</td></tr></table>';}if(type==='final'){a.innerHTML=head+'<table><tr><th>Name</th><th>School</th><th>Time</th><th>Position</th></tr><tr><td>Arun V</td><td>DAV School</td><td>12.45s</td><td>🥇 1st</td></tr></table>';}if(type==='cert'){a.innerHTML='<div style="background:#fff;color:#111;padding:20px;border:2px dashed #333;text-align:center"><b>Certificate - Dynamic Values Only - No Header</b><br>Priya S - St. Joseph School - 100m - 1st Place - Drag to Align</div>';}if(type==='id'){a.innerHTML='<div style="background:#fff;color:#111;padding:16px;border:2px solid #1e3a8a;border-radius:12px;text-align:center;width:320px;margin:auto"><b>ID CARD - 4" x 6"</b><br><div style="width:120px;height:145px;border:2px dashed #333;margin:10px auto">PHOTO 35mm x 45mm</div>Priya S - SM2026-001 - St. Joseph School</div>';}updateMeetEverywhere();}
+// Load saved meet details before initializing the panels.
+try{
+  let saved=localStorage.getItem('meetName');
+  if(saved&&document.getElementById('mName'))document.getElementById('mName').value=saved;
+  let savedPlace=localStorage.getItem('meetPlace');
+  if(savedPlace&&document.getElementById('mPlace'))document.getElementById('mPlace').value=savedPlace;
+}catch(e){}
+updateMeetEverywhere();
 showPanel();autoGroup();renderEvents();renderBulk();renderMain();renderAdminTracksByCount();renderQRByCount();renderElig();renderRelayPoints();renderRelayResults();initCertDrag();
 if(document.getElementById('totalTracks')){document.getElementById('totalTracks').value=String(totalTracks);document.getElementById('trackPreview').value='Track 1 to '+totalTracks;document.getElementById('heatPageNote').innerText=totalTracks===6?'Heat List Print: 6 Tracks - 1 A4 Page-la 3 Heats Varum':'Heat List Print: 8 Tracks - 1 A4 Page-la 2 Heats Varum';}
+window.addEventListener('load',()=>{setTimeout(updateMeetEverywhere,300);});
 </script></body></html>
