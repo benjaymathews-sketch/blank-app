@@ -124,7 +124,7 @@ select.small{width:auto;padding:6px;margin:0}input.small{width:90px;padding:8px;
 <label style="margin-top:12px">💰 UPI ID / GPay Number:</label>
 <div class="flex"><input id="upiInput" placeholder="Ex: 9876543210@okhdfcbank"><button class="btn-green" onclick="saveUPI()">💾 SAVE UPI</button></div>
 <p>Saved UPI: <b id="upiShow">Not Set</b></p>
-<label style="margin-top:12px">📲 Payment QR Image (PNG, JPG, or WebP; up to 500 KB)</label>
+<label style="margin-top:12px">📲 Payment QR Image (PNG, JPG, or WebP; up to 2 MB)</label>
 <input id="paymentQrFile" type="file" accept="image/png,image/jpeg,image/webp">
 <button class="btn-green" style="width:100%" onclick="savePaymentQr()">💾 SAVE PAYMENT QR</button>
 <div id="adminQrPreviewBox" class="hidden" style="text-align:center;margin-top:10px"><p>Saved QR preview:</p><img id="adminQrPreview" alt="Saved payment QR preview" style="max-width:100%;width:220px;max-height:260px;object-fit:contain;background:#fff;padding:6px;border:1px solid #ddd;border-radius:8px"></div>
@@ -283,7 +283,7 @@ let input=document.getElementById('paymentQrFile');
 let file=input.files&&input.files[0];
 if(!file){showToast('Choose a QR image first.');return;}
 if(!['image/png','image/jpeg','image/webp'].includes(file.type)){showToast('Choose a PNG, JPG, or WebP image.');return;}
-if(file.size>500*1024){showToast('QR image must be 500 KB or smaller.');return;}
+if(file.size>2*1024*1024){showToast('QR image must be 2 MB or smaller.');return;}
 let reader=new FileReader();
 reader.onload=()=>{
 if(typeof reader.result!=='string'){showToast('Could not read the selected QR image.');return;}
@@ -353,6 +353,15 @@ let pn=document.getElementById('publicNotice');if(pn)pn.textContent=DB.adminSpor
 let as=document.getElementById('adminSport');if(as)as.value=DB.adminSport;
 }
 function renderAll(){updateFeeUI();renderEvents();renderPub();renderAdminLists();renderEventChecks();updatePassShow();let m=document.getElementById('maxEvShow');if(m)m.textContent=DB.maxEvents+" Events";let mi=document.getElementById('maxEvInput');if(mi)mi.value=DB.maxEvents;let inf=document.getElementById('maxEvInfo');if(inf)inf.textContent='(Max: '+DB.maxEvents+' Events)';let tot=document.getElementById('totalEventsTop');if(tot)tot.textContent=DB.events.length;let ac=document.getElementById('athCountTop');if(ac)ac.textContent=DB.events.filter(e=>e.sport==='Athletics').length;let sc=document.getElementById('swmCountTop');if(sc)sc.textContent=DB.events.filter(e=>e.sport==='Swimming').length;}
+window.addEventListener('storage',event=>{
+if(event.key!=='mastersDB'||!event.newValue)return;
+let updatedDB;
+try{updatedDB=JSON.parse(event.newValue);}
+catch(e){showToast('Could not sync saved changes from another tab.');return;}
+if(!updatedDB||typeof updatedDB!=='object'){showToast('Could not sync saved changes from another tab.');return;}
+DB=updatedDB;
+renderAll();
+});
 function updatePassShow(){let a=document.getElementById('curAdmin');if(a)a.textContent=DB.pass.admin;let r=document.getElementById('curRef');if(r)r.textContent=DB.pass.ref;let o=document.getElementById('curOff');if(o)o.textContent=DB.pass.off;}
 function typeLabel(ev){if(ev.type==='vertical')return '🔝 3 Chances Per Height';if(ev.type==='throws')return '🎯 '+ev.att+' Attempts';if(ev.type==='swim')return '🏊 Timing - Heat / Lane';if(ev.type==='track')return '🏃 Timing - Heat / Lane';return ''}
 function renderEventChecks(){
