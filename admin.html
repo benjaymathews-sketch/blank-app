@@ -71,7 +71,7 @@ select.small{width:auto;padding:6px;margin:0}input.small{width:90px;padding:8px;
 <label>Gender</label><select id="fGender"><option>Male</option><option>Female</option></select>
 <h3>🏆 Select Events <span id="maxEvInfo" style="color:#dc2626"></span></h3>
 <div class="fee-box">💰 <b>Fee Per Event: ₹<span id="feePerEventShow">500</span></b> | Pay To UPI: <b id="upiPublicShow">Not Set</b></div>
-<div id="publicQrBox" class="pay-box hidden"><b>📲 Scan to Pay</b><br><img id="publicQrImage" alt="Payment QR code" style="max-width:100%;width:260px;max-height:300px;object-fit:contain;background:#fff;padding:6px;border-radius:8px;margin-top:8px"></div>
+<div id="publicQrBox" class="pay-box"><b>📲 Scan to Pay</b><br><img id="publicQrImage" src="images/payment-qr.jpg" alt="Payment QR code" onerror="document.getElementById('publicQrBox').classList.add('hidden')" style="max-width:100%;width:260px;max-height:300px;object-fit:contain;background:#fff;padding:6px;border-radius:8px;margin-top:8px"></div>
 <div id="selectedCount" style="font-weight:700;background:#fef3c7;padding:10px;border-radius:8px">Selected: 0 / 3 Events</div>
 <div id="eventChecks"></div>
 <div class="pay-box">
@@ -124,10 +124,9 @@ select.small{width:auto;padding:6px;margin:0}input.small{width:90px;padding:8px;
 <label style="margin-top:12px">💰 UPI ID / GPay Number:</label>
 <div class="flex"><input id="upiInput" placeholder="Ex: 9876543210@okhdfcbank"><button class="btn-green" onclick="saveUPI()">💾 SAVE UPI</button></div>
 <p>Saved UPI: <b id="upiShow">Not Set</b></p>
-<label style="margin-top:12px">📲 Payment QR Image (PNG, JPG, or WebP; up to 2 MB)</label>
-<input id="paymentQrFile" type="file" accept="image/png,image/jpeg,image/webp">
-<button class="btn-green" style="width:100%" onclick="savePaymentQr()">💾 SAVE PAYMENT QR</button>
-<div id="adminQrPreviewBox" class="hidden" style="text-align:center;margin-top:10px"><p>Saved QR preview:</p><img id="adminQrPreview" alt="Saved payment QR preview" style="max-width:100%;width:220px;max-height:260px;object-fit:contain;background:#fff;padding:6px;border:1px solid #ddd;border-radius:8px"></div>
+<label style="margin-top:12px">📲 Public Payment QR</label>
+<p>Loaded from <code>images/payment-qr.jpg</code>. Replace that image and publish the site to update it.</p>
+<div style="text-align:center;margin-top:10px"><img src="images/payment-qr.jpg" alt="Public payment QR preview" onerror="this.parentElement.style.display='none'" style="max-width:100%;width:220px;max-height:260px;object-fit:contain;background:#fff;padding:6px;border:1px solid #ddd;border-radius:8px"></div>
 </div>
 <h2>🔑 Change Passwords</h2>
 <div class="flex"><button class="btn-blue" onclick="changePassPopup('ref')">Change Referee Password</button><button class="btn-blue" onclick="changePassPopup('off')">Change Officials Password</button></div>
@@ -253,12 +252,11 @@ let DB=JSON.parse(localStorage.getItem('mastersDB')||JSON.stringify({entries:[],
 if(!DB.maxEvents)DB.maxEvents=3;
 if(DB.feePerEvent===undefined||DB.feePerEvent===null)DB.feePerEvent=500;
 if(!DB.upi)DB.upi="";
-if(!DB.paymentQr)DB.paymentQr="";
 if(!DB.adminSport)DB.adminSport="All";
 if(!DB.events)DB.events=[];
 if(DB.events.length<40){
-let oldEntries=DB.entries||[];let oldPass=DB.pass||{admin:"admin123",ref:"ref123",off:"off123"};let oldBib=DB.bibCounters||{};let oldMax=DB.maxEvents||3;let oldFee=DB.feePerEvent||500;let oldUpi=DB.upi||"";let oldPaymentQr=DB.paymentQr||"";let oldSport=DB.adminSport||"All";
-DB={entries:oldEntries,events:JSON.parse(JSON.stringify(ALL_EVENTS)),pass:oldPass,bibCounters:oldBib,maxEvents:oldMax,feePerEvent:oldFee,upi:oldUpi,paymentQr:oldPaymentQr,adminSport:oldSport};
+let oldEntries=DB.entries||[];let oldPass=DB.pass||{admin:"admin123",ref:"ref123",off:"off123"};let oldBib=DB.bibCounters||{};let oldMax=DB.maxEvents||3;let oldFee=DB.feePerEvent||500;let oldUpi=DB.upi||"";let oldSport=DB.adminSport||"All";
+DB={entries:oldEntries,events:JSON.parse(JSON.stringify(ALL_EVENTS)),pass:oldPass,bibCounters:oldBib,maxEvents:oldMax,feePerEvent:oldFee,upi:oldUpi,adminSport:oldSport};
 localStorage.setItem('mastersDB',JSON.stringify(DB));
 }
 function setAdminSport(){
@@ -278,26 +276,6 @@ DB.feePerEvent=v;localStorage.setItem('mastersDB',JSON.stringify(DB));renderAll(
 alert('✅ FEE SAVED! Fee: ₹'+v);
 }
 function saveUPI(){let v=document.getElementById('upiInput').value.trim();DB.upi=v;localStorage.setItem('mastersDB',JSON.stringify(DB));renderAll();alert('✅ UPI Saved: '+v);}
-function savePaymentQr(){
-let input=document.getElementById('paymentQrFile');
-let file=input.files&&input.files[0];
-if(!file){showToast('Choose a QR image first.');return;}
-if(!['image/png','image/jpeg','image/webp'].includes(file.type)){showToast('Choose a PNG, JPG, or WebP image.');return;}
-if(file.size>2*1024*1024){showToast('QR image must be 2 MB or smaller.');return;}
-let reader=new FileReader();
-reader.onload=()=>{
-if(typeof reader.result!=='string'){showToast('Could not read the selected QR image.');return;}
-let previousQr=DB.paymentQr;
-DB.paymentQr=reader.result;
-try{localStorage.setItem('mastersDB',JSON.stringify(DB));}
-catch(e){DB.paymentQr=previousQr;showToast('Could not save QR image. Browser storage may be full.');return;}
-input.value='';
-renderAll();
-showToast('✅ Payment QR saved and shown on the Public page.');
-};
-reader.onerror=()=>showToast('Could not read the selected QR image.');
-reader.readAsDataURL(file);
-}
 function guessType(ev){let n=String(ev.name||'').toLowerCase().trim();if(n==='100m'||n.includes('100m'))return 'track';if(/high jump|pole vault/.test(n))return 'vertical';if(/freestyle|breaststroke|backstroke|butterfly|medley/.test(n))return 'swim';if(/race|hurdle|relay|walk|run|sprint|200m|400m|800m|1500m|5000m/.test(n))return 'track';if(/shot put|discus|javelin|hammer|long jump|triple jump/.test(n))return 'throws';return ev.type||'throws'}
 function guessSport(ev){let n=String(ev.name||'').toLowerCase();if(/freestyle|breaststroke|backstroke|butterfly|medley/.test(n))return 'Swimming';return 'Athletics'}
 function fixEventTypes(){DB.events.forEach(ev=>{let nt=guessType(ev),ns=guessSport(ev);ev.type=nt;ev.sport=ns;if(nt==='vertical')ev.att=3;else if(nt==='throws')ev.att=6;else ev.att=1;if(ev.name==='100m')ev.name='100m Race';});localStorage.setItem('mastersDB',JSON.stringify(DB));if(CURRENT_ROLE==='admin')alert('✅ Fixed! Total: '+DB.events.length);renderAll();}
@@ -328,21 +306,6 @@ let fi=document.getElementById('feeInput');if(fi){fi.value=fee;fi.disabled=false
 let upiIn=document.getElementById('upiInput');if(upiIn){upiIn.value=DB.upi||"";}
 let upiShow=document.getElementById('upiShow');if(upiShow)upiShow.textContent=DB.upi||"Not Set";
 let upiPub=document.getElementById('upiPublicShow');if(upiPub)upiPub.textContent=DB.upi||"Not Set";
-let publicQrBox=document.getElementById('publicQrBox');
-let publicQrImage=document.getElementById('publicQrImage');
-let adminQrPreviewBox=document.getElementById('adminQrPreviewBox');
-let adminQrPreview=document.getElementById('adminQrPreview');
-if(DB.paymentQr){
-if(publicQrImage)publicQrImage.src=DB.paymentQr;
-if(publicQrBox)publicQrBox.classList.remove('hidden');
-if(adminQrPreview)adminQrPreview.src=DB.paymentQr;
-if(adminQrPreviewBox)adminQrPreviewBox.classList.remove('hidden');
-}else{
-if(publicQrImage)publicQrImage.removeAttribute('src');
-if(publicQrBox)publicQrBox.classList.add('hidden');
-if(adminQrPreview)adminQrPreview.removeAttribute('src');
-if(adminQrPreviewBox)adminQrPreviewBox.classList.add('hidden');
-}
 let tot=0,paid=0;DB.entries.forEach(e=>{let amt=e.totalAmount||((e.events||[]).length*fee);tot+=amt;if(e.payOk)paid+=amt;});
 let te=document.getElementById('totalEntriesAdmin');if(te)te.textContent=DB.entries.length;
 let tc=document.getElementById('totalCollection');if(tc)tc.textContent=tot;
