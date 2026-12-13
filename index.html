@@ -38,14 +38,14 @@ label{font-size:13px;font-weight:700;display:block;margin-top:9px}input,select{w
 <header><div class="logo">🏆 ROYAL <span>SPORTS MEET 2026</span><small id="hdrMeet">St. Joseph Ground, Chennai | Date: 15-02-2026</small></div><div style="text-align:right"><div id="topNote" style="font-weight:800">Public Entry Only</div><div id="logoPreview" style="font-size:28px">🏆</div><div id="syncStatus" style="font-size:11px;background:#22c55e;color:#fff;padding:3px 8px;border-radius:10px;display:inline-block">🟢 Firebase Linked</div></div></header>
 <div class="c">
 <div id="p-public"><div class="card"><h2>🏠 Public Panel - Entry Form</h2>
-<div class="instr"><b>📋 Instructions:</b><ol><li>Fill all details correctly</li><li>Select Maximum 5 Individual Events Only</li><li>Upload all four PNG files: Photo, Bonafide, Age Proof, and Payment Proof</li><li>Each PNG must be 500KB or smaller after lossless optimization</li><li>Files are saved privately in Google Drive under an entry-specific folder</li><li>Pay Total Fee via QR Code below</li><li>After submission, contact the organizer to confirm your entry ID</li><li>Use Unique ID + Mobile Number to Login and Edit</li></ol></div>
+<div class="instr"><b>📋 Instructions:</b><ol><li>Fill all details correctly</li><li>Select Maximum 5 Individual Events Only</li><li>Upload an image for each required item (PNG, JPG/JPEG, GIF, WebP, BMP, AVIF, TIFF, HEIC, or HEIF)</li><li>Each image must be 500KB or smaller after optimization</li><li>Files and the generated ID card are saved privately in Google Drive under an entry-specific folder</li><li>A PNG ID card is attached to the confirmation email when an email address is provided</li><li>Pay Total Fee via QR Code below</li><li>After submission, contact the organizer to confirm your entry ID</li><li>Use Unique ID + Mobile Number to Login and Edit</li></ol></div>
 <div class="grid"><div><label>Full Name *</label><input id="pName" placeholder="Full Name"></div><div><label>Mobile Number *</label><input id="pMobile" placeholder="98765 43210"></div><div><label>Mail ID</label><input id="pMail" placeholder="name@gmail.com"></div><div><label>School / College / Club Type</label><select id="pType" onchange="autoGroup()"><option>School</option><option>College</option><option>Club</option></select></div><div><label>School / College / Club Name</label><input id="pSchool" placeholder="Type School Name" value="St. Joseph School"></div><div><label>Date of Birth *</label><input id="pDob" type="date" value="2010-05-10" onchange="autoGroup()"></div><div><label>Gender</label><select id="pGender" onchange="autoGroup()"><option>Boys</option><option>Girls</option></select></div><div><label>Group - Auto</label><input id="pGroup" readonly style="background:#fef9c3;font-weight:900" value="Group II"></div></div>
 <div class="grid" style="margin-top:12px"><div class="qrBox"><img id="paymentQrImage" src="images/payment-qr.jpg" alt="Payment QR code" style="display:block;width:220px;max-width:100%;max-height:250px;object-fit:contain;margin:0 auto 10px;background:#fff;padding:6px;border-radius:8px"><b>Scan to Pay</b><br><span>UPI ID: <b id="qrUpi">9176004100@indianbk</b></span><br><span>Bank: <b id="qrBank">Indian Bank UPI - Kerala Sports Persons Association</b></span><br><h3>Total Fee: <span id="qrTotal">₹0</span></h3><p id="qrAmountNote" class="small" aria-live="polite">Select event(s) to generate a QR with the exact amount.</p></div>
 <div><h3>📤 Bulk Entry - Excel Format</h3><p class="small">Download Template - Fill - Upload - Fee Auto Calculate</p><div class="flex"><button class="btn2" onclick="downloadBulkTemplate()">📥 Download Bulk Template</button><input type="file" accept=".csv,.xlsx"></div><button class="btn2" style="margin-top:8px" onclick="loadSampleBulk()">📄 Load Sample Bulk (Demo)</button>
 <div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Name</th><th>Group</th><th>Gender</th><th>Individual Events</th><th>Relay</th><th>Ind Fee</th><th>Relay Fee</th></tr></thead><tbody id="bulkBody"></tbody><tfoot><tr style="background:#fef9c3;font-weight:900"><td colspan="5" style="text-align:right">TOTAL:</td><td id="bulkIndTotal">₹0</td><td id="bulkRelayTotal">₹0</td></tr><tr style="background:#facc15;font-weight:900"><td colspan="5" style="text-align:right">GRAND TOTAL PAYABLE:</td><td colspan="2" id="bulkGrand">₹0</td></tr></tfoot></table></div><button class="btn" style="margin-top:8px" onclick="submitBulk()">✅ Submit Bulk Entry</button><p id="bulkMsg" class="saved"></p></div></div>
 <h3>📝 Single Entry - Events - As Per Eligibility Fixed by Admin</h3><p class="small" id="eligNote">Group II Eligible: 100m, 200m, 400m, Long Jump, Shot Put</p><div id="eventChips"></div><p>Selected: <b id="selCount">0 / 5</b> • Total: <b id="pubTotal">₹0</b></p>
 <h3>🏃 Relays - Select Relay</h3><div id="relayChips"></div><p class="small">Freestyle, Medley, Mixed - 4x50m + 4x25m - Group 6,7,8 Eligible for 4x25m Only</p>
-<h3>📎 Required Uploads - PNG, Maximum 500KB Each</h3><p class="small">All four PNGs are saved to a private Google Drive folder. Lossless optimization preserves image quality; files that remain over 500KB must be reduced before submission.</p><div class="grid"><div class="uploadBox"><label>Photo *</label><input type="file" id="fPhoto" accept="image/png" aria-required="true"><button class="btn3" onclick="compressFile('fPhoto')">Optimize PNG</button><span id="fPhotoMsg" class="small"></span></div><div class="uploadBox"><label>Bonafide Certificate *</label><input type="file" id="fBon" accept="image/png" aria-required="true"><button class="btn3" onclick="compressFile('fBon')">Optimize PNG</button><span id="fBonMsg" class="small"></span></div><div class="uploadBox"><label>Age Proof *</label><input type="file" id="fAge" accept="image/png" aria-required="true"><button class="btn3" onclick="compressFile('fAge')">Optimize PNG</button><span id="fAgeMsg" class="small"></span></div><div class="uploadBox"><label>Payment Proof *</label><input type="file" id="fPay" accept="image/png" aria-required="true"><button class="btn3" onclick="compressFile('fPay')">Optimize PNG</button><span id="fPayMsg" class="small"></span></div></div>
+<h3>📎 Required Uploads - Images, Maximum 500KB Each</h3><p class="small">PNG, JPG/JPEG, GIF, WebP, BMP, AVIF, TIFF, HEIC, and HEIF images are accepted. Images are saved to a private Google Drive folder; oversized files are optimized before upload.</p><div class="grid"><div class="uploadBox"><label>Photo *</label><input type="file" id="fPhoto" accept="image/*" aria-required="true"><button class="btn3" onclick="compressFile('fPhoto')">Optimize Image</button><span id="fPhotoMsg" class="small"></span></div><div class="uploadBox"><label>Bonafide Certificate *</label><input type="file" id="fBon" accept="image/*" aria-required="true"><button class="btn3" onclick="compressFile('fBon')">Optimize Image</button><span id="fBonMsg" class="small"></span></div><div class="uploadBox"><label>Age Proof *</label><input type="file" id="fAge" accept="image/*" aria-required="true"><button class="btn3" onclick="compressFile('fAge')">Optimize Image</button><span id="fAgeMsg" class="small"></span></div><div class="uploadBox"><label>Payment Proof *</label><input type="file" id="fPay" accept="image/*" aria-required="true"><button class="btn3" onclick="compressFile('fPay')">Optimize Image</button><span id="fPayMsg" class="small"></span></div></div>
 <div class="flex" style="margin-top:12px"><button class="btn" id="singleSubmitButton" onclick="submitSingle()">✅ Submit Single Entry</button><button class="btn2" onclick="showEditLogin()">✏️ Edit Entry - Login with Unique ID + Mobile</button></div><p id="singleMsg" class="saved"></p>
 <div id="editBox" class="hidden" style="margin-top:10px;background:#eff6ff;padding:12px;border-radius:12px"><b>Edit Entry Login</b><div class="grid"><div><label>Unique ID</label><input id="editId" placeholder="SM2026-001"></div><div><label>Mobile Number</label><input id="editMob" placeholder="98765 43210"></div></div><button class="btn2" onclick="doEditLogin()">Login & Edit</button><p id="editMsg" class="saved"></p></div>
 </div></div>
@@ -124,42 +124,143 @@ const uploadSpecs=[
   {id:'fPay',key:'paymentProof',label:'Payment Proof'}
 ];
 const preparedUploads=new Map();
-async function preparePngUpload(spec){
+const supportedImageTypes=['image/png','image/jpeg','image/gif','image/webp','image/bmp','image/avif','image/tiff','image/heic','image/heif'];
+async function prepareImageUpload(spec){
   const input=document.getElementById(spec.id);
   const source=input.files&&input.files[0];
   if(!source)throw new Error(spec.label+' is required.');
-  if(source.type!=='image/png'||!source.name.toLowerCase().endsWith('.png'))throw new Error(spec.label+' must be a PNG file.');
-  if(source.size>MAX_SOURCE_IMAGE_BYTES)throw new Error(spec.label+' is over 20MB. Please choose a smaller source image.');
+  if(!supportedImageTypes.includes(source.type.toLowerCase()))throw new Error(spec.label+' must be a supported raster image (PNG, JPG/JPEG, GIF, WebP, BMP, AVIF, TIFF, HEIC, or HEIF).');
+  if(source.size>MAX_SOURCE_IMAGE_BYTES)throw new Error(spec.label+' is over 20MB. Please choose a smaller image.');
   const cached=preparedUploads.get(spec.id);
   if(cached&&cached.source===source)return cached.file;
   let output=source;
   if(source.size>MAX_UPLOAD_BYTES){
-    if(typeof createImageBitmap!=='function')throw new Error('This browser cannot optimize PNG files. Please use a browser with current image support.');
-    const bitmap=await createImageBitmap(source);
+    if(typeof createImageBitmap!=='function')throw new Error('This browser cannot optimize images. Please use a current browser.');
+    let bitmap;
+    try{bitmap=await createImageBitmap(source);}
+    catch(error){throw new Error(spec.label+' format is not supported by this browser. Convert it to PNG or JPG/JPEG and try again.');}
     try{
-      const canvas=document.createElement('canvas');
-      canvas.width=bitmap.width;
-      canvas.height=bitmap.height;
-      const context=canvas.getContext('2d');
-      if(!context)throw new Error('Could not prepare '+spec.label+' for optimization.');
-      context.drawImage(bitmap,0,0);
-      output=await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Could not encode '+spec.label+' as PNG.')),'image/png'));
+      const outputType=source.type.toLowerCase()==='image/png'?'image/png':'image/jpeg';
+      const qualities=outputType==='image/png'?[undefined]:[0.9,0.82,0.74,0.66];
+      let scale=1;
+      for(let attempt=0;attempt<5;attempt++){
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+        canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+        const context=canvas.getContext('2d');
+        if(!context)throw new Error('Could not prepare '+spec.label+' for optimization.');
+        if(outputType==='image/jpeg'){
+          context.fillStyle='#fff';
+          context.fillRect(0,0,canvas.width,canvas.height);
+        }
+        context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+        for(const quality of qualities){
+          const blob=await new Promise((resolve,reject)=>canvas.toBlob(result=>result?resolve(result):reject(new Error('Could not encode '+spec.label+' image.')),outputType,quality));
+          if(blob.size<=MAX_UPLOAD_BYTES){output=blob;break;}
+          output=blob;
+        }
+        if(output.size<=MAX_UPLOAD_BYTES)break;
+        if(outputType==='image/png')break;
+        scale*=0.8;
+      }
     }finally{
       bitmap.close();
     }
   }
-  if(output.size>MAX_UPLOAD_BYTES)throw new Error(spec.label+' remains over 500KB after lossless PNG optimization. Please reduce the image dimensions or choose a smaller PNG.');
-  const file=output===source?source:new File([output],source.name,{type:'image/png',lastModified:source.lastModified});
+  if(output.size>MAX_UPLOAD_BYTES)throw new Error(spec.label+' remains over 500KB after optimization. Please choose a smaller image.');
+  const file=output===source?source:new File([output],source.name,{type:output.type,lastModified:source.lastModified});
   preparedUploads.set(spec.id,{source:source,file:file});
   return file;
 }
 async function fileToBase64(file){
   return new Promise((resolve,reject)=>{
     const reader=new FileReader();
-    reader.onload=()=>{const result=reader.result;if(typeof result!=='string'){reject(new Error('Could not read the selected PNG.'));return;}const separator=result.indexOf(',');if(separator<0){reject(new Error('Could not encode the selected PNG.'));return;}resolve(result.slice(separator+1));};
-    reader.onerror=()=>reject(reader.error||new Error('Could not read the selected PNG.'));
+    reader.onload=()=>{const result=reader.result;if(typeof result!=='string'){reject(new Error('Could not read the selected image.'));return;}const separator=result.indexOf(',');if(separator<0){reject(new Error('Could not encode the selected image.'));return;}resolve(result.slice(separator+1));};
+    reader.onerror=()=>reject(reader.error||new Error('Could not read the selected image.'));
     reader.readAsDataURL(file);
   });
+}
+function createEntryId(){
+  if(!window.crypto||!window.crypto.getRandomValues)throw new Error('This browser cannot create a secure entry ID. Please use a current browser over HTTPS or localhost.');
+  const bytes=new Uint8Array(6);
+  window.crypto.getRandomValues(bytes);
+  return 'KESPA-'+Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('').toUpperCase();
+}
+function drawImageCover(context,image,x,y,width,height){
+  const scale=Math.max(width/image.width,height/image.height);
+  const sourceWidth=width/scale;
+  const sourceHeight=height/scale;
+  const sourceX=(image.width-sourceWidth)/2;
+  const sourceY=(image.height-sourceHeight)/2;
+  context.drawImage(image,sourceX,sourceY,sourceWidth,sourceHeight,x,y,width,height);
+}
+function wrapCardText(context,text,maxWidth){
+  const lines=[];
+  let line='';
+  String(text).split(/\s+/).filter(Boolean).forEach(word=>{
+    const candidate=line?line+' '+word:word;
+    if(context.measureText(candidate).width<=maxWidth){line=candidate;return;}
+    if(line){lines.push(line);line='';}
+    if(context.measureText(word).width<=maxWidth){line=word;return;}
+    let fragment='';
+    Array.from(word).forEach(character=>{
+      if(fragment&&context.measureText(fragment+character).width>maxWidth){lines.push(fragment);fragment=character;}
+      else fragment+=character;
+    });
+    line=fragment;
+  });
+  if(line)lines.push(line);
+  return lines;
+}
+function drawCardSingleLine(context,text,x,baseline,maxWidth,maxFontSize,minFontSize){
+  let fontSize=maxFontSize;
+  context.textBaseline='alphabetic';
+  context.font='600 '+fontSize+'px Arial, sans-serif';
+  while(fontSize>minFontSize&&context.measureText(text).width>maxWidth){
+    fontSize-=1;
+    context.font='600 '+fontSize+'px Arial, sans-serif';
+  }
+  context.fillText(text,x,baseline,maxWidth);
+}
+function drawCardWrapped(context,text,x,baseline,maxWidth,maxHeight,maxFontSize,minFontSize){
+  let fontSize=maxFontSize;
+  let lines=[];
+  let lineHeight=fontSize*1.12;
+  while(fontSize>minFontSize){
+    context.font='600 '+fontSize+'px Arial, sans-serif';
+    lines=wrapCardText(context,text,maxWidth);
+    lineHeight=fontSize*1.12;
+    if(lines.length*lineHeight<=maxHeight)break;
+    fontSize-=1;
+  }
+  context.font='600 '+fontSize+'px Arial, sans-serif';
+  lines=wrapCardText(context,text,maxWidth);
+  lineHeight=Math.min(fontSize*1.12,maxHeight/Math.max(1,lines.length));
+  lines.forEach((line,index)=>context.fillText(line,x,baseline+index*lineHeight,maxWidth));
+}
+async function createIdCardPng(entryId,name,organizationName,events,photoFile,backgroundBlob){
+  const background=await createImageBitmap(backgroundBlob);
+  let photo;
+  try{photo=await createImageBitmap(photoFile);}
+  catch(error){background.close();throw new Error('The photo format is not supported by this browser. Convert the photo to PNG or JPG/JPEG and try again.');}
+  try{
+    const canvas=document.createElement('canvas');
+    canvas.width=background.width;
+    canvas.height=background.height;
+    const context=canvas.getContext('2d');
+    if(!context)throw new Error('Could not render the ID card image.');
+    context.drawImage(background,0,0);
+    drawImageCover(context,photo,53*4,42*4,58*4,71*4);
+    context.fillStyle='#1e3a8a';
+    drawCardSingleLine(context,name,28*4,126.5*4,134*4,40,8);
+    drawCardSingleLine(context,entryId,28*4,138.7*4,134*4,36,8);
+    drawCardWrapped(context,organizationName,28*4,154.5*4,134*4,17*4,30,16);
+    drawCardWrapped(context,events,28*4,173.3*4,134*4,38*4,32,16);
+    return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Could not create the PNG ID card.')),'image/png'));
+  }finally{
+    background.close();
+    photo.close();
+  }
 }
 async function submitSingle(){
   const msg=document.getElementById('singleMsg');
@@ -174,19 +275,27 @@ async function submitSingle(){
   if(!Number.isFinite(totalFee)||totalFee<=0){msg.innerText='The total fee is invalid. Please contact the organizer.';return;}
   const button=document.getElementById('singleSubmitButton');
   button.disabled=true;
-  msg.innerText='Optimizing and preparing required PNG files...';
+  msg.innerText='Optimizing and preparing required images...';
   try{
     const files={};
+    const preparedFiles={};
     for(const spec of uploadSpecs){
-      const file=await preparePngUpload(spec);
-      files[spec.key]={mimeType:'image/png',data:await fileToBase64(file)};
+      const file=await prepareImageUpload(spec);
+      preparedFiles[spec.key]=file;
+      files[spec.key]={mimeType:file.type,data:await fileToBase64(file)};
     }
-    const payload={fullName:name,mobile:mobile,email:email,organizationType:document.getElementById('pType').value,organizationName:organizationName,dateOfBirth:dateOfBirth,group:document.getElementById('pGroup').value,gender:document.getElementById('pGender').value,individualEvents:[...selected],relays:[...selectedRelay],totalFee:totalFee,files:files};
-    msg.innerText='Uploading entry and PNG files to the organizer...';
+    const templateResponse=await fetch(new URL('templates/Participant-ID-Card-Background.png',location.href));
+    if(!templateResponse.ok)throw new Error('Could not load the ID card template. Open the form from the hosted site or a local web server.');
+    const cardBackground=await templateResponse.blob();
+    const entryId=createEntryId();
+    const events=[...selected,...selectedRelay].join(', ');
+    const cardPng=await createIdCardPng(entryId,name,organizationName,events,preparedFiles.photo,cardBackground);
+    const payload={entryId:entryId,fullName:name,mobile:mobile,email:email,organizationType:document.getElementById('pType').value,organizationName:organizationName,dateOfBirth:dateOfBirth,group:document.getElementById('pGroup').value,gender:document.getElementById('pGender').value,individualEvents:[...selected],relays:[...selectedRelay],totalFee:totalFee,files:files,cardImage:{mimeType:'image/png',data:await fileToBase64(cardPng)}};
+    msg.innerText='Uploading entry, images, and ID card...';
     await fetch(ENTRY_SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
     msg.innerText='Submission request sent. The browser cannot confirm the Sheet or Drive save; contact the organizer to verify your entry.';
   }catch(error){
-    console.error('Unable to submit entry and PNG files:',error);
+    console.error('Unable to submit entry and images:',error);
     msg.innerText=error&&error.message?error.message:'Could not submit your entry. Please try again or contact the organizer.';
   }finally{
     button.disabled=false;
@@ -198,13 +307,13 @@ async function compressFile(id){
   const spec=uploadSpecs.find(item=>item.id===id);
   const msg=document.getElementById(id+'Msg');
   if(!spec||!msg)return;
-  msg.innerText='Optimizing PNG...';
+  msg.innerText='Optimizing image...';
   try{
-    const file=await preparePngUpload(spec);
-    msg.innerText='Ready: '+(file.size/1024).toFixed(1)+'KB PNG.';
+    const file=await prepareImageUpload(spec);
+    msg.innerText='Ready: '+(file.size/1024).toFixed(1)+'KB '+file.type.replace('image/','').toUpperCase()+'.';
   }catch(error){
     console.error('Unable to optimize '+spec.label+':',error);
-    msg.innerText=error&&error.message?error.message:'Could not optimize this PNG.';
+    msg.innerText=error&&error.message?error.message:'Could not optimize this image.';
   }
 }
 function adminLogin(){if(document.getElementById('aUser').value==='admin'&&document.getElementById('aPass').value==='admin123'){document.getElementById('adminMain').classList.remove('hidden');renderQRByCount();renderAdminTracksByCount();renderMain();renderElig();renderRelayPoints();renderRelayResults();initCertDrag();}else document.getElementById('aMsg').innerText='Wrong Password!';}

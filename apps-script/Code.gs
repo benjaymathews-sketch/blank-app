@@ -18,7 +18,8 @@ const CONFIG = {
     'Photo Link',
     'Bonafide Certificate Link',
     'Age Proof Link',
-    'Payment Proof Link'
+    'Payment Proof Link',
+    'ID Card Link'
   ]
 };
 
@@ -31,6 +32,7 @@ function doPost(e) {
     const body = parseRequest_(e);
     const entry = validateEntry_(body);
     const uploads = validateUploads_(body.files);
+    const cardImage = validateCardImage_(body.cardImage);
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
 
@@ -46,12 +48,19 @@ function doPost(e) {
       }
       ensureHeaders_(sheet);
 
-      const entryId = 'KESPA-' + Utilities.getUuid().replace(/-/g, '').slice(0, 12).toUpperCase();
+      const entryId = entry.entryId;
+      if (entryIdExists_(sheet, entryId)) {
+        throw new Error('Duplicate entry ID. Please submit again.');
+      }
       const rootFolder = getOrCreateEntryPhotosFolder_();
       const entryFolder = rootFolder.createFolder(safeFolderName_(entry.fullName) + ' - ' + entryId);
       let fileLinks;
+      let cardBlob;
       try {
         fileLinks = saveUploads_(entryFolder, uploads);
+        cardBlob = Utilities.newBlob(cardImage, 'image/png', 'KESPA-ID-Card-' + entryId + '.png');
+        const cardFile = entryFolder.createFile(cardBlob);
+        fileLinks.idCard = cardFile.getUrl();
         appendEntryRow_(sheet, {
           'Entry ID': entryId,
           'Submitted At': new Date(),
@@ -69,7 +78,8 @@ function doPost(e) {
           'Photo Link': fileLinks.photo,
           'Bonafide Certificate Link': fileLinks.bonafide,
           'Age Proof Link': fileLinks.ageProof,
-          'Payment Proof Link': fileLinks.paymentProof
+          'Payment Proof Link': fileLinks.paymentProof,
+          'ID Card Link': fileLinks.idCard
         });
       } catch (saveError) {
         try {
@@ -95,9 +105,12 @@ function doPost(e) {
               'Relays: ' + (entry.relays.join(', ') || 'None'),
               'Displayed total: INR ' + entry.totalFee,
               '',
+              'Your participant ID card is attached as a PNG image.',
+              '',
               'Please keep this email for your records.'
             ].join('\n'),
-            name: 'KESPA Entry Desk'
+            name: 'KESPA Entry Desk',
+            attachments: [cardBlob.copyBlob()]
           });
           emailSent = true;
         } catch (emailError) {
@@ -123,33 +136,138 @@ function validateUploads_(value) {
     { key: 'paymentProof', label: 'Payment Proof' }
   ];
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    throw new Error('All four PNG files are required.');
+    throw new Error('All four image files are required.');
   }
   const keys = Object.keys(value);
   if (keys.length !== specs.length || specs.some(function(spec) { return !Object.prototype.hasOwnProperty.call(value, spec.key); })) {
-    throw new Error('All four PNG files are required.');
+    throw new Error('All four image files are required.');
   }
 
-  const pngSignature = [137, 80, 78, 71, 13, 10, 26, 10];
   return specs.map(function(spec) {
     const upload = value[spec.key];
-    if (!upload || upload.mimeType !== 'image/png' || typeof upload.data !== 'string' || !upload.data) {
-      throw new Error(spec.label + ' must be a PNG file.');
+    if (!upload || typeof upload.mimeType !== 'string') {
+      throw new Error(spec.label + ' must be a supported image file.');
     }
-    if (upload.data.length > 700000 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(upload.data)) {
-      throw new Error(spec.label + ' has invalid PNG data.');
+    const extension = imageExtension_(upload.mimeType);
+    const bytes = decodeBase64Data_(upload, spec.label, 500 * 1024);
+    if (!hasValidImageSignature_(upload.mimeType, bytes)) {
+      throw new Error(spec.label + ' content does not match its image format.');
     }
-    const bytes = Utilities.base64Decode(upload.data);
-    if (!bytes.length || bytes.length > 500 * 1024) {
-      throw new Error(spec.label + ' must be 500KB or smaller.');
-    }
-    if (bytes.length < pngSignature.length || pngSignature.some(function(byte, index) {
-      return (bytes[index] + 256) % 256 !== byte;
-    })) {
-      throw new Error(spec.label + ' is not a valid PNG image.');
-    }
-    return { key: spec.key, label: spec.label, bytes: bytes };
+    return {
+      key: spec.key,
+      label: spec.label,
+      mimeType: upload.mimeType,
+      extension: extension,
+      bytes: bytes
+    };
   });
+}
+
+function validateCardImage_(value) {
+  return decodePngData_(value, 'Generated ID card', 5 * 1024 * 1024);
+}
+
+function decodePngData_(value, label, maxBytes) {
+  if (!value || value.mimeType !== 'image/png' || typeof value.data !== 'string' || !value.data) {
+    throw new Error(label + ' must be a PNG file.');
+  }
+  const bytes = decodeBase64Data_(value, label, maxBytes);
+  const pngSignature = [137, 80, 78, 71, 13, 10, 26, 10];
+  if (bytes.length < pngSignature.length || pngSignature.some(function(byte, index) {
+    return (bytes[index] + 256) % 256 !== byte;
+  })) {
+    throw new Error(label + ' is not a valid PNG image.');
+  }
+  return bytes;
+}
+
+function decodeBase64Data_(value, label, maxBytes) {
+  if (!value || typeof value.data !== 'string' || !value.data) {
+    throw new Error(label + ' has invalid image data.');
+  }
+  const maxBase64Length = Math.ceil(maxBytes / 3) * 4;
+  if (value.data.length > maxBase64Length || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value.data)) {
+    throw new Error(label + ' has invalid image data.');
+  }
+  const bytes = Utilities.base64Decode(value.data);
+  if (!bytes.length || bytes.length > maxBytes) {
+    const maxSize = maxBytes <= 500 * 1024 ? '500KB' : '5MB';
+    throw new Error(label + ' must be ' + maxSize + ' or smaller.');
+  }
+  return bytes;
+}
+
+function imageExtension_(mimeType) {
+  const extensions = {
+    'image/png': 'png',
+    'image/jpeg': 'jpg',
+    'image/gif': 'gif',
+    'image/webp': 'webp',
+    'image/bmp': 'bmp',
+    'image/avif': 'avif',
+    'image/tiff': 'tiff',
+    'image/heic': 'heic',
+    'image/heif': 'heif'
+  };
+  if (!Object.prototype.hasOwnProperty.call(extensions, mimeType)) {
+    throw new Error('Unsupported image type: ' + mimeType);
+  }
+  return extensions[mimeType];
+}
+
+function hasValidImageSignature_(mimeType, bytes) {
+  if (mimeType === 'image/png') {
+    return bytes.length >= 8 && [137, 80, 78, 71, 13, 10, 26, 10].every(function(byte, index) {
+      return (bytes[index] + 256) % 256 === byte;
+    });
+  }
+  if (mimeType === 'image/jpeg') {
+    return bytes.length >= 3 && (bytes[0] + 256) % 256 === 255 && (bytes[1] + 256) % 256 === 216 && (bytes[2] + 256) % 256 === 255;
+  }
+  if (mimeType === 'image/gif') {
+    return bytes.length >= 6 && (asciiAt_(bytes, 0, 'GIF87a') || asciiAt_(bytes, 0, 'GIF89a'));
+  }
+  if (mimeType === 'image/webp') {
+    return bytes.length >= 12 && asciiAt_(bytes, 0, 'RIFF') && asciiAt_(bytes, 8, 'WEBP');
+  }
+  if (mimeType === 'image/bmp') {
+    return bytes.length >= 2 && asciiAt_(bytes, 0, 'BM');
+  }
+  if (mimeType === 'image/avif') {
+    return hasFtypBrand_(bytes, ['avif', 'avis']);
+  }
+  if (mimeType === 'image/heic' || mimeType === 'image/heif') {
+    return hasFtypBrand_(bytes, ['heic', 'heix', 'hevc', 'hevx', 'mif1', 'msf1']);
+  }
+  if (mimeType === 'image/tiff') {
+    return bytes.length >= 4 && (asciiAt_(bytes, 0, 'II') && bytes[2] === 42 && bytes[3] === 0 ||
+      asciiAt_(bytes, 0, 'MM') && bytes[2] === 0 && bytes[3] === 42);
+  }
+  return false;
+}
+
+function hasFtypBrand_(bytes, brands) {
+  if (bytes.length < 12 || !asciiAt_(bytes, 4, 'ftyp')) {
+    return false;
+  }
+  if (brands.some(function(brand) { return asciiAt_(bytes, 8, brand); })) {
+    return true;
+  }
+  for (let offset = 16; offset + 4 <= Math.min(bytes.length, 64); offset += 4) {
+    if (brands.some(function(brand) { return asciiAt_(bytes, offset, brand); })) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function asciiAt_(bytes, offset, text) {
+  for (let index = 0; index < text.length; index += 1) {
+    if ((bytes[offset + index] + 256) % 256 !== text.charCodeAt(index)) {
+      return false;
+    }
+  }
+  return true;
 }
 
 function getOrCreateEntryPhotosFolder_() {
@@ -166,7 +284,7 @@ function safeFolderName_(value) {
 function saveUploads_(folder, uploads) {
   const links = {};
   uploads.forEach(function(upload) {
-    const file = folder.createFile(Utilities.newBlob(upload.bytes, 'image/png', upload.label + '.png'));
+    const file = folder.createFile(Utilities.newBlob(upload.bytes, upload.mimeType, upload.label + '.' + upload.extension));
     links[upload.key] = file.getUrl();
   });
   return links;
@@ -192,6 +310,21 @@ function appendEntryRow_(sheet, valuesByHeader) {
   }));
 }
 
+function entryIdExists_(sheet, entryId) {
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  const entryIdColumn = headers.indexOf('Entry ID') + 1;
+  if (!entryIdColumn) {
+    throw new Error('Entries sheet is missing the Entry ID header.');
+  }
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) {
+    return false;
+  }
+  return sheet.getRange(2, entryIdColumn, lastRow - 1, 1).getValues().some(function(row) {
+    return row[0] === entryId;
+  });
+}
+
 function parseRequest_(e) {
   if (!e || !e.postData || !e.postData.contents) {
     throw new Error('Missing request body.');
@@ -205,6 +338,7 @@ function parseRequest_(e) {
 
 function validateEntry_(body) {
   const entry = {
+    entryId: textField_(body.entryId, 'Entry ID', 18, true),
     fullName: textField_(body.fullName, 'Full name', 100, true),
     mobile: textField_(body.mobile, 'Mobile number', 25, true),
     email: textField_(body.email, 'Email', 254, false),
@@ -218,6 +352,9 @@ function validateEntry_(body) {
     totalFee: Number(body.totalFee)
   };
 
+  if (!/^KESPA-[A-F0-9]{12}$/.test(entry.entryId)) {
+    throw new Error('Invalid entry ID.');
+  }
   if (!/^[0-9+().\-\s]{7,25}$/.test(entry.mobile)) {
     throw new Error('Invalid mobile number.');
   }
