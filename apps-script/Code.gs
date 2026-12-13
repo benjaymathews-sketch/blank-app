@@ -1,5 +1,5 @@
 const CONFIG = {
-  spreadsheetId: 'REPLACE_WITH_YOUR_SPREADSHEET_ID',
+  spreadsheetId: 'PASTE_GOOGLE_SHEET_ID_HERE',
   sheetName: 'Entries',
   headers: [
     'Entry ID',
@@ -14,7 +14,11 @@ const CONFIG = {
     'Gender',
     'Individual Events',
     'Relays',
-    'Displayed Total (INR)'
+    'Displayed Total (INR)',
+    'Photo Link',
+    'Bonafide Certificate Link',
+    'Age Proof Link',
+    'Payment Proof Link'
   ]
 };
 
@@ -26,35 +30,55 @@ function doPost(e) {
   try {
     const body = parseRequest_(e);
     const entry = validateEntry_(body);
+    const uploads = validateUploads_(body.files);
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
 
     try {
-      const spreadsheet = SpreadsheetApp.openById(CONFIG.spreadsheetId);
+      const spreadsheetId = CONFIG.spreadsheetId.trim();
+      if (!spreadsheetId || spreadsheetId === 'PASTE_GOOGLE_SHEET_ID_HERE' || /^AKfy/.test(spreadsheetId)) {
+        throw new Error('Set CONFIG.spreadsheetId to the ID from the Google Sheet URL (/spreadsheets/d/{ID}/edit), not the Apps Script deployment ID.');
+      }
+      const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
       let sheet = spreadsheet.getSheetByName(CONFIG.sheetName);
       if (!sheet) {
         sheet = spreadsheet.insertSheet(CONFIG.sheetName);
       }
-      if (sheet.getLastRow() === 0) {
-        sheet.appendRow(CONFIG.headers);
-      }
+      ensureHeaders_(sheet);
 
       const entryId = 'KESPA-' + Utilities.getUuid().replace(/-/g, '').slice(0, 12).toUpperCase();
-      sheet.appendRow([
-        entryId,
-        new Date(),
-        safeCell_(entry.fullName),
-        safeCell_(entry.mobile),
-        safeCell_(entry.email),
-        safeCell_(entry.organizationType),
-        safeCell_(entry.organizationName),
-        safeCell_(entry.dateOfBirth),
-        safeCell_(entry.group),
-        safeCell_(entry.gender),
-        safeCell_(entry.individualEvents.join(', ')),
-        safeCell_(entry.relays.join(', ')),
-        entry.totalFee
-      ]);
+      const rootFolder = getOrCreateEntryPhotosFolder_();
+      const entryFolder = rootFolder.createFolder(safeFolderName_(entry.fullName) + ' - ' + entryId);
+      let fileLinks;
+      try {
+        fileLinks = saveUploads_(entryFolder, uploads);
+        appendEntryRow_(sheet, {
+          'Entry ID': entryId,
+          'Submitted At': new Date(),
+          'Full Name': safeCell_(entry.fullName),
+          'Mobile Number': safeCell_(entry.mobile),
+          'Email': safeCell_(entry.email),
+          'Organization Type': safeCell_(entry.organizationType),
+          'School / College / Club': safeCell_(entry.organizationName),
+          'Date of Birth': safeCell_(entry.dateOfBirth),
+          'Group': safeCell_(entry.group),
+          'Gender': safeCell_(entry.gender),
+          'Individual Events': safeCell_(entry.individualEvents.join(', ')),
+          'Relays': safeCell_(entry.relays.join(', ')),
+          'Displayed Total (INR)': entry.totalFee,
+          'Photo Link': fileLinks.photo,
+          'Bonafide Certificate Link': fileLinks.bonafide,
+          'Age Proof Link': fileLinks.ageProof,
+          'Payment Proof Link': fileLinks.paymentProof
+        });
+      } catch (saveError) {
+        try {
+          entryFolder.setTrashed(true);
+        } catch (cleanupError) {
+          console.error('Could not remove incomplete entry folder: ' + cleanupError);
+        }
+        throw saveError;
+      }
 
       let emailSent = false;
       if (entry.email) {
@@ -89,6 +113,83 @@ function doPost(e) {
     console.error(error);
     return jsonOutput_({ ok: false, message: 'The entry could not be saved. Check the submitted details and try again.' });
   }
+}
+
+function validateUploads_(value) {
+  const specs = [
+    { key: 'photo', label: 'Photo' },
+    { key: 'bonafide', label: 'Bonafide Certificate' },
+    { key: 'ageProof', label: 'Age Proof' },
+    { key: 'paymentProof', label: 'Payment Proof' }
+  ];
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    throw new Error('All four PNG files are required.');
+  }
+  const keys = Object.keys(value);
+  if (keys.length !== specs.length || specs.some(function(spec) { return !Object.prototype.hasOwnProperty.call(value, spec.key); })) {
+    throw new Error('All four PNG files are required.');
+  }
+
+  const pngSignature = [137, 80, 78, 71, 13, 10, 26, 10];
+  return specs.map(function(spec) {
+    const upload = value[spec.key];
+    if (!upload || upload.mimeType !== 'image/png' || typeof upload.data !== 'string' || !upload.data) {
+      throw new Error(spec.label + ' must be a PNG file.');
+    }
+    if (upload.data.length > 700000 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(upload.data)) {
+      throw new Error(spec.label + ' has invalid PNG data.');
+    }
+    const bytes = Utilities.base64Decode(upload.data);
+    if (!bytes.length || bytes.length > 500 * 1024) {
+      throw new Error(spec.label + ' must be 500KB or smaller.');
+    }
+    if (bytes.length < pngSignature.length || pngSignature.some(function(byte, index) {
+      return (bytes[index] + 256) % 256 !== byte;
+    })) {
+      throw new Error(spec.label + ' is not a valid PNG image.');
+    }
+    return { key: spec.key, label: spec.label, bytes: bytes };
+  });
+}
+
+function getOrCreateEntryPhotosFolder_() {
+  const root = DriveApp.getRootFolder();
+  const matches = root.getFoldersByName('entry photos');
+  return matches.hasNext() ? matches.next() : root.createFolder('entry photos');
+}
+
+function safeFolderName_(value) {
+  const name = String(value).replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/[\/\\]/g, '-').trim().slice(0, 100);
+  return name || 'Entry';
+}
+
+function saveUploads_(folder, uploads) {
+  const links = {};
+  uploads.forEach(function(upload) {
+    const file = folder.createFile(Utilities.newBlob(upload.bytes, 'image/png', upload.label + '.png'));
+    links[upload.key] = file.getUrl();
+  });
+  return links;
+}
+
+function ensureHeaders_(sheet) {
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(CONFIG.headers);
+    return;
+  }
+  const lastColumn = sheet.getLastColumn();
+  const headers = sheet.getRange(1, 1, 1, lastColumn).getValues()[0];
+  const missing = CONFIG.headers.filter(function(header) { return headers.indexOf(header) === -1; });
+  if (missing.length) {
+    sheet.getRange(1, lastColumn + 1, 1, missing.length).setValues([missing]);
+  }
+}
+
+function appendEntryRow_(sheet, valuesByHeader) {
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  sheet.appendRow(headers.map(function(header) {
+    return Object.prototype.hasOwnProperty.call(valuesByHeader, header) ? valuesByHeader[header] : '';
+  }));
 }
 
 function parseRequest_(e) {
@@ -189,4 +290,14 @@ function jsonOutput_(value) {
 
 function authorizeEmail() {
   MailApp.getRemainingDailyQuota();
+}
+
+function authorizeEntryStorage() {
+  const spreadsheetId = CONFIG.spreadsheetId.trim();
+  if (!spreadsheetId || spreadsheetId === 'PASTE_GOOGLE_SHEET_ID_HERE' || /^AKfy/.test(spreadsheetId)) {
+    throw new Error('Set CONFIG.spreadsheetId to the ID from the Google Sheet URL (/spreadsheets/d/{ID}/edit), not the Apps Script deployment ID.');
+  }
+  const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
+  const folder = getOrCreateEntryPhotosFolder_();
+  console.log('Entry storage authorized. Sheet: ' + spreadsheet.getName() + '; Drive folder: ' + folder.getName());
 }
