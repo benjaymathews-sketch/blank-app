@@ -56,7 +56,32 @@ function doPost(e) {
         entry.totalFee
       ]);
 
-      return jsonOutput_({ ok: true, entryId: entryId });
+      let emailSent = false;
+      if (entry.email) {
+        try {
+          MailApp.sendEmail({
+            to: entry.email,
+            subject: 'KESPA entry received - ' + entryId,
+            body: [
+              'Hello ' + entry.fullName + ',',
+              '',
+              'Your KESPA entry was received.',
+              'Entry ID: ' + entryId,
+              'Individual events: ' + (entry.individualEvents.join(', ') || 'None'),
+              'Relays: ' + (entry.relays.join(', ') || 'None'),
+              'Displayed total: INR ' + entry.totalFee,
+              '',
+              'Please keep this email for your records.'
+            ].join('\n'),
+            name: 'KESPA Entry Desk'
+          });
+          emailSent = true;
+        } catch (emailError) {
+          console.error('Entry was saved, but confirmation email failed: ' + emailError);
+        }
+      }
+
+      return jsonOutput_({ ok: true, entryId: entryId, emailSent: emailSent });
     } finally {
       lock.releaseLock();
     }
@@ -160,4 +185,8 @@ function jsonOutput_(value) {
   return ContentService
     .createTextOutput(JSON.stringify(value))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function authorizeEmail() {
+  MailApp.getRemainingDailyQuota();
 }
