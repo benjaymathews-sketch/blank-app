@@ -7,10 +7,11 @@ The static `index.html` provides the Public, Admin, Starting Referee, Finishing 
 1. In `apps-script/Code.gs`, set `CONFIG.spreadsheetId` to the ID in the Google Sheets URL (`/spreadsheets/d/{ID}/edit`). Do not use the Apps Script deployment ID.
 2. In Apps Script **Project Settings → Script Properties**, add `bulkAdminKey` with a long, private random value. Do not put the value in `Code.gs` or the source HTML. On first successful Admin sign-in, the app migrates it to a salted hash and removes the plaintext property.
    After deployment and Admin sign-in, the **Change Admin Password** card can set a replacement (minimum 16 characters). The replacement is stored as a salted hash in Apps Script Script Properties and is used for both Admin access and bulk imports; it is not written to the Sheet or HTML.
-3. In Apps Script, deploy the project as a Web App that executes as the owner. The Web App must be reachable by the public entry form; Admin actions are separately protected by the private key.
-4. Approve the requested Google Sheets, Drive, and email permissions. Check that the account used to deploy can edit the target Sheet and create files in Drive.
-5. Copy the deployed `/exec` URL into `ENTRY_SUBMIT_URL` in `index.html`, then redeploy the Apps Script Web App after every `Code.gs` change.
-6. Publish the static site over HTTPS (or use localhost for development). The participant ID-card background is loaded from `templates/Participant-ID-Card-Background.png`.
+3. Admin password recovery sends a one-time code to `CONFIG.adminResetEmail` in `apps-script/Code.gs` (currently `benjaymathews@gmail.com`). The code expires after 30 minutes, and reset requests are limited to one email every 15 minutes. The current password is never sent.
+4. In Apps Script, deploy the project as a Web App that executes as the owner. The Web App must be reachable by the public entry form; Admin actions are separately protected by the private key.
+5. Approve the requested Google Sheets, Drive, and email permissions. Check that the account used to deploy can edit the target Sheet and create files in Drive.
+6. Copy the deployed `/exec` URL into `ENTRY_SUBMIT_URL` in `index.html`, then redeploy the Apps Script Web App after every `Code.gs` change.
+7. Publish the static site over HTTPS (or use localhost for development). The participant ID-card background is loaded from `templates/Participant-ID-Card-Background.png`.
 
 The Apps Script creates the `Entries` and `Meet Operations` sheets and appends any new columns it needs. Admin meet settings (including the competition mode), uploaded meet-asset links, fees, event eligibility, schedule, heat assignments, age-proof decisions, relay results, championship reports, certificate-template layout, and voice preferences are saved in those sheets. Uploaded logos and certificate guides are stored in Drive and shared as link-view images; upload only artwork intended to be public.
 
@@ -20,7 +21,7 @@ The Apps Script creates the `Entries` and `Meet Operations` sheets and appends a
 - Age-proof OCR is attempted in the participant's browser. Extracted OCR text is not saved or sent to Apps Script. An OCR match is only a suggestion; Admin must approve the proof. Missing, unreadable, or mismatched proofs remain in the Admin review queue.
 - Entry ID plus mobile number is the current participant login mechanism. Treat both as private; use HTTPS and restrict access to the Sheet and Drive folder.
 - The Admin key is a shared secret for the Web App, not a substitute for Google account authentication or a full user-management system. Rotate it if it is exposed.
-- If the Admin password is lost, the Apps Script owner can remove the `adminCredential` Script Property and set a new `bulkAdminKey` Script Property; the next successful sign-in will hash and remove the bootstrap value.
+- If the Admin password is lost, use **Forgot password?** on the Admin panel to receive a one-time reset code at the configured Admin email. The Apps Script owner can also reset it manually by removing `adminCredential` and setting a new `bulkAdminKey` Script Property.
 
 ## Panels and operations
 

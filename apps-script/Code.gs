@@ -2,6 +2,7 @@ const CONFIG = {
   spreadsheetId: '1wc4RyP-dkqzkCIL-tEjq28cM7zG5O0zCaMxRnbPkozI',
   sheetName: 'Entries',
   operationsSheetName: 'Meet Operations',
+  adminResetEmail: 'benjaymathews@gmail.com',
   headers: [
     'Entry ID',
     'Submitted At',
@@ -49,6 +50,16 @@ function doPost(e) {
     body = parseRequest_(e);
     if (body.requestId) {
       requestId_(body.requestId);
+    }
+    if (body.action === 'requestAdminPasswordReset') {
+      const requestId = requestId_(body.requestId);
+      cacheApiResponse_(requestId, requestAdminPasswordReset_(), 45);
+      return jsonOutput_({ ok: true, requestId: requestId });
+    }
+    if (body.action === 'completeAdminPasswordReset') {
+      const requestId = requestId_(body.requestId);
+      cacheApiResponse_(requestId, completeAdminPasswordReset_(body), 45);
+      return jsonOutput_({ ok: true, requestId: requestId });
     }
     if (body.action === 'bulkImport') {
       return importBulkEntries_(body);
@@ -610,6 +621,91 @@ function changeAdminKey_(body) {
     lock.releaseLock();
   }
   return {ok:true};
+}
+
+function requestAdminPasswordReset_() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const properties = PropertiesService.getScriptProperties();
+    const lastSentAt = Number(properties.getProperty('adminResetLastSentAt') || 0);
+    const now = Date.now();
+    if (now - lastSentAt >= 15 * 60 * 1000) {
+      const token = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').toLowerCase();
+      properties.setProperty('adminResetToken', JSON.stringify({
+        hash: sha256Hex_(token),
+        expiresAt: now + 30 * 60 * 1000
+      }));
+      properties.setProperty('adminResetLastSentAt', String(now));
+      try {
+        MailApp.sendEmail({
+          to: CONFIG.adminResetEmail,
+          subject: 'KESPA Admin password reset code',
+          body: [
+            'A password reset was requested for the KESPA Admin account.',
+            '',
+            'Your one-time reset code is:',
+            token,
+            '',
+            'Enter this code in the Admin panel to choose a new password.',
+            'The code expires in 30 minutes. If you did not request this, ignore this email.'
+          ].join('\n'),
+          name: 'KESPA Admin'
+        });
+      } catch (emailError) {
+        properties.deleteProperty('adminResetToken');
+        console.error('Admin password reset email failed: ' + emailError);
+      }
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  return {
+    ok: true,
+    message: 'If the configured Admin email is correct, a reset code will arrive shortly. Check your inbox and spam folder.'
+  };
+}
+
+function completeAdminPasswordReset_(body) {
+  const token = textField_(body.resetCode, 'Reset code', 128, true).toLowerCase();
+  const newKey = textField_(body.newAdminKey, 'New Admin password', 128, true);
+  const confirmation = textField_(body.confirmAdminKey, 'Password confirmation', 128, true);
+  if (!/^[a-f0-9]{64}$/.test(token)) {
+    throw new Error('The reset code is invalid or expired. Request a new code.');
+  }
+  if (newKey.length < 16) {
+    throw new Error('Choose a new Admin password with at least 16 characters.');
+  }
+  if (newKey !== confirmation) {
+    throw new Error('The new Admin password and confirmation do not match.');
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const properties = PropertiesService.getScriptProperties();
+    const savedToken = properties.getProperty('adminResetToken');
+    let credential;
+    try {
+      credential = savedToken ? JSON.parse(savedToken) : null;
+    } catch (parseError) {
+      throw new Error('The reset code is invalid or expired. Request a new code.');
+    }
+    if (!credential || typeof credential.hash !== 'string' ||
+        typeof credential.expiresAt !== 'number' || credential.expiresAt < Date.now() ||
+        !constantTimeEquals_(sha256Hex_(token), credential.hash)) {
+      throw new Error('The reset code is invalid or expired. Request a new code.');
+    }
+    const salt = Utilities.getUuid() + Utilities.getUuid();
+    properties.setProperty('adminCredential', JSON.stringify({
+      salt: salt,
+      hash: sha256Hex_(salt + newKey)
+    }));
+    properties.deleteProperty('bulkAdminKey');
+    properties.deleteProperty('adminResetToken');
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true, message: 'Admin password reset. Sign in with your new password.' };
 }
 
 function uploadMeetAsset_(body) {

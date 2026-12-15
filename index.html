@@ -103,7 +103,7 @@ input:focus,select:focus{outline:3px solid rgba(124,58,237,.18);border-color:#7c
 </div></div>
 
 <div id="p-admin" class="hidden">
-<div class="card center"><h2>🔐 Admin Panel</h2><p class="small">Sign in with the current private Admin password. After login, you can change it from the Admin panel. Never place the password in this HTML file.</p><div class="flex"><input id="aPass" type="password" autocomplete="current-password" placeholder="Admin password" style="width:auto;flex:1"><button id="aPassToggle" class="btn3" type="button" aria-controls="aPass" aria-pressed="false" aria-label="Show admin password" onclick="toggleAdminPassword()">Show</button></div><button class="btn" style="width:100%" onclick="adminLogin()">Admin Login</button><p id="aMsg" style="color:red"></p><button id="adminPasswordHelpToggle" class="btn3" type="button" aria-expanded="false" aria-controls="adminPasswordHelp" onclick="toggleAdminPasswordHelp()">Forgot password?</button><div id="adminPasswordHelp" class="small hidden" role="region" aria-labelledby="adminPasswordHelpToggle" style="text-align:left;margin-top:10px"><p>Password reset requires access to the Apps Script project. The stored password is hashed, so it cannot be revealed from this page.</p><ol><li>Open the same Apps Script project and choose <b>Project Settings</b> (gear) → <b>Script Properties</b>.</li><li>Delete the <code>adminCredential</code> property, then add <code>bulkAdminKey</code> with a new private password (at least 16 characters).</li><li>Save the properties, reload this Admin page, and sign in with the new password. The app will store it as a hash and remove the bootstrap property.</li></ol><p>If you do not have project access, contact the Apps Script owner. Do not send the password to anyone.</p></div></div>
+<div class="card center"><h2>🔐 Admin Panel</h2><p class="small">Sign in with the current private Admin password. After login, you can change it from the Admin panel. Never place the password in this HTML file.</p><div class="flex"><input id="aPass" type="password" autocomplete="current-password" placeholder="Admin password" style="width:auto;flex:1"><button id="aPassToggle" class="btn3" type="button" aria-controls="aPass" aria-pressed="false" aria-label="Show admin password" onclick="toggleAdminPassword()">Show</button></div><button class="btn" style="width:100%" onclick="adminLogin()">Admin Login</button><p id="aMsg" style="color:red"></p><button id="adminPasswordHelpToggle" class="btn3" type="button" aria-expanded="false" aria-controls="adminPasswordHelp" onclick="toggleAdminPasswordHelp()">Forgot password?</button><div id="adminPasswordHelp" class="small hidden" role="region" aria-labelledby="adminPasswordHelpToggle" style="text-align:left;margin-top:10px"><p>A one-time reset code will be sent to <b>benjaymathews@gmail.com</b>. The current password cannot be emailed because it is stored as a hash.</p><button class="btn3" type="button" onclick="requestAdminPasswordReset()">Send reset code</button><label for="adminResetCode">One-time reset code</label><input id="adminResetCode" autocomplete="one-time-code" placeholder="Paste the code from your email"><label for="adminResetNewPassword">New Admin password (at least 16 characters)</label><input id="adminResetNewPassword" type="password" autocomplete="new-password"><label for="adminResetConfirmPassword">Confirm new password</label><input id="adminResetConfirmPassword" type="password" autocomplete="new-password"><button class="btn3" type="button" onclick="completeAdminPasswordReset()">Reset Admin password</button><p id="adminResetStatus" role="status"></p></div></div>
 <div id="adminMain" class="hidden">
 <div class="card"><h2>🏟️ Meet Details</h2><div class="grid"><div><label>Competition type</label><select id="competitionType" onchange="updateOrganizationTypeOptions()"><option value="School/College">School / College competition</option><option value="Club">Club-only competition</option></select></div><div><label>Meet Name</label><input id="mName" value="ROYAL SPORTS MEET 2026"></div><div><label>Place</label><input id="mPlace" value="St. Joseph Ground"></div><div><label>Location</label><input id="mLoc" value="Chennai, Tamil Nadu"></div><div><label>Date From</label><input id="mFrom" type="date" value="2026-02-15"></div><div><label>Date To</label><input id="mTo" type="date" value="2026-02-16"></div><div><label>Organizer</label><input id="mOrg" value="Royal Sports Club"></div><div><label>Contact</label><input id="mContact" value="98765 43210"></div></div><p class="small">Club-only competitions are held separately from School/College competitions. Starting a new period requires withdrawing active entries from the previous period; its saved results remain isolated.</p><button class="btn" onclick="saveMeet()">💾 Save Meet Details</button> <span id="meetSaved" class="saved"></span></div>
 <div class="card" style="border:3px solid #6d28d9"><h2>🏁 Track Selection - Admin Only - 6 or 8 Tracks</h2><p class="small">6 or 8 Select Pannunga - Admin Panel + Finishing Referee Panel Rendum Maarium - Heat List Print: 6 Tracks = 3 Heats / Page, 8 Tracks = 2 Heats / Page</p><div class="flex"><div><label>Total Tracks</label><select id="totalTracks" onchange="updateTracks()"><option value="6">6 Tracks</option><option value="8">8 Tracks</option></select></div><div><label>Selected Tracks Preview</label><input id="trackPreview" readonly value="Track 1 to 6"></div></div><button class="btn" onclick="saveTracks()">💾 Save Track Selection</button> <span id="trackSaved" class="saved"></span><p class="small" id="heatPageNote">Heat List Print: 6 Tracks - 1 A4 Page-la 3 Heats Varum</p></div>
@@ -669,6 +669,43 @@ function toggleAdminPasswordHelp(){
   const showHelp=help.classList.contains('hidden');
   help.classList.toggle('hidden',!showHelp);
   button.setAttribute('aria-expanded',String(showHelp));
+}
+async function requestAdminPasswordReset(){
+  const status=document.getElementById('adminResetStatus');
+  status.textContent='Requesting a reset code...';
+  try{
+    const response=await postApi({action:'requestAdminPasswordReset'});
+    if(!response.ok)throw new Error(response.message||'Could not request a reset code.');
+    status.textContent=response.message||'If the configured Admin email is correct, a reset code will arrive shortly.';
+  }catch(error){
+    status.textContent=error.message||'Could not request a reset code. Please try again.';
+  }
+}
+async function completeAdminPasswordReset(){
+  const status=document.getElementById('adminResetStatus');
+  const resetCode=document.getElementById('adminResetCode').value.trim();
+  const newAdminKey=document.getElementById('adminResetNewPassword').value;
+  const confirmAdminKey=document.getElementById('adminResetConfirmPassword').value;
+  if(!resetCode){status.textContent='Enter the one-time reset code from your email.';return;}
+  if(newAdminKey.length<16){status.textContent='Choose a new password with at least 16 characters.';return;}
+  if(newAdminKey!==confirmAdminKey){status.textContent='The new password and confirmation do not match.';return;}
+  status.textContent='Resetting the Admin password...';
+  try{
+    const response=await postApi({
+      action:'completeAdminPasswordReset',
+      resetCode:resetCode,
+      newAdminKey:newAdminKey,
+      confirmAdminKey:confirmAdminKey
+    });
+    if(!response.ok)throw new Error(response.message||'The Admin password was not reset.');
+    status.textContent=response.message||'Admin password reset. Sign in with your new password.';
+    document.getElementById('aPass').value='';
+    document.getElementById('adminResetCode').value='';
+    document.getElementById('adminResetNewPassword').value='';
+    document.getElementById('adminResetConfirmPassword').value='';
+  }catch(error){
+    status.textContent=error.message||'Could not reset the Admin password. Request a new code and try again.';
+  }
 }
 async function adminLogin(){
   const message=document.getElementById('aMsg');
